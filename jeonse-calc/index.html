@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 전세 vs 월세 계산기 — 대출이자·기회비용·세액공제 실월부담 비교</title>
+<meta name="description" content="전세대출 이자, 보증금 기회비용, 관리비, 전세대출 소득공제와 월세 세액공제까지 반영한 실월부담을 비교합니다. 손익분기 월세, 전월세 전환율, DSR까지 2026년 기준으로 한 번에 계산하세요.">
+<meta name="keywords" content="전세 월세 계산기, 전세대출 이자 계산, 전월세 전환율, 월세 세액공제, 전세자금대출 소득공제, DSR 계산, 2026 전세대출 금리">
+<link rel="canonical" href="https://rhrjgkrwk.github.io/jeonse-calc/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="계산연구소">
+<meta property="og:title" content="2026 전세 vs 월세 계산기 — 실월부담·손익분기·DSR">
+<meta property="og:description" content="대출이자·기회비용·관리비·세액공제를 모두 넣은 실월부담으로 전세와 월세를 비교합니다. 손익분기 월세와 DSR도 함께.">
+<meta property="og:url" content="https://rhrjgkrwk.github.io/jeonse-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://rhrjgkrwk.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 전세 vs 월세 계산기 — 실월부담 비교">
+<meta name="twitter:description" content="전세대출 이자·기회비용·세액공제 반영 실월부담, 손익분기 월세, DSR까지 한 화면에서 계산.">
+<meta name="twitter:image" content="https://rhrjgkrwk.github.io/assets/img/og.png">
+<meta name="google-adsense-account" content="ca-pub-9274941720298569">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9274941720298569" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f33'/%3E%3Cpath d='M6 26V13l10-7 10 7v13' stroke='%23a8c0ff' stroke-width='2.5' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shared/tool.css">
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"WebApplication","name":"전세 vs 월세 손익분기 계산기","url":"https://rhrjgkrwk.github.io/jeonse-calc/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ko-KR","isAccessibleForFree":true,"description":"전세대출 이자, 기회비용, 관리비, 전세대출 소득공제와 월세 세액공제를 반영해 전세와 월세의 실월부담을 비교하고 손익분기 월세와 DSR을 계산합니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"계산연구소"}},
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"전세가 월세보다 유리한지 어떻게 판단하나요?","acceptedAnswer":{"@type":"Answer","text":"매달 실제로 나가는 돈으로 비교해야 합니다. 전세는 대출이자와 내 보증금의 기회비용, 관리비에서 전세대출 소득공제 절감액을 빼고, 월세는 월세와 보증금 기회비용, 관리비에서 월세 세액공제 절감액을 뺍니다. 이 계산기가 두 금액을 나란히 보여줍니다."}},
+{"@type":"Question","name":"전세대출 이자는 소득공제가 되나요?","acceptedAnswer":{"@type":"Answer","text":"무주택 세대주가 국민주택규모(전용 85㎡ 이하) 주택을 임차하려고 금융기관에서 받은 대출의 원리금 상환액은 40%, 연 400만원 한도로 소득공제됩니다. 소득공제이므로 세금이 40% 줄어드는 것이 아니라 과세표준이 줄고, 실제 절감액은 본인 한계세율만큼입니다."}},
+{"@type":"Question","name":"월세 세액공제는 얼마까지 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"총급여 5,500만원 이하는 월세액의 17%, 5,500만원 초과 8,000만원 이하는 15%를 세액공제합니다. 공제 대상 월세는 연 1,000만원까지이며, 최대 170만원(17%) 또는 150만원(15%)입니다. 지방소득세 10%를 포함하면 실제 절감은 그보다 10% 큽니다."}},
+{"@type":"Question","name":"전월세 전환율은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"(월세×12) ÷ (전세보증금−월세보증금) × 100입니다. 전세 3억, 월세 보증금 3,000만원, 월세 95만원이면 1,140만원 ÷ 2억 7,000만원 = 연 4.22%입니다. 이 값이 전세대출 금리보다 높으면 전세가, 낮으면 월세가 상대적으로 유리합니다."}},
+{"@type":"Question","name":"DSR은 전세대출에도 적용되나요?","acceptedAnswer":{"@type":"Answer","text":"적용됩니다. 은행권은 총부채원리금상환비율 40%, 2금융권은 50%가 일반적인 한도입니다. 만기일시상환 전세대출은 이자가 연간 상환액으로 잡히고, 스트레스 금리를 더해 산정하는 경우가 있으므로 실제 한도는 취급 은행에 확인해야 합니다."}}]}
+]
+</script>
+</head>
+<body data-accent="jeonse">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">계산연구소 <small>무료 웹 계산기</small></a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="../pace-calc/">페이스</a>
+      <a href="../jeonse-calc/" class="is-active" aria-current="page">전세·월세</a>
+      <a href="../salary-calc/">연봉 실수령</a>
+      <a href="../dev-tools/">개발자 툴</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge-top">🏠 주거비 · 2026년 세법·금리 기준</span>
+      <h1>전세 vs 월세<br><strong>실월부담</strong>으로 비교</h1>
+      <p>대출이자만 비교하면 답이 틀립니다. 보증금 기회비용, 관리비, 전세대출 소득공제와 월세 세액공제까지 넣은 매달 실제 부담으로 계산합니다.</p>
+      <ul class="hero-facts">
+        <li>전세대출 소득공제 40%</li>
+        <li>월세 세액공제 15~17%</li>
+        <li>손익분기 월세</li>
+        <li>DSR 40%·50% 점검</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" data-ad="jeonse-top" aria-label="광고">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block;width:100%"></ins>
+      <span class="ad-note"><small>광고 영역 · Google AdSense 승인 후 자동 표시됩니다</small></span>
+    </div>
+
+    <section class="section">
+      <h2>조건 입력</h2>
+      <p class="section-lead">같은 집을 전세로 살 때와 월세로 살 때를 각각 입력하세요. 금액은 원 단위로 자동 정리됩니다.</p>
+
+      <div class="grid grid--2">
+        <div class="card">
+          <h3 style="font-size:.98rem;color:var(--accent)">전세</h3>
+          <div class="field">
+            <label for="j-deposit">전세 보증금</label>
+            <div class="input-unit"><input id="j-deposit" class="input" type="text" inputmode="numeric" value="300,000,000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div class="field">
+            <label for="j-loan">전세대출 금액</label>
+            <div class="input-unit"><input id="j-loan" class="input" type="text" inputmode="numeric" value="200,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <span class="hint">내 돈: <b id="j-own-view">100,000,000원</b></span>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="j-rate">대출 금리 (연)</label>
+              <div class="input-unit"><input id="j-rate" class="input" type="text" inputmode="decimal" value="4.8" autocomplete="off"><span class="unit">%</span></div>
+            </div>
+            <div class="field">
+              <label for="j-repay">상환 방식</label>
+              <select id="j-repay" class="input">
+                <option value="interest">만기일시 (이자만)</option>
+                <option value="equal">원리금균등</option>
+                <option value="principal">원금균등</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="j-years">대출 기간</label>
+            <div class="input-unit"><input id="j-years" class="input" type="text" inputmode="numeric" value="2" autocomplete="off"><span class="unit">년</span></div>
+            <span class="hint">원리금균등·원금균등일 때 월 상환액 계산에 쓰입니다.</span>
+          </div>
+          <div class="field">
+            <label for="j-maint">관리비</label>
+            <div class="input-unit"><input id="j-maint" class="input" type="text" inputmode="numeric" value="100,000" autocomplete="off"><span class="unit">원/월</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:.98rem;color:var(--accent)">월세</h3>
+          <div class="field">
+            <label for="r-deposit">월세 보증금</label>
+            <div class="input-unit"><input id="r-deposit" class="input" type="text" inputmode="numeric" value="30,000,000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div class="field">
+            <label for="r-rent">월세</label>
+            <div class="input-unit"><input id="r-rent" class="input" type="text" inputmode="numeric" value="950,000" autocomplete="off"><span class="unit">원/월</span></div>
+          </div>
+          <div class="field">
+            <label for="r-maint">관리비</label>
+            <div class="input-unit"><input id="r-maint" class="input" type="text" inputmode="numeric" value="100,000" autocomplete="off"><span class="unit">원/월</span></div>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--line-2);margin:16px 0">
+          <div class="field-row">
+            <div class="field">
+              <label for="own-return">예금·투자 수익률 (연)</label>
+              <div class="input-unit"><input id="own-return" class="input" type="text" inputmode="decimal" value="3.0" autocomplete="off"><span class="unit">%</span></div>
+              <span class="hint">보증금을 묶어두는 기회비용</span>
+            </div>
+            <div class="field">
+              <label for="gross">연 총급여</label>
+              <div class="input-unit"><input id="gross" class="input" type="text" inputmode="numeric" value="60,000,000" autocomplete="off"><span class="unit">원</span></div>
+              <span class="hint">월세 세액공제율 판정</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="marginal">내 한계세율 (소득세)</label>
+            <select id="marginal" class="input">
+              <option value="6">6% (과세표준 1,400만 이하)</option>
+              <option value="15" selected>15% (1,400만~5,000만)</option>
+              <option value="24">24% (5,000만~8,800만)</option>
+              <option value="35">35% (8,800만~1.5억)</option>
+            </select>
+            <span class="hint">전세대출 소득공제의 실제 절감액 계산에 쓰입니다. 지방소득세 10% 포함.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="result" aria-live="polite">
+        <div class="result-head">
+          <h2>매달 실제 부담</h2>
+          <span class="note" id="verdict-note">전세 대출이자·기회비용·관리비 − 소득공제 절감</span>
+        </div>
+        <p class="big-number"><span class="v" id="verdict">월세가 109,700원</span><span class="u">유리</span></p>
+        <p class="sub-number" id="verdict-sub">연 기준 1,316,400원 차이 · 전환율 4.22%</p>
+
+        <div class="grid grid--2" style="margin-top:6px">
+          <div class="stat" style="padding:14px">
+            <dl style="margin:0">
+              <dt style="font-size:.76rem;color:var(--ink-3);font-weight:700">전세 실월부담</dt>
+              <dd style="margin:4px 0 0;font-size:1.5rem;font-weight:800" id="j-total">1,097,200원</dd>
+            </dl>
+            <ul class="bars" style="margin-top:10px">
+              <li><div class="row"><span>대출이자</span><b id="j-int">800,000원</b></div><div class="track"><div class="fill" id="j-int-bar" style="width:73%"></div></div></li>
+              <li><div class="row"><span>보증금 기회비용</span><b id="j-opp">250,000원</b></div><div class="track"><div class="fill" id="j-opp-bar" style="width:23%"></div></div></li>
+              <li><div class="row"><span>관리비</span><b id="j-maint-view">100,000원</b></div><div class="track"><div class="fill" id="j-maint-bar" style="width:9%"></div></div></li>
+              <li><div class="row"><span>소득공제 절감</span><b id="j-tax">−52,800원</b></div><div class="track"><div class="fill fill--alt" id="j-tax-bar" style="width:5%"></div></div></li>
+            </ul>
+          </div>
+          <div class="stat" style="padding:14px">
+            <dl style="margin:0">
+              <dt style="font-size:.76rem;color:var(--ink-3);font-weight:700">월세 실월부담</dt>
+              <dd style="margin:4px 0 0;font-size:1.5rem;font-weight:800" id="r-total">987,500원</dd>
+            </dl>
+            <ul class="bars" style="margin-top:10px">
+              <li><div class="row"><span>월세</span><b id="r-rent-view">950,000원</b></div><div class="track"><div class="fill" id="r-rent-bar" style="width:96%"></div></div></li>
+              <li><div class="row"><span>보증금 기회비용</span><b id="r-opp">75,000원</b></div><div class="track"><div class="fill" id="r-opp-bar" style="width:8%"></div></div></li>
+              <li><div class="row"><span>관리비</span><b id="r-maint-view">100,000원</b></div><div class="track"><div class="fill" id="r-maint-bar" style="width:10%"></div></div></li>
+              <li><div class="row"><span>세액공제 절감</span><b id="r-tax">−137,500원</b></div><div class="track"><div class="fill fill--alt" id="r-tax-bar" style="width:14%"></div></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>항목별 비교표</h2>
+      <p class="section-lead">연간 기준으로 바꿔 보면 차이가 더 분명해집니다. 원금 상환액은 내 자산이 되므로 비용에서 제외했습니다.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>항목</th><th>전세</th><th>월세</th><th>차이</th></tr>
+          </thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad="jeonse-mid" aria-label="광고">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block;width:100%"></ins>
+      <span class="ad-note"><small>광고 영역 · Google AdSense 승인 후 자동 표시됩니다</small></span>
+    </div>
+
+    <section class="section">
+      <h2>손익분기 월세</h2>
+      <p class="section-lead">지금 전세 조건과 부담이 같아지는 월세입니다. 이 금액보다 비싸면 전세, 싸면 월세가 유리합니다.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>월세 보증금</th><th>손익분기 월세</th><th>전환율</th><th>판단</th></tr>
+          </thead>
+          <tbody id="be-body"></tbody>
+        </table>
+      </div>
+      <p class="affiliate-note" id="be-note">관리비는 전세와 같은 금액으로 가정했습니다. 실제 계약에서는 관리비·수리비 부담 주체가 달라질 수 있습니다.</p>
+    </section>
+
+    <section class="section">
+      <div class="grid grid--2">
+        <div class="card">
+          <h2 style="font-size:1rem">📊 DSR (총부채원리금상환비율)</h2>
+          <p class="section-lead" style="margin:6px 0 14px">전세대출을 더했을 때 연소득 대비 원리금 상환 비율입니다.</p>
+          <div class="field">
+            <label for="dsr-existing">기존 대출 연간 원리금 상환액</label>
+            <div class="input-unit"><input id="dsr-existing" class="input" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원/년</span></div>
+            <span class="hint">신용대출·자동차할부 등 이미 갚고 있는 금액</span>
+          </div>
+          <div class="field">
+            <label for="dsr-stress">스트레스 가산금리</label>
+            <div class="input-unit"><input id="dsr-stress" class="input" type="text" inputmode="decimal" value="0.75" autocomplete="off"><span class="unit">%p</span></div>
+            <span class="hint">은행별·지역별로 다릅니다. 0으로 두면 미적용.</span>
+          </div>
+          <ul class="bars">
+            <li>
+              <div class="row"><span>DSR (스트레스 미적용)</span><b id="dsr-ratio">16.0%</b></div>
+              <div class="track"><div class="fill" id="dsr-bar" style="width:16%"></div></div>
+            </li>
+            <li>
+              <div class="row"><span>DSR (스트레스 적용)</span><b id="dsr-stress-ratio">18.5%</b></div>
+              <div class="track"><div class="fill fill--alt" id="dsr-stress-bar" style="width:18.5%"></div></div>
+            </li>
+          </ul>
+          <ul class="kv-list" style="margin-top:10px">
+            <li><span>연간 원리금 상환 합계</span><span id="dsr-total">9,600,000원</span></li>
+            <li><span>연소득 대비 여유</span><span id="dsr-room">50,400,000원 여유</span></li>
+            <li><span>판정</span><span id="dsr-grade"><span class="badge badge--good">여유</span></span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:1rem">🔁 전월세 전환율</h2>
+          <p class="section-lead" style="margin:6px 0 14px">보증금을 올려 월세를 낮출 때의 연 이율입니다. 전세대출 금리와 비교해 보세요.</p>
+          <p class="big-number"><span class="v" id="conv-rate">4.22</span><span class="u">%</span></p>
+          <p class="sub-number" id="conv-sub">(월세 950,000원 × 12) ÷ (전세 3억 − 보증금 3,000만원)</p>
+          <ul class="kv-list">
+            <li><span>전세대출 금리</span><span id="conv-loan">4.8%</span></li>
+            <li><span>전환율 − 대출금리</span><span id="conv-gap">−0.58%p</span></li>
+            <li><span>보증금 1,000만원 추가 시 월세</span><span id="conv-extra">915,000원</span></li>
+          </ul>
+          <p class="affiliate-note">전환율이 대출금리보다 높으면 보증금을 올리는 쪽(전세)이, 낮으면 월세가 상대적으로 유리합니다. 다만 보증금 반환 안전성은 별도로 확인하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>🎒 이사·입주 준비물</h2>
+      <p class="section-lead">전세든 월세든 입주 전에 사게 되는 것들입니다. 가격·재고는 쿠팡에서 확인하세요.</p>
+      <div class="pick-grid">
+        <div class="pick">
+          <span class="tag">이사</span>
+          <h3>이사박스·포장 용품 세트</h3>
+          <p class="meta">5박스·10박스 단위로 미리 사면 이사 당일 추가 구매하러 나가는 일을 줄일 수 있습니다.</p>
+          <a class="btn" href="https://link.coupang.com/re/AFFSDP?lptag=AF8739977&amp;subid=webtools-jeonse-calc-move" data-coupang data-subid="webtools-jeonse-calc-move" target="_blank" rel="nofollow sponsored noopener">이사박스 최저가 →</a>
+        </div>
+        <div class="pick">
+          <span class="tag">습기·결로</span>
+          <h3>제습기 (20L 이상)</h3>
+          <p class="meta">전세·월세 모두 결로와 곰팡이는 보증금 반환 때 문제가 됩니다. 면적 20평 기준 20L 이상이 적당합니다.</p>
+          <a class="btn" href="https://link.coupang.com/re/AFFSDP?lptag=AF8739977&amp;subid=webtools-jeonse-calc-dehumidifier" data-coupang data-subid="webtools-jeonse-calc-dehumidifier" target="_blank" rel="nofollow sponsored noopener">제습기 최저가 →</a>
+        </div>
+        <div class="pick">
+          <span class="tag">보안</span>
+          <h3>현관 도어락·창문 잠금장치</h3>
+          <p class="meta">입주 첫날 교체하는 것이 안전합니다. 관리비에 포함되지 않는 경우가 대부분입니다.</p>
+          <a class="btn" href="https://link.coupang.com/re/AFFSDP?lptag=AF8739977&amp;subid=webtools-jeonse-calc-lock" data-coupang data-subid="webtools-jeonse-calc-lock" target="_blank" rel="nofollow sponsored noopener">도어락 최저가 →</a>
+        </div>
+      </div>
+      <p class="affiliate-note">이 페이지는 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 계약 조건과 무관한 생활용품입니다.</p>
+    </section>
+
+    <section class="section">
+      <h2>전세·월세 판단 기준</h2>
+      <div class="card prose">
+        <h3>1. 이자만 보면 절반만 계산한 것</h3>
+        <p>전세 3억 중 2억을 4.8%로 빌리면 월 이자는 80만원입니다. 여기에 내 돈 1억의 기회비용(연 3%면 월 25만원)과 관리비 10만원을 더하고 소득공제 절감액을 빼면 매달 약 110만원이 됩니다. 월세 95만원·보증금 3,000만원 조건은 세액공제를 반영하면 약 99만원입니다. 이렇게 보면 월세 쪽이 10만원 이상 저렴합니다.</p>
+        <h3>2. 2026년 전세대출 금리는 4%대 중반이 기본</h3>
+        <p>시중은행 전세자금대출은 2026년 12월 기준 연 4.4~6.5% 구간에 분포하고, 정책상품인 버팀목은 일반 2.5~3.5%, 청년 2.2~3.3%입니다. 버팀목은 소득·순자산·보증금 요건이 있어 아무나 쓸 수 없지만, 해당되면 같은 금액에서 월 20만원 이상 차이가 납니다.</p>
+        <h3>3. 세제 혜택은 '공제'와 '세액공제'가 다릅니다</h3>
+        <p>전세대출은 원리금 상환액의 40%를 <strong>소득공제</strong>(연 400만원 한도)하므로, 실제로 돌아오는 돈은 공제액 × 본인 세율입니다. 한계세율 15%라면 60만원 안팎입니다. 월세는 월세액의 15~17%를 <strong>세액공제</strong>하므로 계산된 금액이 그대로 세금에서 빠집니다. 두 제도를 같은 비율로 비교하면 답이 틀립니다.</p>
+        <h3>4. 숫자 밖의 조건도 함께 보세요</h3>
+        <p>전세는 2년 뒤 보증금 반환 리스크와 대출 만기 연장 심사가 있고, 월세는 갱신 시 월세 인상과 관리비 변동 위험이 있습니다. 전세보증금반환보증 가입 가능 여부(보증료 연 0.1~0.2% 수준), 집주인의 세금 체납, 등기부 확인은 금액 비교와 별개로 반드시 확인해야 합니다.</p>
+        <p class="disclaimer">이 계산기는 2026년 공개된 세법·금리 자료를 바탕으로 한 참고 도구입니다. 실제 대출 금리·한도·세액은 개인 조건과 금융기관 심사에 따라 달라지며, 세무 판단은 세무 전문가에게 확인하세요.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>자주 묻는 질문</h2>
+      <details class="faq" open>
+        <summary>전세가 월세보다 유리한지 어떻게 판단하나요?</summary>
+        <div class="a"><p>매달 실제로 나가는 돈으로 비교합니다. 전세는 대출이자 + 내 보증금 기회비용 + 관리비 − 전세대출 소득공제 절감, 월세는 월세 + 보증금 기회비용 + 관리비 − 월세 세액공제 절감입니다. 원금 상환액은 자산이 되므로 비용에서 뺍니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>전세대출 이자는 소득공제가 되나요?</summary>
+        <div class="a"><p>무주택 세대주가 전용 85㎡ 이하 주택을 임차하려고 금융기관에서 받은 대출의 원리금 상환액은 40%, 연 400만원 한도로 소득공제됩니다. 소득공제이므로 세금이 40% 줄어드는 것이 아니라 과세표준이 줄고, 실제 절감은 본인 한계세율만큼입니다. 총급여 상한은 없습니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>월세 세액공제는 얼마까지 받나요?</summary>
+        <div class="a"><p>총급여 5,500만원 이하는 17%, 8,000만원 이하는 15%입니다. 공제 대상 월세는 연 1,000만원까지라 최대 170만원(17%) 또는 150만원(15%)이고, 지방소득세 10%를 포함하면 실제 절감은 그보다 10% 큽니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>전월세 전환율은 어떻게 계산하나요?</summary>
+        <div class="a"><p>(월세×12) ÷ (전세보증금 − 월세보증금) × 100입니다. 전세 3억, 보증금 3,000만원, 월세 95만원이면 1,140만원 ÷ 2억 7,000만원 = 연 4.22%입니다. 이 값이 전세대출 금리보다 높으면 전세, 낮으면 월세가 상대적으로 유리합니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>DSR 40%면 전세대출을 얼마까지 받을 수 있나요?</summary>
+        <div class="a"><p>연소득의 40%에서 기존 대출 원리금을 뺀 금액이 전세대출에 쓸 수 있는 연간 상환 여력입니다. 연봉 6,000만원, 기존 대출 연 360만원이면 남은 여력은 2,040만원이고, 금리 4.8% 만기일시라면 이자 기준 약 4억 2,500만원까지 계산됩니다. 실제 한도는 스트레스 금리, 은행 자체 심사, 보증기관 한도로 더 줄어듭니다.</p></div>
+      </details>
+    </section>
+
+    <section class="section">
+      <h2>다른 계산기</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="../salary-calc/"><b>2026 연봉 실수령액 계산기</b><span>4대보험·간이세액표 기준 월 실수령액과 퇴직금</span></a>
+        <a class="tool-card" href="../pace-calc/"><b>러닝 페이스 계산기</b><span>기록↔페이스 변환과 km 스플릿표</span></a>
+        <a class="tool-card" href="../dev-tools/"><b>개발자 로컬 툴 4종</b><span>JSON↔Java, SQL 바인드, Cron, JWT</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="links">
+      <a href="../index.html">계산연구소</a>
+      <a href="../pace-calc/">페이스</a>
+      <a href="../salary-calc/">연봉 실수령</a>
+      <a href="../dev-tools/">개발자 툴</a>
+    </div>
+    <p>계산 결과는 공개된 세법·금리 자료에 기반한 참고값이며 금융·세무 자문이 아닙니다.</p>
+    <p>© 2026 계산연구소 · 문의: rhrjgkrwk@gmail.com</p>
+  </div>
+</footer>
+
+<script src="../shared/tool.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

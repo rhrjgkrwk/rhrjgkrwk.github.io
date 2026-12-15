@@ -1,0 +1,59 @@
+/* 바다한입 루트 — 무료 계산기 7종 내비게이션
+   scripts/merge_webtools.py 가 사이트의 모든 페이지에 자동 주입한다.
+   사이트 CSS(--navy 등)와 독립적으로 동작하도록 값을 직접 지정한다. */
+.wt-nav {
+  background: #06263f;
+  color: #dcecf2;
+  border-top: 1px solid #0b3a5c;
+  padding: 26px 0 30px;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic",
+    "맑은 고딕", "Noto Sans KR", system-ui, sans-serif;
+  line-height: 1.5;
+}
+.wt-nav .wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.wt-nav h2 {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+.wt-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px 14px;
+}
+.wt-nav li { margin: 0; }
+.wt-nav a {
+  display: block;
+  padding: 9px 12px;
+  border: 1px solid #14506f;
+  border-radius: 10px;
+  color: #dcecf2;
+  font-size: 0.94rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.wt-nav a:hover,
+.wt-nav a:focus-visible {
+  background: #0b3a5c;
+  color: #ffffff;
+  text-decoration: none;
+}
+.wt-nav .wt-nav-note {
+  margin: 14px 0 0;
+  font-size: 0.82rem;
+  color: #9fb8c6;
+}
+@media (max-width: 480px) {
+  .wt-nav { padding: 22px 0 24px; }
+  .wt-nav ul { grid-template-columns: 1fr; }
+  .wt-nav a { font-size: 0.92rem; }
+}
