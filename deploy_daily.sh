@@ -1,0 +1,124 @@
+#!/usr/bin/env bash
+# 바다한입 웹 — 매일 05:10 KST 데이터 갱신 + GitHub Pages(main) 배포
+#
+# 저장소 구조 (rhrjgkrwk/rhrjgkrwk.github.io, public)
+#   · source 브랜치 = 소스(build.py·templates·data·scripts)
+#   · main   브랜치 = 빌드 산출물(루트). GitHub Pages가 main/ 루트를 그대로 서빙
+#                     (build_type: legacy, .nojekyll 있음 → Jekyll 처리 없음)
+#
+# 실행: bash /workspace/projects/badahanip-web/deploy_daily.sh
+# 종료코드: 0 정상, 3 라이브 검증 실패, 그 외 = 앞 단계 실패(set -e)
+
+set -euo pipefail
+
+REPO_DIR="/workspace/projects/badahanip-web"
+PAGES_DIR="/workspace/projects/badahanip-pages"
+REMOTE="https://github.com/rhrjgkrwk/rhrjgkrwk.github.io.git"
+SITE="https://rhrjgkrwk.github.io"
+
+export SITE_URL="https://rhrjgkrwk.github.io"
+export BASE_PATH=""
+export ADSENSE_CLIENT="ca-pub-9274941720298569"
+export COUPANG_PARTNER_ID="AF8739977"   # 쿠팡파트너스 추적 ID — 비우면 제휴 링크 미연결
+
+LOG_DIR="$REPO_DIR/logs"
+mkdir -p "$LOG_DIR"
+LOG="$LOG_DIR/deploy-$(date +%F).log"
+exec > >(tee -a "$LOG") 2>&1
+
+echo "== $(date '+%F %T %Z') 바다한입 배포 시작 =="
+START_EPOCH=$(date +%s)
+
+# 0) 의존성 확인 (설치된 환경을 그대로 사용)
+python3 - <<'PY'
+import importlib
+for m in ("jinja2", "lxml", "korean_lunar_calendar", "PIL", "quickjs"):
+    importlib.import_module(m)
+print("의존성 확인 OK")
+PY
+
+# 1) source 브랜치로 이동
+cd "$REPO_DIR"
+git config user.name "badahanip-bot"
+git config user.email "bot@users.noreply.github.com"
+git fetch -q origin source main
+git checkout -q -B source origin/source
+
+# 2) 해양·기상 데이터 갱신 (KHOA_API_KEY 없으면 자체 계산값) + 정적 사이트 빌드
+python3 update_data.py --days 90
+python3 build.py
+
+# 3) 검증 — 하나라도 실패하면 배포하지 않음
+python3 scripts/validate_data.py
+python3 scripts/check_js.py
+python3 scripts/qa.py
+
+# 4) 갱신된 데이터를 source 브랜치에 커밋
+git add data/*.json
+if git diff --cached --quiet; then
+  echo "데이터 변경 없음 — source 커밋 생략"
+else
+  git commit -q -m "chore: 물때·기상 데이터 갱신 $(date +%F)"
+  git push -q origin HEAD:source && echo "source 푸시 완료"
+fi
+
+# 5) 빌드 산출물을 main 루트에 반영 (.github·.git 보존, 나머지는 미러)
+if [ ! -d "$PAGES_DIR/.git" ]; then
+  git clone -q "$REMOTE" "$PAGES_DIR"
+fi
+cd "$PAGES_DIR"
+git config user.name "badahanip-bot"
+git config user.email "bot@users.noreply.github.com"
+git fetch -q origin main
+git reset -q --hard origin/main
+find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
+cp -a "$REPO_DIR/site/." .
+git add -A
+if git diff --staged --quiet; then
+  echo "배포 산출물 변경 없음 — main 커밋 생략"
+else
+  git commit -q -m "deploy: 바다한입 웹 자동 배포 $(date +%F)"
+  git push -q origin HEAD:main && echo "main 푸시 완료 (Pages 재빌드 트리거)"
+fi
+
+# 6) 라이브 검증 — Pages가 새 빌드를 서빙할 때까지 최대 5분 대기
+#    (사이트가 200인 것만으로는 이전 빌드일 수 있어, build-info.json의 built_at이 이번 실행 이후인지 확인)
+echo "== 라이브 검증 (Pages 재빌드 반영 대기) =="
+for _ in $(seq 1 15); do
+  live_built=$(curl -s "$SITE/build-info.json" 2>/dev/null | grep -o '"built_at": "[^"]*"' | head -1 | sed 's/.*"\([^"]*\)"/\1/' || true)
+  live_epoch=$(date -d "${live_built:-1970-01-01T00:00:00}" +%s 2>/dev/null || echo 0)
+  if [ "$live_epoch" -ge "$START_EPOCH" ]; then
+    echo "  새 빌드 반영 확인 (live built_at=$live_built)"
+    break
+  fi
+  sleep 20
+done
+
+fail=0
+for path in / /ads.txt /tide/ /fish/ /points/ /sitemap.xml /robots.txt /movieapp/; do
+  c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$path" || true)
+  echo "  $path → $c"
+  [ "$c" = "200" ] || fail=1
+done
+
+ads_txt=$(curl -s "$SITE/ads.txt" || true)
+echo "  ads.txt → $ads_txt"
+case "$ads_txt" in
+  *"pub-9274941720298569"*) ;;
+  *) echo "  !! ads.txt에 발급 pub-id가 없습니다"; fail=1 ;;
+esac
+
+coupang_hit=$(curl -s "$SITE/points/" | grep -c 'AF8739977' || true)
+echo "  /points/ 쿠팡파트너스 추적 ID → ${coupang_hit}건"
+[ "$coupang_hit" -ge 1 ] || { echo "  !! /points/ 에 쿠팡파트너스 ID가 없습니다"; fail=1; }
+
+title=$(curl -s "$SITE/" | grep -o '<title>[^<]*' | head -1 || true)
+echo "  $title"
+today=$(date '+%-m월 %-d일')
+case "$title" in
+  *"$today"*) ;;
+  *) echo "  !! 라이브 제목에 오늘 날짜($today)가 없습니다 — Pages 빌드 지연 가능" ;;
+esac
+
+echo "== $(date '+%F %T %Z') 종료 (실패=$fail) =="
+[ "$fail" = "0" ] || exit 3
