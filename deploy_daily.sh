@@ -242,15 +242,19 @@ esac
 ipo_page=""
 for _ in 1 2 3; do   # Pages 엣지 반영이 몇 초 늦을 수 있어 재시도(3회 × 10초)
   ipo_page=$(curl -s "$SITE/ipo-calendar/" || true)
-  case "$ipo_page" in
-    *"ipo_schedule.ics"*"공모주 일정 캘린더"*) break ;;
-    *) sleep 10 ;;
-  esac
+  if printf '%s' "$ipo_page" | grep -q 'ipo_schedule\.ics' && \
+     printf '%s' "$ipo_page" | grep -q '공모주 일정 캘린더'; then
+    break
+  fi
+  sleep 10
 done
-case "$ipo_page" in
-  *"ipo_schedule.ics"*"공모주 일정 캘린더"*) echo "  /ipo-calendar/ 페이지 → 정상" ;;
-  *) echo "  !! /ipo-calendar/ 페이지에 캘린더 링크·제목이 없습니다"; fail=1 ;;
-esac
+if printf '%s' "$ipo_page" | grep -q 'ipo_schedule\.ics' && \
+   printf '%s' "$ipo_page" | grep -q '공모주 일정 캘린더'; then
+  echo "  /ipo-calendar/ 페이지 → 정상 (제목·.ics 다운로드 링크)"
+else
+  echo "  !! /ipo-calendar/ 페이지에 캘린더 링크·제목이 없습니다"
+  fail=1
+fi
 ipo_sitemap=$(curl -s "$SITE/sitemap.xml" || true)
 case "$ipo_sitemap" in
   *"/ipo-calendar/</loc>"*) echo "  sitemap.xml /ipo-calendar/ → 정상" ;;
