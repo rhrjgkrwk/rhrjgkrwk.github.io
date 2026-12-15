@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch Image Resizer, WebP Converter &amp; EXIF Remover — 100% Local (2026)</title>
+<meta name="description" content="Resize, compress and convert up to dozens of images at once — JPEG, PNG, WebP — and strip EXIF and GPS metadata. Everything runs in your browser; no upload, no account, no queue. Download one file or the whole batch as a ZIP.">
+<meta name="keywords" content="batch image resizer, webp converter, image compressor, remove exif, strip metadata, resize images online free, bulk image converter, gps metadata remover">
+<link rel="canonical" href="https://rhrjgkrwk.github.io/image-tools/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b1b2b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolDeck">
+<meta property="og:title" content="Batch Image Resizer, WebP Converter &amp; EXIF Remover">
+<meta property="og:description" content="Drop in a folder of photos, pick a size and format, download the lot. Files never leave your device.">
+<meta property="og:url" content="https://rhrjgkrwk.github.io/image-tools/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://rhrjgkrwk.github.io/image-tools/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Batch Image Resizer &amp; EXIF Remover — 100% local">
+<meta name="twitter:description" content="Resize, convert and strip metadata in the browser. No uploads.">
+<meta name="twitter:image" content="https://rhrjgkrwk.github.io/image-tools/og.png">
+<meta name="google-adsense-account" content="ca-pub-9274941720298569">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9274941720298569" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1b2b'/%3E%3Cpath d='M7 22l5-6 4 4 3-3 6 6H7z' fill='%239be3f0'/%3E%3Ccircle cx='11' cy='11' r='2.4' fill='%239be3f0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+[{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Batch Image Resizer, WebP/JPEG Compressor and EXIF Stripper",
+  "url": "https://rhrjgkrwk.github.io/image-tools/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en-US",
+  "isAccessibleForFree": true,
+  "description": "A browser-only tool that resizes, compresses and converts many images at once and strips EXIF metadata by redrawing them on an HTML canvas. No file is uploaded to a server.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "ToolDeck" }
+},
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Are my images uploaded to a server?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The page reads files with the browser File API, decodes them with createImageBitmap, draws them on a canvas and encodes the result with canvas.toBlob. The bytes never leave your device; the only network request is the advertising script on the page." } },
+    { "@type": "Question", "name": "Does resizing remove EXIF and GPS data?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Re-encoding through a canvas writes pixels only, so EXIF, GPS coordinates, camera serial numbers, timestamps and XMP blocks are dropped. That is the usual reason people run photos through a tool like this before posting them publicly." } },
+    { "@type": "Question", "name": "WebP or JPEG — which should I pick?",
+      "acceptedAnswer": { "@type": "Answer", "text": "WebP is usually 25–35% smaller than JPEG at the same visual quality and supports transparency, and every current browser supports it. JPEG remains the safest choice for email attachments, print shops and old software. PNG is for screenshots, logos and anything that needs lossless pixels or alpha." } },
+    { "@type": "Question", "name": "What quality setting should I use?",
+      "acceptedAnswer": { "@type": "Answer", "text": "For photos, 75–82 is the practical range: the file shrinks dramatically and the difference is hard to see at normal viewing size. Below 60 you get visible blocking in gradients and skin tones. Quality has no effect on PNG, which is always lossless." } },
+    { "@type": "Question", "name": "Why did my image stay the same size or get bigger?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Two common causes: the original was already heavily compressed, so re-encoding at high quality adds pixels noise back; or you converted a small JPEG to PNG, which is lossless and much larger. Resizing the dimensions down is the single biggest saving — halving width and height quarters the pixel count." } },
+    { "@type": "Question", "name": "What is the largest batch it can handle?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It depends on your device memory. On a laptop, fifty 12-megapixel photos are comfortable because images are processed one at a time and only the output blobs are kept. Phones handle smaller batches; if the tab becomes sluggish, reload and work in groups of ten." } }
+  ]
+},
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ToolDeck tools", "item": "https://rhrjgkrwk.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "Batch image tools", "item": "https://rhrjgkrwk.github.io/image-tools/" }
+  ]
+}]
+</script>
+</head>
+<body data-accent="image">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">ToolDeck <small>free tools</small></a>
+    <nav class="nav" aria-label="Main menu">
+      <a href="../compound-interest/">Compound interest</a>
+      <a href="../mortgage-payoff/">Mortgage payoff</a>
+      <a href="../freelance-rate/">Freelance rate</a>
+      <a href="../image-tools/" class="is-active" aria-current="page">Image tools</a>
+      <a href="../ai-stack/">AI stack</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge-top">🖼️ Images · runs entirely on your device</span>
+      <h1>Resize, convert and <strong>strip EXIF</strong><br>from a whole folder at once</h1>
+      <p>Drop in as many photos as you like, choose the size and format, and download the batch. Nothing is uploaded — the work happens in this tab, so it is as private as opening the file.</p>
+      <ul class="hero-facts">
+        <li>JPEG · PNG · WebP</li>
+        <li>Batch resize &amp; compress</li>
+        <li>EXIF &amp; GPS removed</li>
+        <li>ZIP download</li>
+        <li>No upload, no account</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="local-note">
+      <span aria-hidden="true">🔒</span>
+      <span><b>Nothing leaves your browser.</b> Files are read locally with the File API and encoded with the browser's own image codec. There is no upload, no server and no copy of your images anywhere but your device.</span>
+    </div>
+
+    <div class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9274941720298569" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <span class="ad-note">Advertisement · fills automatically after AdSense approval</span>
+    </div>
+
+    <section class="section">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop images here or press Enter to choose files">
+        <div class="dz-icon" aria-hidden="true">⬆</div>
+        <p class="dz-title">Drop images here</p>
+        <p class="dz-sub">or <span class="link">browse files</span> · you can also paste from the clipboard</p>
+        <p class="dz-hint">JPEG, PNG, WebP, GIF and AVIF · processed one at a time, in this tab</p>
+        <input type="file" id="file-input" accept="image/*" multiple hidden>
+      </div>
+
+      <div class="card" id="settings" hidden>
+        <div class="grid grid--2">
+          <div>
+            <div class="field">
+              <span class="field-label">Resize mode</span>
+              <div class="segmented" role="group" aria-label="Resize mode">
+                <button type="button" id="mode-fit" aria-pressed="true">Fit within</button>
+                <button type="button" id="mode-exact" aria-pressed="false">Exact</button>
+                <button type="button" id="mode-percent" aria-pressed="false">Percent</button>
+              </div>
+            </div>
+
+            <div class="field-row" id="pixel-row">
+              <div class="field">
+                <label for="max-w">Max width</label>
+                <div class="input-unit"><input id="max-w" class="input" type="text" inputmode="numeric" value="1600"><span class="unit">px</span></div>
+              </div>
+              <div class="field">
+                <label for="max-h">Max height</label>
+                <div class="input-unit"><input id="max-h" class="input" type="text" inputmode="numeric" value="1600"><span class="unit">px</span></div>
+              </div>
+            </div>
+
+            <div class="field" id="percent-row" hidden>
+              <label for="percent">Scale</label>
+              <div class="range-row">
+                <input id="percent" type="range" min="5" max="200" step="5" value="50">
+                <output class="range-val" id="percent-val">50%</output>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Output format</span>
+              <div class="segmented" role="group" aria-label="Output format">
+                <button type="button" id="fmt-keep" aria-pressed="true">Keep</button>
+                <button type="button" id="fmt-webp" aria-pressed="false">WebP</button>
+                <button type="button" id="fmt-jpeg" aria-pressed="false">JPEG</button>
+                <button type="button" id="fmt-png" aria-pressed="false">PNG</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="field">
+              <label for="quality">Quality</label>
+              <div class="range-row">
+                <input id="quality" type="range" min="40" max="100" step="1" value="80">
+                <output class="range-val" id="quality-val">80</output>
+              </div>
+              <span class="hint" id="quality-hint">Applies to JPEG and WebP. 75–82 is the sweet spot for photos.</span>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="bg-color">Background for transparency</label>
+                <input id="bg-color" class="input color-input" type="color" value="#ffffff">
+                <span class="hint">Used when a transparent PNG becomes JPEG.</span>
+              </div>
+              <div class="field">
+                <label for="suffix">Filename suffix</label>
+                <input id="suffix" class="input" type="text" value="-web" autocomplete="off">
+              </div>
+            </div>
+
+            <label class="check"><input type="checkbox" id="metadata" checked> <span><b>Remove EXIF, GPS and camera metadata</b> — re-encoding through the canvas writes pixels only.</span></label>
+            <label class="check"><input type="checkbox" id="open-after"> <span>Download each file as soon as it is ready.</span></label>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:14px">
+          <button type="button" class="btn btn--lg" id="process-btn">Convert all</button>
+          <button type="button" class="btn btn--ghost" id="zip-btn" disabled>Download all as ZIP</button>
+          <button type="button" class="btn btn--ghost" id="clear-btn">Clear list</button>
+        </div>
+      </div>
+
+      <div class="card" id="summary-card" hidden style="margin-top:16px">
+        <ul class="stat-grid">
+          <li class="stat"><dl><dt>Images</dt><dd id="sum-count">0</dd></dl></li>
+          <li class="stat"><dl><dt>Before</dt><dd id="sum-before">0 MB</dd></dl></li>
+          <li class="stat"><dl><dt>After</dt><dd id="sum-after">0 MB</dd></dl></li>
+          <li class="stat stat--good"><dl><dt>Saved</dt><dd id="sum-saved">0%</dd></dl></li>
+        </ul>
+        <p class="hint" id="sum-note" style="margin-top:10px"></p>
+      </div>
+
+      <div class="table-wrap" id="list-wrap" hidden style="margin-top:16px">
+        <table class="data">
+          <thead><tr><th>Image</th><th>Dimensions</th><th>Before</th><th>After</th><th>Saved</th><th></th></tr></thead>
+          <tbody id="list-body"></tbody>
+        </table>
+      </div>
+      <p class="table-cap" id="list-cap" hidden></p>
+    </section>
+
+    <section class="section">
+      <h2>Presets worth knowing</h2>
+      <div class="grid grid--4">
+        <div class="card">
+          <span class="field-label">Email &amp; chat</span>
+          <p style="font-size:.88rem;margin:0">1600 px long edge, JPEG 80. A 4 MB phone photo becomes roughly 300 KB and looks identical on a screen.</p>
+        </div>
+        <div class="card">
+          <span class="field-label">Website hero</span>
+          <p style="font-size:.88rem;margin:0">2000 px wide, WebP 78. Add a second copy at 800 px for mobile if your CMS does not generate one.</p>
+        </div>
+        <div class="card">
+          <span class="field-label">Marketplace listing</span>
+          <p style="font-size:.88rem;margin:0">1600 px, JPEG 82, metadata stripped. eBay, Etsy and most platforms recompress anyway; starting smaller avoids their artefacts.</p>
+        </div>
+        <div class="card">
+          <span class="field-label">Before sharing publicly</span>
+          <p style="font-size:.88rem;margin:0">Any size, metadata removed. GPS coordinates in a phone photo can point at your home address.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9274941720298569" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <span class="ad-note">Advertisement</span>
+    </div>
+
+    <section class="section">
+      <h2>What happens when you press convert</h2>
+      <div class="card prose">
+        <h3>1. Decode</h3>
+        <p>Each file is decoded by <code>createImageBitmap()</code> with <code>imageOrientation: "from-image"</code>, which applies the EXIF rotation flag so phone photos are not sideways. The decoded bitmap exists only in memory.</p>
+        <h3>2. Draw at the new size</h3>
+        <p>The bitmap is drawn onto a canvas at the target dimensions with high-quality smoothing. "Fit within" preserves the aspect ratio and never enlarges; "Exact" forces the width and height you type, which can distort; "Percent" scales from the original.</p>
+        <h3>3. Encode</h3>
+        <p><code>canvas.toBlob()</code> runs the browser's own encoder — the same one that produced the images you see on any website — at the quality you chose. The result is a new file containing pixels and nothing else.</p>
+        <h3>4. Why metadata disappears</h3>
+        <p>A camera JPEG carries EXIF blocks: GPS coordinates, capture time, camera and lens serial numbers, sometimes a thumbnail of the original. The canvas has no concept of those blocks, so the encoded file starts with a bare header. That is also why re-encoding is the standard way to remove location data before posting a photo.</p>
+        <h3>5. Formats, briefly</h3>
+        <p>WebP at the same quality is typically 25–35% smaller than JPEG and supports transparency, which makes it the default choice for the web. JPEG is universal and still the safe option for email, print shops and older software. PNG is lossless with alpha — right for screenshots, logos and diagrams, wasteful for photographs. GIF is not a good output target; if you need animation this tool will keep only the first frame.</p>
+        <h3>What it will not do</h3>
+        <p>It does not batch-rename folders on disk, run in the background when the tab is closed, or decode HEIC files that your browser cannot read. Very large images (over about 40 megapixels) may hit a device memory limit. It also does not add metadata back — by design.</p>
+        <p class="disclaimer">This tool modifies copies in memory; your original files are never touched. Keep the originals if you may need the metadata later.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Frequently asked questions</h2>
+      <details class="faq" open>
+        <summary>Are my images uploaded anywhere?</summary>
+        <div class="a"><p>No. The page uses the browser File API, a canvas and <code>toBlob()</code>. You can verify it yourself: open your browser's network panel while converting and watch the request list stay empty apart from the ad script.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Does this remove GPS data from phone photos?</summary>
+        <div class="a"><p>Yes, along with all other EXIF tags. Leave "Remove EXIF" checked (it is on by default) and the output contains pixels only. If you need to prove it, a metadata viewer such as ExifTool will report no tags on the result.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Why did a photo get bigger after conversion?</summary>
+        <div class="a"><p>Usually because the original was already compressed hard or small. Re-encoding at quality 90 can restore noise and add bytes; converting a JPEG to PNG is always larger. Lower the quality to 75–80 or reduce the dimensions, which is what actually saves space.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Is the ZIP a real archive?</summary>
+        <div class="a"><p>Yes — a standard ZIP file built in the page with no compression (images are already compressed). Windows Explorer, macOS Finder and Google Drive all open it normally.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Can I convert HEIC from an iPhone?</summary>
+        <div class="a"><p>Only if your browser can decode it. Chrome, Edge and Firefox generally cannot; Safari can. On iPhone, set Settings → Camera → Formats → Most Compatible to get JPEG directly, or export through the Photos app which converts automatically.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Is there a file count or size limit?</summary>
+        <div class="a"><p>No hard limit in the page. The practical limit is device memory: images are processed one at a time, but output blobs stay in memory for the ZIP. A few hundred web-sized images are fine on a laptop; thousands are better done in batches.</p></div>
+      </details>
+    </section>
+
+    <section class="section">
+      <h2>More free tools</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="../compound-interest/"><b>Compound interest &amp; FIRE calculator</b><span>Monthly contributions, dividends and a retirement target.</span></a>
+        <a class="tool-card" href="../mortgage-payoff/"><b>Mortgage payoff calculator</b><span>Extra payments, PMI and refinance breakeven.</span></a>
+        <a class="tool-card" href="../freelance-rate/"><b>Freelance rate calculator</b><span>The hourly rate your take-home actually needs.</span></a>
+        <a class="tool-card" href="../ai-stack/"><b>AI &amp; developer SaaS directory</b><span>20+ tools compared by price and free tier.</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="links">
+      <a href="../">ToolDeck</a>
+      <a href="../compound-interest/">Compound interest</a>
+      <a href="../mortgage-payoff/">Mortgage payoff</a>
+      <a href="../freelance-rate/">Freelance rate</a>
+      <a href="../image-tools/">Image tools</a>
+      <a href="../ai-stack/">AI stack</a>
+    </div>
+    <p>All processing happens in your browser. Originals are never modified or uploaded.</p>
+    <p>© 2026 ToolDeck · contact: rhrjgkrwk@gmail.com</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

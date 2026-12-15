@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Hourly Rate Calculator + SaaS Margin &amp; LTV (2026)</title>
+<meta name="description" content="Work out the hourly, day and project rate that actually pays your target take-home after tax, expenses and unbillable time. Plus a SaaS unit-economics panel: gross margin, LTV, CAC payback and breakeven customers.">
+<meta name="keywords" content="freelance rate calculator, hourly rate calculator, freelance pricing, contractor rate, SaaS gross margin calculator, LTV CAC calculator, CAC payback, break-even customers, consultant day rate">
+<link rel="canonical" href="https://rhrjgkrwk.github.io/freelance-rate/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b1b2b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolDeck">
+<meta property="og:title" content="Freelance Rate &amp; SaaS Margin Calculator">
+<meta property="og:description" content="The rate that pays your bills after tax, expenses and unbillable hours — plus LTV, CAC payback and breakeven customers for a subscription product.">
+<meta property="og:url" content="https://rhrjgkrwk.github.io/freelance-rate/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://rhrjgkrwk.github.io/freelance-rate/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Freelance Rate &amp; SaaS Margin Calculator">
+<meta name="twitter:description" content="Your real hourly rate after tax, expenses and admin time — and the unit economics of the product you sell.">
+<meta name="twitter:image" content="https://rhrjgkrwk.github.io/freelance-rate/og.png">
+<meta name="google-adsense-account" content="ca-pub-9274941720298569">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9274941720298569" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1b2b'/%3E%3Cpath d='M9 22l5-12 4 8 5-6' stroke='%23d5c4ff' stroke-width='2.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+[{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Freelance Hourly Rate and SaaS Margin Calculator",
+  "url": "https://rhrjgkrwk.github.io/freelance-rate/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en-US",
+  "isAccessibleForFree": true,
+  "description": "Calculates the freelance hourly, day, retainer and project price needed to hit a target after-tax income, and computes SaaS gross margin, LTV, CAC payback, LTV:CAC and breakeven customer count.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "ToolDeck" }
+},
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What hourly rate should a freelancer charge?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Divide what the year must produce by the hours you can actually bill. If you need $90,000 after tax, set aside $12,000 of expenses, work 46 weeks at 40 hours with 65% of them billable, you have about 1,196 billable hours and need roughly $130 an hour before a platform fee. Charging the take-home figure divided by 2,080 full-time hours is the classic mistake: it ignores tax, unbilled time and overhead." } },
+    { "@type": "Question", "name": "How much should I add for unbillable time?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Most solo operators bill 50–70% of their working hours. The rest goes to sales, proposals, invoicing, admin, learning and gaps between projects. If you bill 60% instead of 100%, every billable hour carries 1.67 hours of your week, so the rate rises by about two thirds." } },
+    { "@type": "Question", "name": "What is a good gross margin for a SaaS product?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Software companies usually target 70–85% gross margin. Below 60% there is little left for sales and development after hosting, support and payment processing; above 85% is typical for pure software with low data costs. Gross margin is (revenue − hosting − support − processing) ÷ revenue." } },
+    { "@type": "Question", "name": "What LTV:CAC ratio should I aim for?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Three to one is the common rule: a customer should be worth three times what it cost to acquire them. Under 1:1 you lose money on every customer; far above 5:1 often means you are underinvesting in growth. Pair it with CAC payback — under 12 months keeps a bootstrapped business from running out of cash." } },
+    { "@type": "Question", "name": "How is LTV calculated?",
+      "acceptedAnswer": { "@type": "Answer", "text": "LTV = average revenue per account × gross margin ÷ monthly churn rate. A $49 plan at 72% margin with 3% monthly churn is worth about $1,176 of gross profit over its life (1 ÷ 0.03 = 33 months). Using revenue instead of gross profit overstates it by the margin." } },
+    { "@type": "Question", "name": "Should I quote a day rate or an hourly rate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Quote the unit that matches how the work is bought. Clients buying outcomes respond better to a fixed project price; clients buying availability prefer a day rate or retainer. Either way, derive it from the hourly number so the annual target still holds — the day rate here is eight billable hours, not eight hours at the office." } }
+  ]
+},
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ToolDeck calculators", "item": "https://rhrjgkrwk.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "Freelance rate calculator", "item": "https://rhrjgkrwk.github.io/freelance-rate/" }
+  ]
+}]
+</script>
+</head>
+<body data-accent="freelance">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">ToolDeck <small>free calculators</small></a>
+    <nav class="nav" aria-label="Main menu">
+      <a href="../compound-interest/">Compound interest</a>
+      <a href="../mortgage-payoff/">Mortgage payoff</a>
+      <a href="../freelance-rate/" class="is-active" aria-current="page">Freelance rate</a>
+      <a href="../image-tools/">Image tools</a>
+      <a href="../ai-stack/">AI stack</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge-top">💼 Freelance &amp; SaaS · 2026</span>
+      <h1>The rate that actually pays you, <strong>and the margin</strong><br>behind the product you sell</h1>
+      <p>Turn a take-home target into an hourly rate that survives tax, expenses and the hours nobody pays for — then check whether your subscription has the margin, LTV and payback to be worth running.</p>
+      <ul class="hero-facts">
+        <li>After-tax take-home target</li>
+        <li>Unbillable time built in</li>
+        <li>Day rate, retainer, project price</li>
+        <li>Gross margin, LTV, CAC payback</li>
+        <li>Breakeven customers</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9274941720298569" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <span class="ad-note">Advertisement · fills automatically after AdSense approval</span>
+    </div>
+
+    <section class="section">
+      <div class="grid grid--sidebar">
+        <div class="card">
+          <h2 style="font-size:1rem">Your year</h2>
+          <div class="field-row">
+            <div class="field">
+              <label for="takehome">Target take-home pay</label>
+              <div class="input-unit"><input id="takehome" class="input" type="text" inputmode="decimal" value="90,000" autocomplete="off"><span class="unit">$/yr</span></div>
+            </div>
+            <div class="field">
+              <label for="tax">Effective tax rate</label>
+              <div class="input-unit"><input id="tax" class="input" type="text" inputmode="decimal" value="30" autocomplete="off"><span class="unit">%</span></div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="expenses">Business expenses</label>
+              <div class="input-unit"><input id="expenses" class="input" type="text" inputmode="decimal" value="12,000" autocomplete="off"><span class="unit">$/yr</span></div>
+            </div>
+            <div class="field">
+              <label for="retirement">Retirement set-aside</label>
+              <div class="input-unit"><input id="retirement" class="input" type="text" inputmode="decimal" value="0" autocomplete="off"><span class="unit">$/yr</span></div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="weeks">Weeks worked</label>
+              <div class="input-unit"><input id="weeks" class="input" type="text" inputmode="decimal" value="46" autocomplete="off"><span class="unit">/yr</span></div>
+            </div>
+            <div class="field">
+              <label for="hours">Hours per week</label>
+              <div class="input-unit"><input id="hours" class="input" type="text" inputmode="decimal" value="40" autocomplete="off"><span class="unit">hr</span></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="billable">Billable share of those hours</label>
+            <div class="range-row">
+              <input id="billable" type="range" min="20" max="100" step="1" value="65">
+              <output class="range-val" id="billable-val">65%</output>
+            </div>
+            <span class="hint">Everything else is sales, proposals, invoicing, admin, learning and gaps between projects. 50–70% is normal for a solo business.</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="platform">Platform / agency fee</label>
+              <div class="input-unit"><input id="platform" class="input" type="text" inputmode="decimal" value="0" autocomplete="off"><span class="unit">%</span></div>
+            </div>
+            <div class="field">
+              <label for="buffer">Safety margin</label>
+              <div class="input-unit"><input id="buffer" class="input" type="text" inputmode="decimal" value="10" autocomplete="off"><span class="unit">%</span></div>
+            </div>
+          </div>
+          <p class="hint" id="hours-note"></p>
+        </div>
+
+        <div>
+          <div class="result" aria-live="polite">
+            <div class="result-head">
+              <h2>Quote this hourly rate</h2>
+              <span class="note" id="rate-note">after tax, costs and unbillable time</span>
+            </div>
+            <p class="big-number"><span class="v" id="out-rate">$131</span><span class="u">/billable hour</span></p>
+            <p class="sub-number" id="out-sub"></p>
+
+            <ul class="stat-grid">
+              <li class="stat"><dl><dt>Billable hours</dt><dd id="out-hours">1,196<small>/yr</small></dd></dl></li>
+              <li class="stat"><dl><dt>Day rate</dt><dd id="out-day">$1,045</dd></dl></li>
+              <li class="stat"><dl><dt>Monthly retainer</dt><dd id="out-month">$13,016</dd></dl></li>
+              <li class="stat"><dl><dt>You keep / hour</dt><dd id="out-keep">$75</dd></dl></li>
+            </ul>
+
+            <ul class="bars" style="margin-top:16px">
+              <li>
+                <div class="row"><span>Revenue target for the year</span><b id="rev-label">$156,190</b></div>
+                <div class="track"><div class="fill" style="width:100%"></div></div>
+              </li>
+              <li>
+                <div class="row"><span>Expenses</span><b id="exp-label">$12,000</b></div>
+                <div class="track"><div class="fill fill--alt" id="exp-bar" style="width:8%"></div></div>
+              </li>
+              <li>
+                <div class="row"><span>Tax on profit</span><b id="tax-label">$43,257</b></div>
+                <div class="track"><div class="fill fill--alt" id="tax-bar" style="width:28%"></div></div>
+              </li>
+              <li>
+                <div class="row"><span>Your take-home</span><b id="net-label">$90,000</b></div>
+                <div class="track"><div class="fill" id="net-bar" style="width:58%"></div></div>
+              </li>
+            </ul>
+            <div class="btn-row" style="margin-top:14px">
+              <button type="button" class="btn btn--ghost" id="copy-btn">Copy summary</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px">
+            <h2 style="font-size:1rem">Project quote</h2>
+            <div class="field-row" style="margin-top:8px">
+              <div class="field">
+                <label for="proj-hours">Estimated hours</label>
+                <div class="input-unit"><input id="proj-hours" class="input" type="text" inputmode="decimal" value="40" autocomplete="off"><span class="unit">hr</span></div>
+              </div>
+              <div class="field">
+                <label for="proj-buffer">Quote buffer</label>
+                <div class="input-unit"><input id="proj-buffer" class="input" type="text" inputmode="decimal" value="15" autocomplete="off"><span class="unit">%</span></div>
+              </div>
+            </div>
+            <p class="big-number" style="margin-top:6px"><span class="v" id="out-proj" style="font-size:1.8rem">$6,006</span></p>
+            <p class="sub-number" id="proj-sub" style="margin-bottom:0"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>What different rates actually leave you</h2>
+      <p class="section-lead">The same billable hours and costs, priced at a range of hourly rates. This is the honest version of "I charge $100 an hour".</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Hourly rate</th><th>Annual revenue</th><th>After expenses &amp; tax</th><th>Take-home per billable hour</th><th></th></tr></thead>
+          <tbody id="ladder-body"></tbody>
+        </table>
+      </div>
+      <p class="table-cap" id="ladder-cap"></p>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9274941720298569" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <span class="ad-note">Advertisement</span>
+    </div>
+
+    <section class="section">
+      <h2>SaaS unit economics</h2>
+      <p class="section-lead">If you sell a subscription instead of hours, the questions are margin, payback and how many customers cover the bills.</p>
+      <div class="grid grid--2">
+        <div class="card">
+          <div class="field-row">
+            <div class="field">
+              <label for="mrr">MRR</label>
+              <div class="input-unit"><input id="mrr" class="input" type="text" inputmode="decimal" value="4,900" autocomplete="off"><span class="unit">$/mo</span></div>
+            </div>
+            <div class="field">
+              <label for="customers">Paying customers</label>
+              <div class="input-unit"><input id="customers" class="input" type="text" inputmode="decimal" value="100" autocomplete="off"><span class="unit">#</span></div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="cogs">Hosting / COGS per customer</label>
+              <div class="input-unit"><input id="cogs" class="input" type="text" inputmode="decimal" value="8" autocomplete="off"><span class="unit">$/mo</span></div>
+            </div>
+            <div class="field">
+              <label for="support">Support per customer</label>
+              <div class="input-unit"><input id="support" class="input" type="text" inputmode="decimal" value="4" autocomplete="off"><span class="unit">$/mo</span></div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="processing">Payment processing</label>
+              <div class="input-unit"><input id="processing" class="input" type="text" inputmode="decimal" value="2.9" autocomplete="off"><span class="unit">%</span></div>
+            </div>
+            <div class="field">
+              <label for="fixed">Fixed costs</label>
+              <div class="input-unit"><input id="fixed" class="input" type="text" inputmode="decimal" value="1,500" autocomplete="off"><span class="unit">$/mo</span></div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="churn">Monthly churn</label>
+              <div class="input-unit"><input id="churn" class="input" type="text" inputmode="decimal" value="3" autocomplete="off"><span class="unit">%</span></div>
+            </div>
+            <div class="field">
+              <label for="cac">CAC</label>
+              <div class="input-unit"><input id="cac" class="input" type="text" inputmode="decimal" value="300" autocomplete="off"><span class="unit">$</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="target-margin">Target gross margin (for price floor)</label>
+            <div class="input-unit"><input id="target-margin" class="input" type="text" inputmode="decimal" value="80" autocomplete="off"><span class="unit">%</span></div>
+          </div>
+          <p class="hint" id="saas-note"></p>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <div class="result-head">
+            <h2>Unit economics</h2>
+            <span class="note" id="saas-arr">$58,800 ARR</span>
+          </div>
+          <p class="big-number"><span class="v" id="out-gm">72%</span><span class="u">gross margin</span></p>
+          <p class="sub-number" id="out-arpu"></p>
+          <ul class="kv-list">
+            <li><span>Gross profit per customer<small>after hosting, support and payment fees</small></span><span id="out-gppc">—</span></li>
+            <li><span>LTV<small>gross profit × expected lifetime</small></span><span id="out-ltv">—</span></li>
+            <li><span>CAC payback</span><span id="out-payback">—</span></li>
+            <li><span>LTV : CAC</span><span id="out-ltvcac">—</span></li>
+            <li><span>Breakeven customers<small>covers fixed costs</small></span><span id="out-breakeven">—</span></li>
+            <li><span>Price floor for target margin</span><span id="out-floor">—</span></li>
+            <li><span>Net after fixed costs</span><span id="out-net">—</span></li>
+          </ul>
+          <p class="hint" id="saas-verdict" style="margin-top:12px"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>How the rate is built</h2>
+      <div class="card prose">
+        <h3>Start from the money you need, not from the market</h3>
+        <p>The market rate is a ceiling; your cost of living is the floor. Take the after-tax income you need, gross it up for tax, add business expenses, then divide by the hours you can genuinely bill. At a 30% effective rate, $90,000 of take-home needs $128,571 of pre-tax profit; $12,000 of expenses brings the revenue to $140,571; a 10% safety margin pushes it to $156,190.</p>
+        <h3>Unbillable time is the part everyone forgets</h3>
+        <p>A 40-hour week at 65% billable yields 26 billable hours — 1,196 a year over 46 working weeks. Quoting $100 an hour at that utilization produces $119,600 of revenue, not the $208,000 that $100 × 40 × 52 suggests. Every hour of admin, proposals and marketing is carried by the hours that do get paid.</p>
+        <h3>Taxes for a self-employed person</h3>
+        <p>In the US, a sole proprietor pays income tax plus self-employment tax of 15.3% on net earnings, with half of the SE tax deductible. Combined effective rates of 25–35% are common at middle incomes and higher in states with income tax. Use your own effective rate, not the marginal bracket: it is total tax divided by total profit.</p>
+        <h3>Gross margin, LTV and payback</h3>
+        <p>For a subscription product, gross margin is revenue minus hosting, support and payment processing, divided by revenue. LTV is gross profit per customer multiplied by expected lifetime (1 ÷ monthly churn). CAC payback is acquisition cost divided by monthly gross profit — the number that decides whether a bootstrapped company survives its own growth. LTV:CAC around 3 is healthy; below 1 you lose money on every sale.</p>
+        <h3>When to raise the rate</h3>
+        <p>If you are booked more than 80% of the time and turning work away, the rate is too low. Raise it 15–20% for new clients only and watch the close rate: losing a third of enquiries at a 20% higher price still leaves you with more revenue and fewer hours. Existing clients can be moved at renewal.</p>
+        <p class="disclaimer">Estimates based on the inputs you provide. Tax rules differ by country and entity type; confirm with an accountant before setting prices or filing.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Frequently asked questions</h2>
+      <details class="faq" open>
+        <summary>Why is my calculated rate so much higher than what clients pay?</summary>
+        <div class="a"><p>Because it includes tax, expenses and the hours you cannot bill. A rate of $131 an hour produces about $90,000 of take-home at 1,196 billable hours — the same as a $128,000 gross salary would in a bad year. If local market rates sit far below that, either the target income, the utilization or the expense base has to change.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Should I use 2,080 hours in the calculation?</summary>
+        <div class="a"><p>No. 2,080 is 40 hours × 52 weeks of paid employment, where holidays, sick days and admin are paid for you. As a freelancer you are only paid for hours a client accepts an invoice for. Use weeks actually worked × hours per week × billable share.</p></div>
+      </details>
+      <details class="faq">
+        <summary>What counts as a business expense here?</summary>
+        <div class="a"><p>Software and subscriptions, hardware replacement, insurance, accounting, advertising, coworking, bank and payment fees, professional development. Not your personal rent or groceries. A reasonable rule is 8–15% of revenue for a solo service business.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Is a 3% monthly churn normal for SaaS?</summary>
+        <div class="a"><p>For SMB self-serve products, 3–5% monthly (roughly 30–45% a year) is common; enterprise contracts run under 1%. Churn drives LTV more than price does: halving churn doubles LTV, while a 10% price increase adds about 10%.</p></div>
+      </details>
+      <details class="faq">
+        <summary>What does the price floor mean?</summary>
+        <div class="a"><p>It is the lowest price that still hits your target gross margin once hosting, support and processing are paid. If variable cost is $13.72 per customer and you want 80% margin, the floor is about $69 — below that, every extra customer dilutes rather than adds profit.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Does this work for agencies with several people?</summary>
+        <div class="a"><p>Partially. For a team, replace "your take-home" with total payroll cost (salary plus employer taxes and benefits) and keep the same structure; utilization and expenses per person still apply. Add a margin line for non-billable leadership time.</p></div>
+      </details>
+    </section>
+
+    <section class="section">
+      <h2>More free tools</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="../compound-interest/"><b>Compound interest &amp; FIRE calculator</b><span>What the money you keep turns into over 20 years.</span></a>
+        <a class="tool-card" href="../mortgage-payoff/"><b>Mortgage payoff calculator</b><span>Extra payments, PMI and refinance breakeven.</span></a>
+        <a class="tool-card" href="../image-tools/"><b>Batch image resizer &amp; EXIF stripper</b><span>Client-ready images without an upload.</span></a>
+        <a class="tool-card" href="../ai-stack/"><b>AI &amp; developer SaaS directory</b><span>What to actually pay for in 2026.</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="links">
+      <a href="../">ToolDeck</a>
+      <a href="../compound-interest/">Compound interest</a>
+      <a href="../mortgage-payoff/">Mortgage payoff</a>
+      <a href="../freelance-rate/">Freelance rate</a>
+      <a href="../image-tools/">Image tools</a>
+      <a href="../ai-stack/">AI stack</a>
+    </div>
+    <p>Planning estimates, not tax or accounting advice. All calculations run locally in your browser.</p>
+    <p>© 2026 ToolDeck · contact: rhrjgkrwk@gmail.com</p>
+  </div>
+</footer>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

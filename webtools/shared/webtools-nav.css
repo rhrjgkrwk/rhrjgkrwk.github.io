@@ -1,4 +1,4 @@
-/* 바다한입 루트 — 무료 계산기 7종 내비게이션
+/* 바다한입 루트 — 무료 웹툴 12종 내비게이션
    scripts/merge_webtools.py 가 사이트의 모든 페이지에 자동 주입한다.
    사이트 CSS(--navy 등)와 독립적으로 동작하도록 값을 직접 지정한다. */
 .wt-nav {
@@ -16,11 +16,21 @@
   padding: 0 16px;
 }
 .wt-nav h2 {
-  margin: 0 0 14px;
-  font-size: 1rem;
+  margin: 0 0 16px;
+  font-size: 1.02rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   color: #ffffff;
+}
+.wt-nav-group { margin: 0 0 16px; }
+.wt-nav-group:last-of-type { margin-bottom: 0; }
+.wt-nav h3 {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: #9fb8c6;
 }
 .wt-nav ul {
   list-style: none;
@@ -48,7 +58,7 @@
   text-decoration: none;
 }
 .wt-nav .wt-nav-note {
-  margin: 14px 0 0;
+  margin: 16px 0 0;
   font-size: 0.82rem;
   color: #9fb8c6;
 }

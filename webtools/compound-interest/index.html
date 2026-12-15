@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Interest Calculator — Monthly Contributions, Dividends &amp; FIRE (2026)</title>
+<meta name="description" content="Free compound interest calculator with monthly contributions, dividend reinvestment (DRIP) and inflation. See growth charts, a year-by-year table, passive dividend income and your FIRE number — all in your browser.">
+<meta name="keywords" content="compound interest calculator, dividend reinvestment calculator, DRIP calculator, FIRE calculator, monthly contribution calculator, future value calculator, inflation adjusted return, retirement calculator USA">
+<link rel="canonical" href="https://rhrjgkrwk.github.io/compound-interest/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b1b2b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolDeck">
+<meta property="og:title" content="Compound Interest Calculator with Dividends &amp; FIRE — 2026">
+<meta property="og:description" content="Enter a starting balance, monthly contributions and a dividend yield. Get the compounded balance, real (inflation-adjusted) value, yearly dividend income and the portfolio you need to retire.">
+<meta property="og:url" content="https://rhrjgkrwk.github.io/compound-interest/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://rhrjgkrwk.github.io/compound-interest/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compound Interest Calculator with Dividends &amp; FIRE">
+<meta name="twitter:description" content="Monthly contributions, DRIP, inflation and a FIRE target — one screen, no sign-up, nothing leaves your browser.">
+<meta name="twitter:image" content="https://rhrjgkrwk.github.io/compound-interest/og.png">
+<meta name="google-adsense-account" content="ca-pub-9274941720298569">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9274941720298569" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1b2b'/%3E%3Cpath d='M6 24c6-1 9-4 11-9s3-7 9-8' stroke='%237fe0e8' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+[{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Compound Interest Calculator with Dividends and FIRE",
+  "url": "https://rhrjgkrwk.github.io/compound-interest/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Works offline in any modern browser",
+  "inLanguage": "en-US",
+  "isAccessibleForFree": true,
+  "description": "A compound interest calculator that models monthly contributions, dividend reinvestment, fund fees and inflation, then shows the growth chart, a year-by-year table and the FIRE number for a target annual spending level.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "ToolDeck" }
+},
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How is compound interest calculated with monthly contributions?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Each month the balance is multiplied by the monthly equivalent of the annual rate, then the contribution is added. The monthly rate is (1 + annual rate) ^ (1/12) – 1, so twelve months produce exactly the annual figure you entered. Because growth applies to the balance plus everything already earned, the curve is exponential rather than linear." } },
+    { "@type": "Question", "name": "What is the difference between the annual return and the dividend yield in this calculator?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The annual return is capital growth — the price appreciation of the holding. The dividend yield is cash paid out by the holding. When reinvestment is on, dividends buy more shares, so the two add up: 5% growth plus a 2% dividend compounds like 7% a year. When reinvestment is off, dividends are tracked as cash income and do not compound." } },
+    { "@type": "Question", "name": "Why does the inflation-adjusted balance look so much smaller?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The calculator divides the ending balance by (1 + inflation) ^ years to express it in today's dollars. At 2.5% inflation over 30 years, prices roughly double, so $1,000,000 then buys about what $476,000 buys now. Both numbers are correct — one is nominal, one is purchasing power." } },
+    { "@type": "Question", "name": "What withdrawal rate should I use for FIRE?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The 4% rule comes from the Trinity study and Bengen's work on 30-year US retirements. It implies a portfolio of 25 times annual spending. Longer retirements, high fees or a conservative temperament argue for 3.25–3.5%, which means 29–31 times spending. This calculator lets you set any rate and shows the resulting target." } },
+    { "@type": "Question", "name": "Does this include taxes?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Returns here are pre-tax. For a taxable brokerage account, cut the annual return by your expected drag from dividends and realized gains; for a 401(k) or IRA, the compounding matches these numbers and tax appears only on withdrawal." } },
+    { "@type": "Question", "name": "Is my data sent anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. All arithmetic runs in JavaScript inside your browser. No balance, contribution or target you type is uploaded, stored on a server or attached to an account." } }
+  ]
+},
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ToolDeck calculators", "item": "https://rhrjgkrwk.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "Compound Interest & FIRE Calculator", "item": "https://rhrjgkrwk.github.io/compound-interest/" }
+  ]
+}]
+</script>
+</head>
+<body data-accent="invest">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">ToolDeck <small>free calculators</small></a>
+    <nav class="nav" aria-label="Main menu">
+      <a href="../compound-interest/" class="is-active" aria-current="page">Compound interest</a>
+      <a href="../mortgage-payoff/">Mortgage payoff</a>
+      <a href="../freelance-rate/">Freelance rate</a>
+      <a href="../image-tools/">Image tools</a>
+      <a href="../ai-stack/">AI stack</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge-top">📈 Investing · updated for 2026</span>
+      <h1>Compound interest, <strong>dividends and FIRE</strong><br>in one honest calculation</h1>
+      <p>A starting balance, a monthly contribution and a yield are all it takes. See the compounded balance, the same number in today's dollars, the dividend income it throws off each year, and the portfolio you need to stop working.</p>
+      <ul class="hero-facts">
+        <li>Monthly contributions, start or end of month</li>
+        <li>Dividend reinvestment (DRIP) toggle</li>
+        <li>Inflation-adjusted result</li>
+        <li>FIRE &amp; Coast FIRE targets</li>
+        <li>Year-by-year table</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9274941720298569" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <span class="ad-note">Advertisement · this slot fills automatically once AdSense approves the site</span>
+    </div>
+
+    <section class="section">
+      <div class="grid grid--sidebar">
+        <div class="card">
+          <h2 style="font-size:1rem">Your plan</h2>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="initial">Starting balance</label>
+              <div class="input-unit">
+                <input id="initial" class="input" type="text" inputmode="decimal" value="10,000" autocomplete="off">
+                <span class="unit">USD</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="monthly">Monthly contribution</label>
+              <div class="input-unit">
+                <input id="monthly" class="input" type="text" inputmode="decimal" value="500" autocomplete="off">
+                <span class="unit">USD</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">Contribution timing</span>
+            <div class="segmented" role="group" aria-label="Contribution timing">
+              <button type="button" id="timing-end" aria-pressed="true">End of month</button>
+              <button type="button" id="timing-start" aria-pressed="false">Start of month</button>
+            </div>
+            <span class="hint">Investing on day 1 rather than day 30 adds roughly one extra month of growth per year — about 0.5% on a 20-year result at 7%.</span>
+          </div>
+
+          <div class="field">
+            <label for="years">Years invested</label>
+            <div class="range-row">
+              <input id="years" type="range" min="1" max="50" step="1" value="20" aria-describedby="years-val">
+              <output class="range-val" id="years-val">20 yr</output>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="ret">Annual return (growth)</label>
+              <div class="input-unit">
+                <input id="ret" class="input" type="text" inputmode="decimal" value="5" autocomplete="off">
+                <span class="unit">%/yr</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="div">Dividend yield</label>
+              <div class="input-unit">
+                <input id="div" class="input" type="text" inputmode="decimal" value="2" autocomplete="off">
+                <span class="unit">%/yr</span>
+              </div>
+            </div>
+          </div>
+
+          <label class="check"><input type="checkbox" id="reinvest" checked> <span><b>Reinvest dividends (DRIP)</b> — dividends buy more shares and compound. Turn off to model dividends taken as cash income.</span></label>
+
+          <div class="field-row" style="margin-top:6px">
+            <div class="field">
+              <label for="fee">Fund fee / expense ratio</label>
+              <div class="input-unit">
+                <input id="fee" class="input" type="text" inputmode="decimal" value="0.05" autocomplete="off">
+                <span class="unit">%/yr</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="infl">Inflation</label>
+              <div class="input-unit">
+                <input id="infl" class="input" type="text" inputmode="decimal" value="2.5" autocomplete="off">
+                <span class="unit">%/yr</span>
+              </div>
+            </div>
+          </div>
+          <p class="hint" id="rate-note" role="status"></p>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <div class="result-head">
+            <h2>Projected balance</h2>
+            <span class="note" id="horizon-note">after 20 years</span>
+          </div>
+          <p class="big-number"><span class="v" id="out-end">$295,808</span></p>
+          <p class="sub-number" id="out-sub"></p>
+
+          <ul class="stat-grid">
+            <li class="stat"><dl><dt>You put in</dt><dd id="out-contrib">$130,000</dd></dl></li>
+            <li class="stat stat--good"><dl><dt>Growth earned</dt><dd id="out-gain">$165,808</dd></dl></li>
+            <li class="stat"><dl><dt>In today's $</dt><dd id="out-real">$180,500</dd></dl></li>
+            <li class="stat"><dl><dt>Dividend income</dt><dd id="out-income">$5,916<small>/yr</small></dd></dl></li>
+          </ul>
+
+          <ul class="bars">
+            <li>
+              <div class="row"><span>Contributions</span><b id="bar-contrib-label">44%</b></div>
+              <div class="track"><div class="fill fill--alt" id="bar-contrib" style="width:44%"></div></div>
+            </li>
+            <li>
+              <div class="row"><span>Compounded growth</span><b id="bar-gain-label">56%</b></div>
+              <div class="track"><div class="fill" id="bar-gain" style="width:56%"></div></div>
+            </li>
+          </ul>
+
+          <div class="btn-row" style="margin-top:14px">
+            <button type="button" class="btn btn--ghost" id="copy-btn">Copy summary</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Growth over time</h2>
+      <p class="section-lead">The filled area is the nominal balance; the dashed line shows the same money measured in today's purchasing power.</p>
+      <div class="chart-box">
+        <svg id="chart" viewBox="0 0 760 340" role="img" aria-label="Balance growth chart: nominal, inflation-adjusted and total contributions over time"></svg>
+      </div>
+      <div class="chart-legend">
+        <span><i style="background:var(--accent)"></i> Balance (nominal)</span>
+        <span><i style="background:#94a3b8"></i> Contributions</span>
+        <span><i style="background:#c2410c"></i> Balance in today's dollars</span>
+      </div>
+      <p class="chart-note" id="chart-note"></p>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9274941720298569" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <span class="ad-note">Advertisement</span>
+    </div>
+
+    <section class="section">
+      <div class="grid grid--2">
+        <div class="card">
+          <h2 style="font-size:1rem">🔥 FIRE target</h2>
+          <div class="field-row" style="margin-top:8px">
+            <div class="field">
+              <label for="spend">Annual spending in retirement</label>
+              <div class="input-unit">
+                <input id="spend" class="input" type="text" inputmode="decimal" value="60,000" autocomplete="off">
+                <span class="unit">USD</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="swr">Withdrawal rate</label>
+              <div class="input-unit">
+                <input id="swr" class="input" type="text" inputmode="decimal" value="4" autocomplete="off">
+                <span class="unit">%</span>
+              </div>
+            </div>
+          </div>
+          <p class="big-number" style="margin-top:10px"><span class="v" id="out-fire">$1,500,000</span></p>
+          <p class="sub-number" id="fire-sub">25× your $60,000 of annual spending at a 4% withdrawal rate</p>
+          <ul class="bars">
+            <li>
+              <div class="row"><span>Portfolio progress</span><b id="fire-pct">20%</b></div>
+              <div class="track"><div class="fill" id="fire-bar" style="width:20%"></div></div>
+            </li>
+          </ul>
+          <ul class="kv-list" style="margin-top:12px">
+            <li><span>Time to FI with this plan<small>monthly saving + compounding, spending stays flat</small></span><span id="fire-years">—</span></li>
+            <li><span>Reached on<small>assuming you start today</small></span><span id="fire-date">—</span></li>
+            <li><span>Coast FIRE today<small>no further saving needed, just compounding</small></span><span id="coast-num">—</span></li>
+          </ul>
+          <p class="affiliate-note">Coast FIRE uses your current age and the retirement age below. It is the amount that, left alone, grows into the FIRE number by then.</p>
+          <div class="field-row" style="margin-top:10px">
+            <div class="field">
+              <label for="age">Current age</label>
+              <div class="input-unit"><input id="age" class="input" type="text" inputmode="numeric" value="35" autocomplete="off"><span class="unit">yr</span></div>
+            </div>
+            <div class="field">
+              <label for="retire-age">Retirement age</label>
+              <div class="input-unit"><input id="retire-age" class="input" type="text" inputmode="numeric" value="65" autocomplete="off"><span class="unit">yr</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:1rem">💵 Dividend income ladder</h2>
+          <p class="hint" style="margin-top:4px">What the portfolio pays you each month if the yield holds, at the end of every 5th year.</p>
+          <div class="table-wrap" style="margin-top:10px">
+            <table class="data">
+              <thead><tr><th>Year</th><th>Balance</th><th>Income / yr</th><th>Income / mo</th></tr></thead>
+              <tbody id="income-body"></tbody>
+            </table>
+          </div>
+          <p class="chart-note">Assumes the yield stays constant as the balance grows. Share prices and dividends both move; treat this as an order of magnitude, not a promise.</p>
+          <ul class="kv-list" style="margin-top:10px">
+            <li><span>Dividends collected over the horizon</span><span id="div-total">—</span></li>
+            <li><span>Rule of 72: money doubles every</span><span id="rule72">—</span></li>
+            <li><span>Effective annual total return</span><span id="eff-return">—</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Year-by-year breakdown</h2>
+      <p class="section-lead">Every year of the projection: what you added, what the market added, what dividends added, and where the balance landed in both nominal and real terms.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>Year</th><th>Added that year</th><th>Growth</th><th>Dividends</th><th>Balance</th><th>In today's $</th><th>Income / yr</th></tr>
+          </thead>
+          <tbody id="year-body"></tbody>
+          <tfoot><tr><td>Total</td><td id="foot-contrib">—</td><td id="foot-growth">—</td><td id="foot-div">—</td><td id="foot-end">—</td><td id="foot-real">—</td><td></td></tr></tfoot>
+        </table>
+      </div>
+      <p class="table-cap" id="table-cap">Growth and dividends are pre-tax. Rows assume one contribution per month and monthly compounding.</p>
+    </section>
+
+    <section class="section">
+      <h2>What if the return is different?</h2>
+      <p class="section-lead">Same contributions, different long-run return. The current plan is highlighted.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Horizon</th><th>3%</th><th>4%</th><th>5%</th><th>6%</th><th>7%</th><th>8%</th><th>10%</th></tr></thead>
+          <tbody id="sens-body"></tbody>
+        </table>
+      </div>
+      <p class="table-cap">Dividend yield, fee and inflation stay at your current values; only the capital growth rate changes.</p>
+    </section>
+
+    <section class="section">
+      <h2>How this calculator compounds your money</h2>
+      <div class="card prose">
+        <h3>The formula, spelled out</h3>
+        <p>For a lump sum with no additions, future value is <code>FV = P × (1 + r)<sup>n</sup></code>. With a monthly contribution it becomes an annuity: <code>FV = P(1+i)<sup>n</sup> + PMT × ((1+i)<sup>n</sup> − 1) / i</code>, where <code>i</code> is the monthly rate and <code>n</code> the number of months. This page runs that arithmetic month by month instead of once at the end, so it can carry dividends, fees and inflation through the same loop.</p>
+        <h3>Growth and dividends are two different numbers</h3>
+        <p>Most calculators quietly assume a dividend is the same as price growth. It is not. A $10,000 position in a fund yielding 2% pays about $200 a year in cash; if that cash buys more shares, the next dividend is calculated on a slightly larger position. Entering 5% growth plus a 2% yield with reinvestment on compounds at roughly 7% — the total return — which is why the DRIP toggle changes the ending balance by tens of thousands of dollars over 30 years.</p>
+        <h3>Nominal versus real</h3>
+        <p>A projection that ignores inflation flatters every plan. At 2.5%, prices double in about 28 years, so $1,000,000 in 2054 buys roughly what $480,000 buys today. The calculator shows both: the headline number is nominal (what the statement will say), the "today's dollars" figure is what that money actually buys. Plan your spending target in today's dollars — that is the number you can feel — and let the real column tell you whether you are on track.</p>
+        <h3>Fees are small in percentage, large in dollars</h3>
+        <p>A 1% expense ratio on a 7% return does not cost 1% of the ending balance; it removes about 14% of the final value over 30 years, because the fee compounds against you. The field is here so the comparison is explicit: run the plan at 0.05% (index fund) and again at 1.00% (actively managed) and read the difference in the growth row.</p>
+        <h3>What the FIRE number actually means</h3>
+        <p>The FIRE number is annual spending divided by your withdrawal rate. At 4% — the rule from Bengen's 1994 study and the Trinity study — it is 25 times spending. That rate was derived from 30-year US retirement windows and a 50/50 to 75/25 stock-bond mix; a 50-year horizon, high valuations or a preference for safety argue for 3.25–3.5%. The target also excludes Social Security, a pension, or paid-off housing, all of which reduce the portfolio you actually need.</p>
+        <h3>Where the model stops</h3>
+        <p>Returns are constant here; real markets deliver −20% and +28% in the same decade. Contributions are assumed to rise with nothing — no salary increases, no lifestyle inflation. Taxes are excluded. Use the projection to compare plans and to see the shape of compounding, not to predict a statement balance 25 years from now.</p>
+        <p class="disclaimer">Educational tool, not investment advice. Figures are arithmetic on the inputs you provide; no specific security, fund or account is recommended.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Frequently asked questions</h2>
+      <details class="faq" open>
+        <summary>How is compound interest calculated with monthly contributions?</summary>
+        <div class="a"><p>Every month the balance is multiplied by the monthly equivalent of your annual rate — <code>(1 + r)<sup>1/12</sup> − 1</code> — so twelve months produce exactly the annual figure you typed. The contribution is then added, at the start or end of the month depending on your setting. Growth applies to the balance <em>plus</em> everything already earned, which is what makes the curve bend upward instead of running straight.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Should the annual return include dividends or not?</summary>
+        <div class="a"><p>Enter capital growth in "Annual return" and the yield separately in "Dividend yield". If you only know a fund's total return, put the whole figure in Annual return and set the yield to 0. Do not enter the same return twice — with reinvestment on, the two fields add together.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Why is the "in today's dollars" number so much lower?</summary>
+        <div class="a"><p>Because it divides by cumulative inflation. Over 30 years at 2.5%, <code>(1.025)<sup>30</sup> ≈ 2.10</code>, so the real figure is about 48% of the nominal one. Both are true: the statement will show the nominal number, and your rent, groceries and flights will show the real one.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Is a 4% withdrawal rate still safe?</summary>
+        <div class="a"><p>It survived every 30-year US window in the historical data it was built from, with a stock-heavy portfolio. It is less comfortable for 40–50 year retirements, and 2020s valuations are higher than the historical average. 3.25–3.5% (29–31× spending) is the common conservative adjustment. Change the field and the target moves instantly.</p></div>
+      </details>
+      <details class="faq">
+        <summary>What is Coast FIRE?</summary>
+        <div class="a"><p>Coast FIRE is the point where you can stop contributing entirely and let the existing portfolio grow into your FIRE number by retirement age. The calculator discounts the FIRE number back to today at your expected return over the years remaining. If your current balance is above that number, you are coasting — you only need to cover today's expenses.</p></div>
+      </details>
+      <details class="faq">
+        <summary>Does this work for a 401(k) or ISA?</summary>
+        <div class="a"><p>Yes for the compounding arithmetic: enter the balance and contributions in the account's currency. What changes is tax treatment. A traditional 401(k) grows pre-tax and is taxed on withdrawal, a Roth grows and is withdrawn tax-free, and a taxable account leaks a little each year. This page models none of those — it models the market.</p></div>
+      </details>
+    </section>
+
+    <section class="section">
+      <h2>More free tools</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="../mortgage-payoff/"><b>Mortgage payoff &amp; refinance calculator</b><span>Extra payments, interest saved, PMI, and the breakeven month for a refinance.</span></a>
+        <a class="tool-card" href="../freelance-rate/"><b>Freelance rate &amp; SaaS margin calculator</b><span>The hourly rate that actually pays your bills, plus LTV, CAC and gross margin.</span></a>
+        <a class="tool-card" href="../image-tools/"><b>Batch image resizer &amp; EXIF stripper</b><span>Resize, convert to WebP and strip metadata without uploading a single file.</span></a>
+        <a class="tool-card" href="../ai-stack/"><b>AI &amp; developer SaaS directory</b><span>20+ tools compared by price, free tier and category for 2026.</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="links">
+      <a href="../">ToolDeck</a>
+      <a href="../compound-interest/">Compound interest</a>
+      <a href="../mortgage-payoff/">Mortgage payoff</a>
+      <a href="../freelance-rate/">Freelance rate</a>
+      <a href="../image-tools/">Image tools</a>
+      <a href="../ai-stack/">AI stack</a>
+    </div>
+    <p>Results are arithmetic on the numbers you enter, not financial advice. All calculations run locally in your browser.</p>
+    <p>© 2026 ToolDeck · contact: rhrjgkrwk@gmail.com</p>
+  </div>
+</footer>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

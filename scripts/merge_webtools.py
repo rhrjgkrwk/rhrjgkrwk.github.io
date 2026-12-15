@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""바다한입 루트 사이트(rhrjgkrwk.github.io)에 '무료 계산기 7종'을 병합한다.
+"""바다한입 루트 사이트(rhrjgkrwk.github.io)에 '무료 웹툴 12종'을 병합한다.
 
 배경
 ----
@@ -7,12 +7,12 @@
 미러(.git·.github만 보존)하기 때문에, 루트에 직접 올린 웹툴 폴더는 다음 05:10 배포에서
 사라진다. 이 스크립트가 미러 직후에 다음을 다시 해 넣는다.
 
-1) `webtools/{slug}/` 7종 + `webtools/shared/` → 사이트 루트로 복사
-2) `sitemap.xml`에 7개 URL 추가 (이미 있으면 건너뜀 — idempotent)
+1) `webtools/{slug}/` 12종 + `webtools/shared/` → 사이트 루트로 복사
+2) `sitemap.xml`에 12개 URL 추가 (이미 있으면 건너뜀 — idempotent)
 3) 웹툴 폴더를 제외한 모든 HTML에 내비 블록(`WT-NAV-START`)과 CSS 링크(`WT-NAV-CSS`) 주입
    (이미 있으면 건너뜀 — idempotent)
-4) 검증: 각 툴의 애드센스 pub-id·쿠팡 파트너스 ID, sitemap 7개 URL, 루트 index 링크.
-   하나라도 빠지면 종료코드 1 → 배포 스크립트가 푸시 전에 멈춘다.
+4) 검증: 각 툴의 애드센스 pub-id(+한국어 툴은 쿠팡 파트너스 ID), 로컬 리소스 존재,
+   sitemap 12개 URL, 루트 index 링크. 하나라도 빠지면 종료코드 1 → 배포가 푸시 전에 멈춘다.
 
 사용
 ----
@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -33,15 +34,25 @@ SITE_URL = "https://rhrjgkrwk.github.io"
 ADSENSE_PUB = "ca-pub-9274941720298569"
 COUPANG_ID = "AF8739977"
 
-# slug, 내비 라벨, sitemap changefreq, priority  (README 배포 절차의 권장값)
-TOOLS = [
-    ("pace-calc", "러닝 페이스 계산기", "monthly", "0.8"),
-    ("jeonse-calc", "전세 vs 월세 계산기", "monthly", "0.8"),
-    ("salary-calc", "2026 연봉 실수령액", "yearly", "0.9"),
-    ("dev-tools", "개발자 로컬 툴 (JSON·SQL·Cron·JWT)", "monthly", "0.7"),
-    ("loan-calc", "대출 이자 계산기", "monthly", "0.9"),
-    ("health-calc", "기초대사량·TDEE 계산기", "monthly", "0.9"),
-    ("qr-gen", "QR 코드 생성기", "monthly", "0.8"),
+KR_GROUP = "한국어 계산기"
+EN_GROUP = "English tools"
+
+# slug, 내비 라벨, sitemap changefreq, priority, 쿠팡 파트너스 사용, 그룹
+TOOLS: list[tuple[str, str, str, str, bool, str]] = [
+    # projects/web-tools/ (4종) + projects/web-tools-kr/ (3종)
+    ("pace-calc", "러닝 페이스 계산기", "monthly", "0.8", True, KR_GROUP),
+    ("jeonse-calc", "전세 vs 월세 계산기", "monthly", "0.8", True, KR_GROUP),
+    ("salary-calc", "2026 연봉 실수령액", "yearly", "0.9", True, KR_GROUP),
+    ("dev-tools", "개발자 로컬 툴 (JSON·SQL·Cron·JWT)", "monthly", "0.7", True, KR_GROUP),
+    ("loan-calc", "대출 이자 계산기", "monthly", "0.9", True, KR_GROUP),
+    ("health-calc", "기초대사량·TDEE 계산기", "monthly", "0.9", True, KR_GROUP),
+    ("qr-gen", "QR 코드 생성기", "monthly", "0.8", True, KR_GROUP),
+    # projects/web-tools-global/ (5종, 영어 — 쿠팡 파트너스는 설계상 미사용)
+    ("compound-interest", "Compound Interest & FIRE", "monthly", "0.8", False, EN_GROUP),
+    ("mortgage-payoff", "Mortgage Payoff (PITI)", "monthly", "0.8", False, EN_GROUP),
+    ("freelance-rate", "Freelance Rate & SaaS Pricing", "monthly", "0.7", False, EN_GROUP),
+    ("image-tools", "Image Tools (WebP · EXIF)", "monthly", "0.8", False, EN_GROUP),
+    ("ai-stack", "AI Stack Directory", "weekly", "0.6", False, EN_GROUP),
 ]
 
 NAV_START = "<!-- WT-NAV-START (scripts/merge_webtools.py 자동 주입) -->"
@@ -50,28 +61,35 @@ CSS_MARK = "<!-- WT-NAV-CSS -->"
 
 CSS_LINK = f'{CSS_MARK}<link rel="stylesheet" href="/shared/webtools-nav.css">\n'
 
+LOCAL_REF = re.compile(r'(?:href|src)="((?!#|https?:|mailto:|data:|//)[^"]+)"')
+NAV_RE = re.compile(re.escape(NAV_START) + r".*?" + re.escape(NAV_END) + r"\n?", re.S)
+
 
 def nav_block() -> str:
-    items = "\n".join(
-        f'        <li><a href="/{slug}/">{label}</a></li>' for slug, label, _, _ in TOOLS
+    parts = [
+        f"{NAV_START}\n",
+        '<nav class="wt-nav" aria-label="무료 계산기·도구">\n',
+        '  <div class="wrap">\n',
+        "    <h2>무료 계산기·도구</h2>\n",
+    ]
+    for group in (KR_GROUP, EN_GROUP):
+        parts.append('    <div class="wt-nav-group">\n')
+        parts.append(f"      <h3>{group} ({sum(1 for t in TOOLS if t[5] == group)})</h3>\n")
+        parts.append("      <ul>\n")
+        for slug, label, _, _, _, grp in TOOLS:
+            if grp == group:
+                parts.append(f'        <li><a href="/{slug}/">{label}</a></li>\n')
+        parts.append("      </ul>\n")
+        parts.append("    </div>\n")
+    parts.append(
+        '    <p class="wt-nav-note">모든 계산·변환은 방문자 브라우저에서만 실행되며, 입력값과 파일은 서버로 전송·저장되지 않습니다.</p>\n'
     )
-    return (
-        f"{NAV_START}\n"
-        '<nav class="wt-nav" aria-label="무료 계산기">\n'
-        '  <div class="wrap">\n'
-        "    <h2>무료 계산기·도구</h2>\n"
-        "    <ul>\n"
-        f"{items}\n"
-        "    </ul>\n"
-        '    <p class="wt-nav-note">모든 계산은 방문자 브라우저에서만 실행되며, 입력값은 서버로 전송·저장되지 않습니다.</p>\n'
-        "  </div>\n"
-        "</nav>\n"
-        f"{NAV_END}\n"
-    )
+    parts.append("  </div>\n</nav>\n")
+    parts.append(f"{NAV_END}\n")
+    return "".join(parts)
 
 
 def copy_tools(site: Path, webtools: Path) -> list[str]:
-    notes = []
     for slug, *_ in TOOLS:
         src = webtools / slug
         if not src.is_dir():
@@ -81,19 +99,17 @@ def copy_tools(site: Path, webtools: Path) -> list[str]:
     if not shared_src.is_dir():
         raise SystemExit(f"!! webtools/shared 원본 없음: {shared_src}")
     shutil.copytree(shared_src, site / "shared", dirs_exist_ok=True)
-    notes.append(f"복사: 웹툴 {len(TOOLS)}종 + shared → {site}")
-    return notes
+    return [f"복사: 웹툴 {len(TOOLS)}종 + shared → {site}"]
 
 
 def merge_sitemap(site: Path) -> list[str]:
-    notes = []
     path = site / "sitemap.xml"
     if not path.is_file():
         raise SystemExit(f"!! sitemap.xml 없음: {path}")
     xml = path.read_text(encoding="utf-8")
     lastmod = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
     added = []
-    for slug, _, freq, prio in TOOLS:
+    for slug, _, freq, prio, _, _ in TOOLS:
         loc = f"{SITE_URL}/{slug}/"
         if f"<loc>{loc}</loc>" in xml:
             continue
@@ -109,10 +125,8 @@ def merge_sitemap(site: Path) -> list[str]:
         added.append(slug)
     if added:
         path.write_text(xml, encoding="utf-8")
-        notes.append(f"sitemap: {len(added)}개 URL 추가 ({', '.join(added)})")
-    else:
-        notes.append("sitemap: 7개 URL 이미 반영됨")
-    return notes
+        return [f"sitemap: {len(added)}개 URL 추가 ({', '.join(added)})"]
+    return [f"sitemap: {len(TOOLS)}개 URL 이미 반영됨"]
 
 
 def inject_nav(site: Path) -> list[str]:
@@ -125,30 +139,38 @@ def inject_nav(site: Path) -> list[str]:
             continue
         text = html.read_text(encoding="utf-8")
         changed = False
-        if NAV_START not in text:
-            if "</footer>" in text:
-                text = text.replace("</footer>", block + "</footer>", 1)
-            elif "</body>" in text:
-                text = text.replace("</body>", block + "</body>", 1)
-            else:
-                continue
+        m = NAV_RE.search(text)
+        if m:
+            # 이미 주입된 블록이 있으면(예전 버전·툴 추가 전) 최신 내용으로 교체
+            if m.group(0) != block:
+                text = text[: m.start()] + block + text[m.end() :]
+                changed = True
+        elif "</footer>" in text:
+            text = text.replace("</footer>", block + "</footer>", 1)
             changed = True
+        elif "</body>" in text:
+            text = text.replace("</body>", block + "</body>", 1)
+            changed = True
+        else:
+            continue
         if CSS_MARK not in text and "</head>" in text:
             text = text.replace("</head>", CSS_LINK + "</head>", 1)
             changed = True
         if changed:
             html.write_text(text, encoding="utf-8")
             touched += 1
-    return [f"내비 주입: HTML {touched}개 (이미 있던 페이지는 건너뜀)"]
+    return [f"내비 주입·갱신: HTML {touched}개 (내용이 같으면 건너뜀)"]
 
 
 def verify(site: Path) -> int:
     failed = 0
-    sitemap = (site / "sitemap.xml").read_text(encoding="utf-8") if (site / "sitemap.xml").is_file() else ""
+    sitemap_path = site / "sitemap.xml"
+    sitemap = sitemap_path.read_text(encoding="utf-8") if sitemap_path.is_file() else ""
     index = site / "index.html"
     index_text = index.read_text(encoding="utf-8") if index.is_file() else ""
-    for slug, label, _, _ in TOOLS:
-        page = site / slug / "index.html"
+    for slug, _, _, _, coupang, _ in TOOLS:
+        page_dir = site / slug
+        page = page_dir / "index.html"
         if not page.is_file():
             print(f"  !! /{slug}/index.html 없음")
             failed += 1
@@ -157,29 +179,34 @@ def verify(site: Path) -> int:
         problems = []
         if ADSENSE_PUB not in html:
             problems.append("애드센스 pub-id 없음")
-        if COUPANG_ID not in html:
+        if coupang and COUPANG_ID not in html:
             problems.append("쿠팡 파트너스 ID 없음")
         if f"<loc>{SITE_URL}/{slug}/</loc>" not in sitemap:
             problems.append("sitemap URL 없음")
         if f'href="/{slug}/"' not in index_text:
             problems.append("루트 index 링크 없음")
+        missing = [
+            ref for ref in LOCAL_REF.findall(html)
+            if not (page_dir / ref.split("?")[0].split("#")[0]).exists()
+            and not (site / ref.split("?")[0].split("#")[0]).exists()
+        ]
+        if missing:
+            problems.append("로컬 리소스 누락: " + ", ".join(sorted(set(missing))[:4]))
         if problems:
             print(f"  !! /{slug}/ — " + ", ".join(problems))
             failed += 1
         else:
-            print(f"  /{slug}/ — OK (애드센스·쿠팡·sitemap·index 링크)")
-    shared_css = site / "shared" / "webtools-nav.css"
-    if not shared_css.is_file():
-        print("  !! /shared/webtools-nav.css 없음")
-        failed += 1
-    if not (site / "shared" / "tool.css").is_file() or not (site / "shared" / "tool.js").is_file():
-        print("  !! /shared/tool.css 또는 tool.js 없음")
-        failed += 1
+            tag = "애드센스·쿠팡·" if coupang else "애드센스(쿠팡 미사용)·"
+            print(f"  /{slug}/ — OK ({tag}sitemap·index 링크·로컬 리소스)")
+    for rel in ("shared/webtools-nav.css", "shared/tool.css", "shared/tool.js"):
+        if not (site / rel).is_file():
+            print(f"  !! /{rel} 없음")
+            failed += 1
     return failed
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="바다한입 루트에 웹툴 7종 병합")
+    ap = argparse.ArgumentParser(description="바다한입 루트에 웹툴 12종 병합")
     ap.add_argument("--site", required=True, help="사이트 루트(빌드 산출물이 미러된 작업 트리)")
     ap.add_argument("--webtools", required=True, help="webtools 원본 디렉터리")
     args = ap.parse_args()
@@ -189,7 +216,7 @@ def main() -> int:
     if not (site / "index.html").is_file():
         raise SystemExit(f"!! 사이트 루트로 보이지 않음(index.html 없음): {site}")
 
-    print("== 웹툴 7종 병합 시작")
+    print(f"== 웹툴 {len(TOOLS)}종 병합 시작")
     for line in copy_tools(site, webtools) + merge_sitemap(site) + inject_nav(site):
         print("  " + line)
     print("== 검증")
