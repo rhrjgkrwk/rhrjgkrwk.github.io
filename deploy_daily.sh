@@ -209,7 +209,18 @@ for pair in "dividend-calc|7116480952345.gumroad.com/l/kr-market-bot-kit" \
     *) echo "  !! /$b2_slug/ 에 $b2_needle 가 없습니다 (배너·카드 유실)"; fail=1 ;;
   esac
 done
-case "$(curl -s "$SITE/")" in *'href="/pace-calc/"'*'href="/ai-stack/"'*'href="/pomodoro-lofi/"'*) echo "  루트 index 웹툴 내비 → 정상" ;; *) echo "  !! 루트 index.html 에 웹툴 내비(17종)가 없습니다"; fail=1 ;; esac
+# 내비는 3개 묶음(한국어 7 / 세무·자산·생산성 5 / English 5) 순서로 들어가므로 각각 따로 확인한다
+root_html=$(curl -s "$SITE/" || true)
+for nav_link in /pace-calc/ /ai-stack/ /retirement-calc/ /pomodoro-lofi/; do
+  case "$root_html" in
+    *"href=\"$nav_link\""*) ;;
+    *) echo "  !! 루트 index.html 내비에 $nav_link 가 없습니다"; fail=1 ;;
+  esac
+done
+case "$root_html" in
+  *'href="/pace-calc/"'*) echo "  루트 index 웹툴 내비(17종) → 정상" ;;
+  *) echo "  !! 루트 index.html 에 웹툴 내비가 없습니다"; fail=1 ;;
+esac
 
 title=$(curl -s "$SITE/" | grep -o '<title>[^<]*' | head -1 || true)
 echo "  $title"
