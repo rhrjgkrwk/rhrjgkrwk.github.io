@@ -143,7 +143,7 @@ case "$site_verif" in
 esac
 
 # 무료 웹툴의 유료 상품 배너: product-links.json 의 활성 링크가 라이브 페이지에 실제로 노출되는지
-# (01상품 링크가 배포 미러·내비 재주입 과정에서 통째로 날아가는 회귀를 매일 판별)
+# (상품 링크가 배포 미러·내비 재주입 과정에서 통째로 날아가는 회귀를 매일 판별)
 mapfile -t PROMO_CHECKS < <(python3 -c '
 import json, sys
 cfg = json.load(open(sys.argv[1], encoding="utf-8"))
