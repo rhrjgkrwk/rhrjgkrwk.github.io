@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""바다한입 루트 사이트(rhrjgkrwk.github.io)에 '무료 웹툴 12종'을 병합한다.
+"""바다한입 루트 사이트(rhrjgkrwk.github.io)에 '무료 웹툴 17종'을 병합한다.
 
 배경
 ----
@@ -7,12 +7,13 @@
 미러(.git·.github만 보존)하기 때문에, 루트에 직접 올린 웹툴 폴더는 다음 05:10 배포에서
 사라진다. 이 스크립트가 미러 직후에 다음을 다시 해 넣는다.
 
-1) `webtools/{slug}/` 12종 + `webtools/shared/` → 사이트 루트로 복사
-2) `sitemap.xml`에 12개 URL 추가 (이미 있으면 건너뜀 — idempotent)
+1) `webtools/{slug}/` 17종 + `webtools/shared/` → 사이트 루트로 복사
+2) `sitemap.xml`에 17개 URL 추가 (이미 있으면 건너뜀 — idempotent)
 3) 웹툴 폴더를 제외한 모든 HTML에 내비 블록(`WT-NAV-START`)과 CSS 링크(`WT-NAV-CSS`) 주입
    (이미 있으면 건너뜀 — idempotent)
 4) 검증: 각 툴의 애드센스 pub-id(+한국어 툴은 쿠팡 파트너스 ID), 로컬 리소스 존재,
-   sitemap 12개 URL, 루트 index 링크. 하나라도 빠지면 종료코드 1 → 배포가 푸시 전에 멈춘다.
+   sitemap 17개 URL, 루트 index 링크, 2차 배치의 제휴 링크(Gumroad·YouTube).
+   하나라도 빠지면 종료코드 1 → 배포가 푸시 전에 멈춘다.
 
 사용
 ----
@@ -35,7 +36,9 @@ ADSENSE_PUB = "ca-pub-9274941720298569"
 COUPANG_ID = "AF8739977"
 
 KR_GROUP = "한국어 계산기"
+B2_GROUP = "세무·자산·생산성 도구"
 EN_GROUP = "English tools"
+GROUPS = (KR_GROUP, B2_GROUP, EN_GROUP)
 
 # slug, 내비 라벨, sitemap changefreq, priority, 쿠팡 파트너스 사용, 그룹
 TOOLS: list[tuple[str, str, str, str, bool, str]] = [
@@ -53,7 +56,21 @@ TOOLS: list[tuple[str, str, str, str, bool, str]] = [
     ("freelance-rate", "Freelance Rate & SaaS Pricing", "monthly", "0.7", False, EN_GROUP),
     ("image-tools", "Image Tools (WebP · EXIF)", "monthly", "0.8", False, EN_GROUP),
     ("ai-stack", "AI Stack Directory", "weekly", "0.6", False, EN_GROUP),
+    # projects/web-tools-batch2/ (5종, 2026-12-15 2차 배치 — 세무·자산·생산성)
+    ("retirement-calc", "퇴직금·퇴직소득세", "monthly", "0.9", True, B2_GROUP),
+    ("vat-calc", "부가세·3.3% 계산기", "monthly", "0.9", True, B2_GROUP),
+    ("dividend-calc", "배당·DRIP 계산기", "monthly", "0.8", False, B2_GROUP),
+    ("json-sql-tools", "JSON·YAML·CSV·SQL 변환기", "monthly", "0.7", False, B2_GROUP),
+    ("pomodoro-lofi", "뽀모도로 타이머 (로파이)", "monthly", "0.7", False, B2_GROUP),
 ]
+
+# 2차 배치에서 툴별로 반드시 살아 있어야 하는 제휴·채널 링크
+# (product-links.json 배너·유튜브 카드가 배포 미러에서 빠지는 회귀를 배포 전에 잡는다)
+EXTRA_CHECKS: dict[str, list[str]] = {
+    "dividend-calc": ["7116480952345.gumroad.com/l/kr-market-bot-kit"],
+    "json-sql-tools": ["7116480952345.gumroad.com/l/legacy-mcp-kit"],
+    "pomodoro-lofi": ["youtube.com/@SeoulLofiRoomMusic"],
+}
 
 NAV_START = "<!-- WT-NAV-START (scripts/merge_webtools.py 자동 주입) -->"
 NAV_END = "<!-- WT-NAV-END -->"
@@ -72,7 +89,7 @@ def nav_block() -> str:
         '  <div class="wrap">\n',
         "    <h2>무료 계산기·도구</h2>\n",
     ]
-    for group in (KR_GROUP, EN_GROUP):
+    for group in GROUPS:
         parts.append('    <div class="wt-nav-group">\n')
         parts.append(f"      <h3>{group} ({sum(1 for t in TOOLS if t[5] == group)})</h3>\n")
         parts.append("      <ul>\n")
@@ -192,6 +209,9 @@ def verify(site: Path) -> int:
         ]
         if missing:
             problems.append("로컬 리소스 누락: " + ", ".join(sorted(set(missing))[:4]))
+        for needle in EXTRA_CHECKS.get(slug, []):
+            if needle not in html:
+                problems.append("필수 링크 없음: " + needle)
         if problems:
             print(f"  !! /{slug}/ — " + ", ".join(problems))
             failed += 1
@@ -206,7 +226,7 @@ def verify(site: Path) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="바다한입 루트에 웹툴 12종 병합")
+    ap = argparse.ArgumentParser(description="바다한입 루트에 웹툴 17종 병합")
     ap.add_argument("--site", required=True, help="사이트 루트(빌드 산출물이 미러된 작업 트리)")
     ap.add_argument("--webtools", required=True, help="webtools 원본 디렉터리")
     args = ap.parse_args()

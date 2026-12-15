@@ -33,6 +33,18 @@
         }
       ],
       "pending": []
+    },
+    "kr-market-bot-kit": {
+      "badge": "🤖 자동 브리핑 봇",
+      "title": "KR Market & IPO Telegram Briefing Bot Kit — 의존성 0 파이썬, 수집 소스 28종",
+      "offers": [
+        {
+          "channel": "gumroad",
+          "label": "Gumroad $35",
+          "url": "https://7116480952345.gumroad.com/l/kr-market-bot-kit"
+        }
+      ],
+      "pending": []
     }
   },
   "pages": {
@@ -52,6 +64,18 @@
       {
         "product": "legacy-mcp-kit",
         "lead": "AI가 레거시 빌드를 깨지 않게"
+      }
+    ],
+    "dividend-calc": [
+      {
+        "product": "kr-market-bot-kit",
+        "lead": "배당 종목 점검을 매일 자동으로"
+      }
+    ],
+    "json-sql-tools": [
+      {
+        "product": "legacy-mcp-kit",
+        "lead": "이 변환을 매일 반복한다면"
       }
     ]
   }

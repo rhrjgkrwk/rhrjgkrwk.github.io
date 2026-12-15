@@ -1,7 +1,8 @@
-# webtools/ — 루트 사이트에 함께 배포하는 무료 웹툴 12종
+# webtools/ — 루트 사이트에 함께 배포하는 무료 웹툴 17종
 
 `https://rhrjgkrwk.github.io/` 의 루트 바로 아래 `/{slug}/` 로 서빙되는 자체 포함 정적 웹앱입니다.
-소스 원본은 `projects/web-tools/`(4종) · `projects/web-tools-kr/`(3종) · `projects/web-tools-global/`(5종)이고,
+소스 원본은 `projects/web-tools/`(4종) · `projects/web-tools-kr/`(3종) · `projects/web-tools-global/`(5종) ·
+`projects/web-tools-batch2/`(5종, 2026-12-15 2차 배치)이고,
 이 폴더는 **배포용 사본**입니다(배포 트리는 `main` = 빌드 산출물만 두는 구조라, 원본은 `source` 브랜치인 이 폴더에 둡니다).
 
 ## 한국어 7종
@@ -33,16 +34,30 @@
 - 영어권 대상이라 **쿠팡 파트너스 링크는 넣지 않았습니다**(한국 커머스 전용). 애드센스 `ca-pub-9274941720298569` 는 5종 모두 meta+로더+슬롯 2개.
 - `ai-stack/data.js` 의 `affiliate` 필드가 빈 제휴 슬롯입니다. 승인되면 `app.js` 카드 렌더링에서 벤더 링크를 제휴 URL로 교체(현재는 벤더 원본으로만 연결, 페이지에 그 사실 명시).
 
+## 세무·자산·생산성 5종 (`projects/web-tools-batch2/`, 2026-12-15)
+
+| 폴더 | URL | 내용 | 수익화 |
+|---|---|---|---|
+| `retirement-calc/` | `/retirement-calc/` | 법정퇴직금·근속연수/환산급여 공제·퇴직소득세·지방소득세, 일시금 vs 연금 감면(70%/60%), DC·IRP 적립금·운용수익, 연금수령한도 | 애드센스 + 쿠팡 |
+| `vat-calc/` | `/vat-calc/` | 공급가액↔부가세↔합계, 일반과세자 납부세액, 간이과세 업종별 부가율(15~40%)·납부면제, 프리랜서 3.3% 환급/추납 | 애드센스 + 쿠팡 |
+| `dividend-calc/` | `/dividend-calc/` | 국내 15.4%·미국 원천 15%(+0.4%), DRIP 복리, 목표 월배당 필요원금, 금융소득 종합과세 vs 고배당 분리과세 | 애드센스 + Gumroad `kr-market-bot-kit` 배너 |
+| `json-sql-tools/` | `/json-sql-tools/` | JSON↔YAML↔CSV, JSON→INSERT/DDL(타입 추론), INSERT→JSON | 애드센스 + Gumroad `legacy-mcp-kit` 배너 |
+| `pomodoro-lofi/` | `/pomodoro-lofi/` | 25/5/15 뽀모도로, Web Audio 합성 앰비언트 3종, 오늘 세션 기록, Seoul Lofi Room 유튜브 카드 | 애드센스 + 유튜브 카드 |
+
+- 5종 모두 **폴더 자기완결**(`styles.css` 사본 + `calc.js` + `app.js`)이며 `/shared/`에 의존하지 않습니다.
+- `merge_webtools.py`의 `TOOLS` 목록에 5종이 `B2_GROUP`(세무·자산·생산성)으로 등록되어 있어, sitemap·전 페이지 내비가 자동으로 갱신됩니다.
+- `dividend-calc`·`json-sql-tools`의 Gumroad 배너와 `pomodoro-lofi`의 유튜브 카드는 `merge_webtools.py`의 `EXTRA_CHECKS`와 `deploy_daily.sh` 6단계가 배포 후 라이브에서 다시 확인합니다.
+
 ## 매일 05:10 배포에서 살아남는 구조
 
 `deploy_daily.sh` 5단계는 `main` 루트를 `.git`·`.github` 만 남기고 **전부 지운 뒤** `site/`(바다한입 빌드 산출물)를 미러합니다.
 그래서 루트에 직접 올린 폴더는 다음 배포에서 사라집니다. 5-1단계에서 `scripts/merge_webtools.py` 가 다음을 매번 다시 합니다.
 
-1. 이 폴더의 12종 + `shared/` 를 사이트 루트로 복사
-2. `sitemap.xml` 에 12개 URL 추가(있으면 건너뜀)
-3. 웹툴 폴더를 뺀 모든 HTML 의 `</footer>` 앞에 내비 블록(`WT-NAV-*` 마커, 한국어 7 / English 5 두 묶음), `</head>` 앞에 CSS 링크 주입
+1. 이 폴더의 17종 + `shared/` 를 사이트 루트로 복사
+2. `sitemap.xml` 에 17개 URL 추가(있으면 건너뜀)
+3. 웹툴 폴더를 뺀 모든 HTML 의 `</footer>` 앞에 내비 블록(`WT-NAV-*` 마커, 한국어 7 / 세무·자산·생산성 5 / English 5 세 묶음), `</head>` 앞에 CSS 링크 주입
    — 이미 주입된 블록이 있으면 최신 내용으로 **교체**(툴 추가 시 자동 갱신), 같으면 건너뜀
-4. 애드센스 pub-id(한국어 7종은 쿠팡 ID까지)·로컬 리소스·sitemap·루트 index 링크 검증 → 실패 시 종료코드 1 로 **푸시 전 중단**
+4. 애드센스 pub-id(쿠팡 사용 9종은 쿠팡 ID까지)·로컬 리소스·sitemap·루트 index 링크·Gumroad/유튜브 링크 검증 → 실패 시 종료코드 1 로 **푸시 전 중단**
 
 수동 실행(사이트 루트가 이미 미러된 상태에서):
 
@@ -67,6 +82,8 @@ python3 projects/badahanip-web/scripts/merge_webtools.py \
 |---|---|---|
 | `/jeonse-calc/` · `/loan-calc/` (결과 카드 아래) | 2026~2028 내 집 마련 자금계획 & 스트레스 DSR 엑셀(검증 수식 139개) | Gumroad $14 |
 | `/dev-tools/` (툴 탭 아래) | Java 1.7·Oracle PL/SQL Legacy MCP Kit(도구 8종+룰북+프롬프트 20선) | Gumroad $29 |
+| `/dividend-calc/` (목표 월배당 아래) | KR Market & IPO Telegram Briefing Bot Kit(의존성 0 파이썬, 수집 소스 28종) | Gumroad $35 |
+| `/json-sql-tools/` (탭 아래) | Java 1.7·Oracle PL/SQL Legacy MCP Kit | Gumroad $29 |
 
 - 배너 위치는 페이지 HTML의 `<!-- PROD-PROMO:<slug> -->` 마커입니다. 그 자리는 손대지 않습니다.
 - 문구·가격·링크를 바꾼 뒤 `python3 scripts/inject_product_promo.py --site webtools` 를 실행하면 원본 HTML이 갱신됩니다.

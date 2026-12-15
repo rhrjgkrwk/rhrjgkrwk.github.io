@@ -81,7 +81,7 @@ if [ -d "$REPO_DIR/static" ]; then
   echo "정적 파일 복사: $(cd "$REPO_DIR/static" && ls -1 | tr '\n' ' ')"
 fi
 
-# 5-1) 웹툴 12종(무료 계산기) 병합 — 위 미러에서 지워지므로 source 브랜치의 webtools/에서
+# 5-1) 웹툴 17종(무료 계산기·변환기·타이머) 병합 — 위 미러에서 지워지므로 source 브랜치의 webtools/에서
 #      폴더·sitemap·전 페이지 하단 내비를 다시 넣고 검증한다. 실패하면 푸시하지 않고 중단(이전 배포 유지).
 python3 "$REPO_DIR/scripts/merge_webtools.py" --site "$PAGES_DIR" --webtools "$REPO_DIR/webtools"
 
@@ -116,7 +116,8 @@ for path in / /ads.txt /tide/ /fish/ /points/ /rig/ /sitemap.xml /robots.txt /mo
             /google7f6caaadf60c0fe1.html \
             /shared/tool.css /shared/webtools-nav.css \
             /pace-calc/ /jeonse-calc/ /salary-calc/ /dev-tools/ /loan-calc/ /health-calc/ /qr-gen/ \
-            /compound-interest/ /mortgage-payoff/ /freelance-rate/ /image-tools/ /ai-stack/; do
+            /compound-interest/ /mortgage-payoff/ /freelance-rate/ /image-tools/ /ai-stack/ \
+            /retirement-calc/ /vat-calc/ /dividend-calc/ /json-sql-tools/ /pomodoro-lofi/; do
   c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$path" || true)
   echo "  $path → $c"
   [ "$c" = "200" ] || fail=1
@@ -180,20 +181,35 @@ case "$rig_html" in
   *) echo "  !! /rig/ 에 추천 채비 제휴 카드(data-coupang/랜딩 URL)가 없습니다"; fail=1 ;;
 esac
 
-# 웹툴 12종: 라이브 페이지의 애드센스 pub-id·sitemap 노출 (한국어 7종은 쿠팡 파트너스 ID까지)·루트 index 링크
+# 웹툴 17종: 라이브 페이지의 애드센스 pub-id·sitemap 노출 (쿠팡 파트너스 사용 툴은 ID까지)·루트 index 링크
 WT_KR="pace-calc jeonse-calc salary-calc dev-tools loan-calc health-calc qr-gen"
 WT_EN="compound-interest mortgage-payoff freelance-rate image-tools ai-stack"
+# 2차 배치(2026-12-15): 퇴직·부가세는 쿠팡 파트너스, 배당·변환기는 Gumroad 배너, 뽀모도로는 유튜브 카드
+WT_B2="retirement-calc vat-calc dividend-calc json-sql-tools pomodoro-lofi"
+WT_COUPANG="$WT_KR retirement-calc vat-calc"
 live_sitemap=$(curl -s "$SITE/sitemap.xml" || true)
-for slug in $WT_KR $WT_EN; do
+for slug in $WT_KR $WT_EN $WT_B2; do
   page=$(curl -s "$SITE/$slug/" || true)
   case "$page" in *"$ADSENSE_CLIENT"*) ;; *) echo "  !! /$slug/ 에 애드센스 pub-id가 없습니다"; fail=1 ;; esac
   case "$live_sitemap" in *"/$slug/</loc>"*) ;; *) echo "  !! sitemap.xml 에 /$slug/ 가 없습니다"; fail=1 ;; esac
 done
-for slug in $WT_KR; do
+for slug in $WT_COUPANG; do
   page=$(curl -s "$SITE/$slug/" || true)
   case "$page" in *"$COUPANG_PARTNER_ID"*) ;; *) echo "  !! /$slug/ 에 쿠팡 파트너스 ID가 없습니다"; fail=1 ;; esac
 done
-case "$(curl -s "$SITE/")" in *'href="/pace-calc/"'*'href="/ai-stack/"'*) echo "  루트 index 웹툴 내비 → 정상" ;; *) echo "  !! 루트 index.html 에 웹툴 내비(12종)가 없습니다"; fail=1 ;; esac
+
+# 2차 배치 제휴·채널 링크 — Gumroad 상품 배너(배당·변환기)와 Seoul Lofi Room 유튜브 카드
+for pair in "dividend-calc|7116480952345.gumroad.com/l/kr-market-bot-kit" \
+            "json-sql-tools|7116480952345.gumroad.com/l/legacy-mcp-kit" \
+            "pomodoro-lofi|youtube.com/@SeoulLofiRoomMusic"; do
+  b2_slug=${pair%%|*}
+  b2_needle=${pair##*|}
+  case "$(curl -s "$SITE/$b2_slug/" || true)" in
+    *"$b2_needle"*) echo "  /$b2_slug/ 제휴·채널 링크 → 정상" ;;
+    *) echo "  !! /$b2_slug/ 에 $b2_needle 가 없습니다 (배너·카드 유실)"; fail=1 ;;
+  esac
+done
+case "$(curl -s "$SITE/")" in *'href="/pace-calc/"'*'href="/ai-stack/"'*'href="/pomodoro-lofi/"'*) echo "  루트 index 웹툴 내비 → 정상" ;; *) echo "  !! 루트 index.html 에 웹툴 내비(17종)가 없습니다"; fail=1 ;; esac
 
 title=$(curl -s "$SITE/" | grep -o '<title>[^<]*' | head -1 || true)
 echo "  $title"

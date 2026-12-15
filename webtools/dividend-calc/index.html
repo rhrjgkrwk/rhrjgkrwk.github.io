@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배당금 계산기 2026 — 배당소득세 15.4%·DRIP 복리·목표 월배당 시뮬레이터</title>
+<meta name="description" content="국내·미국 배당금의 세후 금액과 DRIP 재투자 복리를 연도별로 계산합니다. 배당소득세 15.4%(미국 원천징수 15%), 금융소득 2,000만원 종합과세와 고배당 분리과세 비교, 목표 세후 월배당에 필요한 원금 역산까지 한 화면에서 확인하세요.">
+<meta name="keywords" content="배당금 계산기, 배당소득세 15.4%, 미국 배당 세금, DRIP 재투자, 목표 월배당, 금융소득 종합과세, 고배당 분리과세, 배당 복리">
+<link rel="canonical" href="https://rhrjgkrwk.github.io/dividend-calc/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="계산연구소">
+<meta property="og:title" content="배당금 계산기 — 배당소득세·DRIP 복리·목표 월배당">
+<meta property="og:description" content="원금 2,000만·배당 5%·성장 3%로 10년 재투자하면 평가액 4,361만원, 누적 세후 배당 1,474만원입니다.">
+<meta property="og:url" content="https://rhrjgkrwk.github.io/dividend-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://rhrjgkrwk.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="배당금 계산기 — DRIP 복리와 목표 월배당">
+<meta name="twitter:description" content="배당소득세 15.4% 반영 세후 배당, 재투자 복리, 목표 월배당 필요 원금을 계산합니다.">
+<meta name="twitter:image" content="https://rhrjgkrwk.github.io/assets/img/og.png">
+<meta name="google-adsense-account" content="ca-pub-9274941720298569">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9274941720298569" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f33'/%3E%3Ctext x='16' y='23' font-size='16' font-family='sans-serif' font-weight='bold' fill='%2386e0b8' text-anchor='middle'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"WebApplication","name":"배당금·DRIP 복리 계산기","url":"https://rhrjgkrwk.github.io/dividend-calc/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ko-KR","isAccessibleForFree":true,"description":"국내·미국 배당금의 세후 금액과 DRIP 재투자 복리를 연도별로 계산하고, 목표 세후 월배당에 필요한 원금과 금융소득 종합과세·고배당 분리과세 부담을 비교합니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"계산연구소"}},
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"국내 배당금 1,000만원이면 세금은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"배당소득세 14%와 지방소득세 1.4%를 합친 15.4%, 1,540,000원을 원천징수하고 8,460,000원을 받습니다. 금융소득이 연 2,000만원을 넘으면 근로소득 등과 합산하는 종합과세 대상이 되고, 넘지 않으면 15.4%로 종결됩니다."}},
+{"@type":"Question","name":"미국 배당은 세금이 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"한미 조세조약에 따라 미국에서 15%를 원천징수하고, 국내에서 외국납부세액공제를 반영해 0.4%를 더해 실효 15.4%가 됩니다. W-8BEN을 제출하지 않으면 22%가 원천징수됩니다."}},
+{"@type":"Question","name":"세후 월배당 100만원을 받으려면 원금이 얼마나 필요하나요?","acceptedAnswer":{"@type":"Answer","text":"배당수익률 5%·세율 15.4%라면 세후 수익률은 4.23%이고, 연 1,200만원을 만들려면 1,200만 ÷ 4.23% = 283,687,943원(약 2억 8,370만원)이 필요합니다. 수익률이 4%면 354,609,929원으로 늘어납니다."}},
+{"@type":"Question","name":"DRIP로 재투자하면 10년 뒤 얼마가 되나요?","acceptedAnswer":{"@type":"Answer","text":"원금 2,000만원·배당수익률 5%·배당 성장률 3%·주가 상승률 3%로 10년 재투자하면 평가액 43,608,768원, 누적 세후 배당 14,742,253원이 됩니다. 마지막 해 월평균 세후 배당은 191,641원으로 첫해 72,874원의 2.6배입니다."}},
+{"@type":"Question","name":"금융소득 2,000만원을 넘으면 세금이 얼마나 늘어나나요?","acceptedAnswer":{"@type":"Answer","text":"다른 소득에 따라 다릅니다. 근로소득 5,000만원·소득공제 500만원에 배당 3,000만원이 더해지면 종합과세로 금융소득에 대한 세금이 4,620,000원에서 7,425,000원으로 늘어 2,805,000원을 더 냅니다. 고배당기업 배당이라면 분리과세를 신청해 5,280,000원으로 줄일 수 있습니다."}}]}
+]
+</script>
+</head>
+<body data-accent="dividend">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">계산연구소 <small>무료 웹 계산기</small></a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="../dividend-calc/" class="is-active" aria-current="page">배당·DRIP</a>
+      <a href="../retirement-calc/">퇴직금·퇴직소득세</a>
+      <a href="../vat-calc/">부가세·3.3%</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge-top">📈 배당 · DRIP</span>
+      <h1>배당금 계산기<br><strong>세후 배당</strong>과 <strong>재투자 복리</strong>를 한 번에</h1>
+      <p>국내·미국 배당의 세금을 반영한 세후 배당금을 계산하고, 배당을 다시 사는 DRIP을 연도별로 시뮬레이션합니다. 목표 월배당에 필요한 원금도 역산해 보세요.</p>
+      <ul class="hero-facts">
+        <li>배당소득세 15.4%</li>
+        <li>미국 원천징수 15%</li>
+        <li>DRIP 재투자 복리</li>
+        <li>목표 월배당 역산</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" data-ad="dividend-top" aria-label="광고">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block;width:100%"></ins>
+      <span class="ad-note"><small>광고 영역 · Google AdSense 승인 후 자동 표시됩니다</small></span>
+    </div>
+
+    <section class="section">
+      <h2>1. 배당 수익과 DRIP 시뮬레이션</h2>
+      <div class="grid grid--2">
+        <div class="card">
+          <div class="field">
+            <label for="d-principal">투자 원금 (평가액)</label>
+            <div class="input-unit"><input id="d-principal" class="input" type="text" inputmode="numeric" value="20,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <span class="hint">현재 보유 종목의 평가액 합계로 넣으세요.</span>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="d-yield">배당수익률 (연)</label>
+              <div class="input-unit"><input id="d-yield" class="input" type="text" inputmode="decimal" value="5" autocomplete="off"><span class="unit">%</span></div>
+            </div>
+            <div class="field">
+              <label for="d-growth">배당 성장률 (연)</label>
+              <div class="input-unit"><input id="d-growth" class="input" type="text" inputmode="decimal" value="3" autocomplete="off"><span class="unit">%</span></div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="d-price">주가 상승률 (연)</label>
+              <div class="input-unit"><input id="d-price" class="input" type="text" inputmode="decimal" value="3" autocomplete="off"><span class="unit">%</span></div>
+            </div>
+            <div class="field">
+              <label for="d-add">추가 적립 (연말)</label>
+              <div class="input-unit"><input id="d-add" class="input" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="d-years">기간</label>
+              <div class="input-unit"><input id="d-years" class="input" type="text" inputmode="numeric" value="10" autocomplete="off"><span class="unit">년</span></div>
+            </div>
+            <div class="field">
+              <label for="d-tax">세율 직접 입력 (선택)</label>
+              <div class="input-unit"><input id="d-tax" class="input" type="text" inputmode="decimal" value="" placeholder="15.4" autocomplete="off"><span class="unit">%</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label">배당 시장</span>
+            <div class="segmented" id="d-market" role="group" aria-label="배당 시장">
+              <button type="button" data-market="kr" aria-pressed="true">국내 (15.4%)</button>
+              <button type="button" data-market="us" aria-pressed="false">미국 (원천 15%)</button>
+            </div>
+          </div>
+          <label class="check" id="us-option" hidden><input type="checkbox" id="d-no-treaty"> W-8BEN 미제출 (미국 원천징수 22%)</label>
+          <label class="check"><input type="checkbox" id="d-reinvest" checked> 배당금 전액 재투자 (DRIP)</label>
+          <p class="affiliate-note" id="tax-note">국내 배당소득세 14% + 지방소득세 1.4% = 15.4% 원천징수</p>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <div class="result-head">
+            <h2>세후 월배당 (1년차 평균)</h2>
+            <span class="note" id="headline-note">국내 배당 · 15.4%</span>
+          </div>
+          <p class="big-number"><span class="v" id="headline-monthly">70,500</span><span class="u">원</span></p>
+          <p class="sub-number" id="headline-sub">세전 연배당 1,000,000원 − 세금 154,000원 = 세후 846,000원 · 전액 재투자 가정</p>
+          <ul class="stat-grid">
+            <li class="stat"><dt>세전 연배당</dt><dd><span id="stat-gross">100만</span><small>원</small></dd></li>
+            <li class="stat"><dt>배당소득세</dt><dd><span id="stat-tax">15만</span><small>원</small></dd></li>
+            <li class="stat"><dt>세후 연배당</dt><dd><span id="stat-net">85만</span><small>원</small></dd></li>
+            <li class="stat"><dt>세후 수익률</dt><dd><span id="stat-yield">4.23</span><small>%</small></dd></li>
+          </ul>
+          <ul class="kv-list" style="margin-top:14px">
+            <li><span>투자 원금</span><span id="kv-principal">20,000,000원</span></li>
+            <li><span>적용 세율</span><span id="kv-tax-rate">15.4%</span></li>
+            <li><span>총 투입 원금</span><span id="kv-invested">20,000,000원</span></li>
+            <li><span>기간말 평가액</span><span id="kv-end">43,608,768원</span></li>
+            <li><span>평가차익</span><span id="kv-gain">+23,608,768원</span></li>
+            <li><span>누적 세후 배당</span><span id="kv-cum-net">14,742,253원</span></li>
+            <li><span>누적 배당소득세</span><span id="kv-cum-tax">2,683,578원</span></li>
+            <li class="is-total"><span><b>마지막 해 월평균 세후 배당</b></span><span id="kv-final-month">191,641원</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="chart-box" style="margin-top:16px">
+        <div id="d-chart"></div>
+        <p class="chart-legend"><span><i style="background:#047857"></i>연도별 세후 배당금</span></p>
+        <p class="affiliate-note" id="chart-note"></p>
+      </div>
+
+      <h3 style="font-size:.95rem;margin:22px 0 10px">연도별 상세</h3>
+      <div class="table-wrap table-wrap--tall">
+        <table class="data">
+          <thead><tr><th>연차</th><th>배당수익률</th><th>연초 평가액</th><th>세전 배당</th><th>세금</th><th>세후 배당</th><th>월평균</th><th>연말 평가액</th></tr></thead>
+          <tbody id="d-body"></tbody>
+        </table>
+      </div>
+      <p class="affiliate-note">배당은 월 단위로 발생하고 재투자되는 것으로 계산합니다. 매 달 배당을 받아 같은 종목을 사면 그만큼 평가액이 커져 다음 달 배당이 늘어납니다. 실제 배당은 분기·반기 지급이 많아 월별 금액은 평균값입니다.</p>
+    </section>
+
+    <!-- PROD-PROMO:dividend-calc -->
+    <!-- PROD-PROMO-START (webtools/product-links.json → scripts/inject_product_promo.py 자동 생성) -->
+    <section class="promo" aria-label="유료 상품 안내">
+      <p class="promo-line"><span class="promo-tag">🤖 자동 브리핑 봇</span> <b>배당 종목 점검을 매일 자동으로</b> — KR Market &amp; IPO Telegram Briefing Bot Kit — 의존성 0 파이썬, 수집 소스 28종 <a href="https://7116480952345.gumroad.com/l/kr-market-bot-kit" target="_blank" rel="noopener">Gumroad $35 →</a></p>
+    </section>
+    <!-- PROD-PROMO-END -->
+    <div class="ad-slot" data-ad="dividend-mid" aria-label="광고">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block;width:100%"></ins>
+      <span class="ad-note"><small>광고 영역 · Google AdSense 승인 후 자동 표시됩니다</small></span>
+    </div>
+
+    <section class="section">
+      <h2>2. 목표 월배당 — 필요한 원금 역산</h2>
+      <p class="section-lead">세후 월배당 목표를 정하면, 그 배당을 만들어 줄 원금이 얼마인지, 지금 조건으로는 몇 년 뒤에 도달하는지 계산합니다.</p>
+      <div class="grid grid--2">
+        <div class="card">
+          <div class="field">
+            <label for="t-target">목표 세후 월배당</label>
+            <div class="input-unit"><input id="t-target" class="input" type="text" inputmode="numeric" value="1,000,000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div class="field">
+            <label for="t-yield">배당수익률 (연)</label>
+            <div class="input-unit"><input id="t-yield" class="input" type="text" inputmode="decimal" value="5" autocomplete="off"><span class="unit">%</span></div>
+            <span class="hint">국내 고배당주 4~6%, 배당 ETF 3~4% 수준을 참고하세요.</span>
+          </div>
+          <p class="affiliate-note">위 계산기의 원금·성장률·추가 적립·재투자 설정을 그대로 사용합니다.</p>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="result-head">
+            <h2>필요 원금</h2>
+            <span class="note">세율 <span id="t-tax">15.4%</span></span>
+          </div>
+          <p class="big-number"><span class="v" id="t-need">283,687,943</span><span class="u">원</span></p>
+          <p class="sub-number" id="t-need-sub">세후 배당수익률 4.23% · 연 12,000,000원 필요</p>
+          <ul class="kv-list">
+            <li><span>지금 원금의 세후 월배당</span><span id="t-now">70,500원</span></li>
+            <li><span>목표 도달 시점</span><span id="t-reach">60년 내 미도달</span></li>
+          </ul>
+          <p class="affiliate-note" id="t-reach-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>3. 금융소득 2,000만원 — 분리과세 vs 종합과세</h2>
+      <p class="section-lead">이자·배당을 합친 금융소득이 연 2,000만원을 넘으면 다른 소득과 합산해 종합과세됩니다. 2026년부터는 고배당기업 배당에 한해 14~30% 분리과세를 선택할 수 있습니다.</p>
+      <div class="grid grid--2">
+        <div class="card">
+          <div class="field">
+            <label for="f-fin">연간 금융소득 (이자+배당)</label>
+            <div class="input-unit"><input id="f-fin" class="input" type="text" inputmode="numeric" value="30,000,000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div class="field">
+            <label for="f-other">다른 종합소득 (근로·사업)</label>
+            <div class="input-unit"><input id="f-other" class="input" type="text" inputmode="numeric" value="50,000,000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div class="field">
+            <label for="f-ded">소득공제 합계</label>
+            <div class="input-unit"><input id="f-ded" class="input" type="text" inputmode="numeric" value="5,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <span class="hint">종합과세 비교에만 반영됩니다. 2,000만원 이하면 원천징수로 종결되므로 영향이 없습니다.</span>
+          </div>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="result-head">
+            <h2>과세방식별 부담</h2>
+            <span id="f-badge" class="badge badge--warn">종합과세 대상 (2,000만원 초과)</span>
+          </div>
+          <div class="table-wrap" style="margin-top:6px">
+            <table class="data">
+              <thead><tr><th>방식</th><th>금융소득에 대한 세금</th><th>추가 납부</th><th>금융소득 대비</th></tr></thead>
+              <tbody id="f-body"></tbody>
+            </table>
+          </div>
+          <p class="affiliate-note" id="f-note"></p>
+          <p class="affiliate-note">종합과세 기준금액 <span id="f-threshold">20,000,000원</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>계산 구조와 주의사항</h2>
+      <div class="card prose">
+        <h3>1. 국내 배당소득세 15.4%</h3>
+        <p>배당소득은 소득세 14%와 지방소득세 1.4%를 합친 15.4%가 원천징수됩니다. 금융소득(이자+배당)이 연 2,000만원 이하면 원천징수로 종결되고, 넘으면 다른 소득과 합산해 6~45%(지방세 포함 최고 49.5%) 종합과세됩니다.</p>
+        <h3>2. 미국 배당</h3>
+        <p>한미 조세조약에 따라 배당의 15%가 미국에서 원천징수됩니다. 국내에서는 15.4%와의 차이 0.4%만 추가로 부담해 실효 15.4%가 됩니다. W-8BEN(조약 혜택 신청서)을 제출하지 않으면 22%가 원천징수되므로 증권사 앱에서 제출 상태를 확인하세요.</p>
+        <h3>3. DRIP 복리</h3>
+        <p>배당을 현금으로 받으면 평가액은 그대로이고, 재투자하면 평가액이 커져 다음 배당이 늘어납니다. 원금 2,000만원·배당 5%·성장 3%·주가 3%로 10년 재투자하면 평가액 4,361만원, 누적 세후 배당 1,474만원입니다. 배당 성장률이 0이면 같은 조건에서 최종 월배당이 크게 낮아집니다.</p>
+        <h3>4. 고배당 분리과세 (2026년 신설)</h3>
+        <p>배당성향 40% 이상(또는 25% 이상이면서 전년 대비 10% 이상 배당 증가)인 고배당기업의 2026년 1월 1일 이후 지급 배당은, 신청하면 다른 소득과 합산하지 않고 2,000만원 이하 14%, 3억원 이하 20%, 50억원 이하 25%, 초과 30%(지방세 별도)로 과세됩니다. 종합소득세 신고 때 분리과세신청서를 내야 하고, 2026~2028년 지급분에 한시 적용됩니다.</p>
+        <h3>5. 이 계산기에 반영되지 않는 것</h3>
+        <p>배당세액공제(국내 배당 1,000만원 초과 시 gross-up), 해외 주식 양도소득세(연 250만원 공제), 환율 변동, 종목별 배당 지급 시기, ETF 분배금의 재원 구성(국내·해외 비중), ISA·연금저축의 과세이연은 반영하지 않습니다.</p>
+        <p class="disclaimer">이 계산기는 참고용 시뮬레이션이며 투자·세무 자문이 아닙니다. 배당과 주가는 변동하며 원금 손실이 발생할 수 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>자주 묻는 질문</h2>
+      <details class="faq" open>
+        <summary>국내 배당금 1,000만원이면 세금은 얼마인가요?</summary>
+        <div class="a"><p>배당소득세 14% + 지방소득세 1.4% = <strong>1,540,000원</strong>을 원천징수하고 8,460,000원을 받습니다. 금융소득이 연 2,000만원을 넘지 않으면 이 15.4%로 종결되고, 넘으면 근로소득 등과 합산하는 종합과세 대상이 됩니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>미국 배당은 세금이 얼마인가요?</summary>
+        <div class="a"><p>한미 조세조약에 따라 미국에서 <strong>15%를 원천징수</strong>하고, 국내에서 외국납부세액공제를 반영해 0.4%를 더해 실효 <strong>15.4%</strong>가 됩니다. 1,000만원이면 원천징수 1,500,000원 + 국내 추가 40,000원입니다. W-8BEN을 제출하지 않으면 22%가 원천징수되어 2,200,000원을 떼입니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>세후 월배당 100만원을 받으려면 원금이 얼마나 필요하나요?</summary>
+        <div class="a"><p>배당수익률 5%·세율 15.4%면 세후 수익률은 4.23%이고, 연 1,200만원을 만들려면 1,200만 ÷ 4.23% = <strong>283,687,943원</strong>(약 2억 8,370만원)이 필요합니다. 수익률이 4%면 354,609,929원, 6%면 236,406,619원입니다. 재투자와 배당 성장이 더해지면 필요한 초기 원금은 줄어듭니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>DRIP로 재투자하면 10년 뒤 얼마가 되나요?</summary>
+        <div class="a"><p>원금 2,000만원·배당수익률 5%·배당 성장률 3%·주가 상승률 3%로 10년 재투자하면 <strong>평가액 43,608,768원</strong>, 누적 세후 배당 14,742,253원입니다. 마지막 해 월평균 세후 배당은 191,641원으로 첫해 72,874원의 2.6배입니다. 배당 성장률을 0으로 두면 같은 기간 최종 월배당이 139,044원으로 떨어집니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>금융소득 2,000만원을 넘으면 세금이 얼마나 늘어나나요?</summary>
+        <div class="a"><p>다른 소득에 따라 다릅니다. 근로소득 5,000만원·소득공제 500만원에 배당 3,000만원이 더해지면 금융소득에 대한 세금이 분리과세 <strong>4,620,000원</strong>에서 종합과세 <strong>7,425,000원</strong>으로 늘어 2,805,000원을 더 냅니다. 그 배당이 고배당기업 배당이면 분리과세를 신청해 5,280,000원으로 줄일 수 있습니다(추가 660,000원).</p></div>
+      </details>
+      <details class="faq">
+        <summary>고배당 분리과세는 아무 배당이나 적용되나요?</summary>
+        <div class="a"><p>아닙니다. 배당성향 40% 이상이거나, 배당성향 25% 이상이면서 전년 대비 배당이 10% 이상 늘어난 <strong>고배당 상장법인</strong>의 현금배당만 대상입니다. 해당 여부는 거래소 KIND에 공시되고, 종합소득세 신고 때 분리과세신청서를 제출해야 적용됩니다. 2026년 1월 1일 이후 지급분부터 2028년 귀속분까지 한시 적용됩니다.</p></div>
+      </details>
+    </section>
+
+    <section class="section">
+      <h2>다른 계산기</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="../compound-interest/"><b>복리·FIRE 계산기</b><span>월 적립·인플레이션 반영</span></a>
+        <a class="tool-card" href="../retirement-calc/"><b>퇴직금·퇴직소득세</b><span>연금 감면 비교</span></a>
+        <a class="tool-card" href="../vat-calc/"><b>부가세·3.3%</b><span>사업·프리랜서 세금</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="links">
+      <a href="../dividend-calc/">배당·DRIP 계산기</a>
+      <a href="../retirement-calc/">퇴직금 계산기</a>
+      <a href="../vat-calc/">부가세·3.3%</a>
+      <a href="../">계산연구소 홈</a>
+    </div>
+    <p>계산 결과는 참고값이며 투자·세무 자문이 아닙니다. 배당·주가는 변동하며 원금 손실이 발생할 수 있습니다.</p>
+    <p>© 2026 계산연구소 · 문의: rhrjgkrwk@gmail.com</p>
+  </div>
+</footer>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
