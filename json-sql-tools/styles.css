@@ -477,3 +477,7 @@ input[type="range"].slider { width: 100%; accent-color: var(--accent); }
 .chart-box svg { display: block; width: 100%; height: auto; }
 .chart-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .76rem; color: var(--ink-2); margin: 8px 0 0; }
 .chart-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+/* hidden 속성이 컴포넌트 display 규칙(.field-row grid, .check flex 등)에 덮이지 않게 한다.
+   (DC·IRP 입력, W-8BEN 체크박스, 아직 시작하지 않은 상태 안내 등에서 필요) */
+[hidden] { display: none !important; }
