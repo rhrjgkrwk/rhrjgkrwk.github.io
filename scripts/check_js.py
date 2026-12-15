@@ -59,7 +59,7 @@ var document = {
   addEventListener: function () {}
 };
 var window = {
-  BADA_CONFIG: {}, addEventListener: function () {},
+  BADA_CONFIG: CFG_PLACEHOLDER, addEventListener: function () {},
   history: { replaceState: function () {} },
   location: { search: '', href: 'http://localhost/tide/' }
 };
@@ -110,7 +110,7 @@ def main() -> int:
 
     # --- 1) 요소 없는 페이지
     ctx = quickjs.Context()
-    ctx.eval(BASE_STUB.replace("FILES_PLACEHOLDER", "{}"))
+    ctx.eval(BASE_STUB.replace("FILES_PLACEHOLDER", "{}").replace("CFG_PLACEHOLDER", "{}"))
     try:
         ctx.eval(source)
         drain(ctx)
@@ -126,7 +126,7 @@ def main() -> int:
         "data/tide/incheon.json": (SITE / "data" / "tide" / "incheon.json").read_text("utf-8"),
     }
     ctx2 = quickjs.Context()
-    ctx2.eval(BASE_STUB.replace("FILES_PLACEHOLDER", json.dumps(files)))
+    ctx2.eval(BASE_STUB.replace("FILES_PLACEHOLDER", json.dumps(files)).replace("CFG_PLACEHOLDER", "{}"))
     try:
         ctx2.eval(source)
         drain(ctx2, 200)
@@ -172,6 +172,44 @@ def main() -> int:
         fail = 1
     else:
         print(f"✓ 3) JS가 참조하는 id {len(used_ids)}개 모두 템플릿에 존재")
+
+    # --- 4) 채비 추천 계산기 시뮬레이션 (계산 결과 + 쿠팡 제휴 카드)
+    cfg = {"coupang": {"enabled": True, "partnerId": "AF8739977"}}
+    ctx4 = quickjs.Context()
+    ctx4.eval(
+        BASE_STUB.replace("FILES_PLACEHOLDER", json.dumps(files)).replace("CFG_PLACEHOLDER", json.dumps(cfg))
+    )
+    try:
+        ctx4.eval(source)
+        ctx4.eval("__elements['rig-species'].value = 'gamseongdom';")
+        drain(ctx4, 200)
+        rig = json.loads(
+            ctx4.eval(
+                "JSON.stringify({"
+                " result: __elements['rig-result'] ? __elements['rig-result']._html : '',"
+                " list: __elements['rig-gear-list'] ? __elements['rig-gear-list']._html : '',"
+                " href: __elements['rig-gear-link'] ? (__elements['rig-gear-link'].attrs.href || '') : '',"
+                " label: __elements['rig-gear-link'] ? __elements['rig-gear-link'].textContent : ''})"
+            )
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"✗ 채비 추천 계산기 시뮬레이션 오류: {exc}")
+        return 1
+
+    if "감성돔" not in rig["result"]:
+        print("✗ 채비 추천 결과가 렌더되지 않음")
+        fail = 1
+    elif "lptag=AF8739977" not in rig["href"]:
+        print(f"✗ 제휴 CTA href가 랜딩 URL이 아님: {rig['href']!r}")
+        fail = 1
+    elif "둘러보기" not in rig["label"] or "최저가" in rig["label"]:
+        print(f"✗ 제휴 CTA 문구가 도착지와 맞지 않음: {rig['label']!r}")
+        fail = 1
+    elif "낚싯대" not in rig["list"]:
+        print("✗ 추천 채비 준비물 목록이 채워지지 않음")
+        fail = 1
+    else:
+        print(f"✓ 4) 채비 추천 계산기 렌더 정상 — CTA \"{rig['label']}\"")
 
     return fail
 

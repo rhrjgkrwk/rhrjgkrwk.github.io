@@ -63,22 +63,34 @@
   }
 
   /* ------------------------------------------------------------ 제휴 링크 */
+  // 쿠팡파트너스 랜딩 URL 형식. lptag에 추적 ID를 넣으면 도착 페이지에서 24시간 제휴 쿠키(trac_lptag)가 설정된다.
+  // (link.coupang.com/a/… 는 파트너스 대시보드가 발급한 링크별 코드용이라 추적 ID를 넣어 만든 주소는 추적되지 않는다.)
+  function affiliateURL(partnerId) {
+    return 'https://link.coupang.com/re/AFFSDP?lptag=' + encodeURIComponent(partnerId) +
+      '&subid=badahanip-web';
+  }
+
+  // 제휴 링크 하나를 살아 있는 링크로 바꾼다. 도착지가 쿠팡 홈(키워드 검색 결과가 아님)이라
+  // '최저가 보기' 대신 '둘러보기'로 표기한다.
+  function decorateAffiliateLink(node, keyword) {
+    var aff = CFG.coupang || {};
+    if (!node || !aff.enabled || !aff.partnerId) return false;
+    var kw = keyword || node.getAttribute('data-coupang') || '낚시채비';
+    node.setAttribute('data-coupang', kw);
+    node.setAttribute('data-coupang-keyword', kw);
+    node.setAttribute('href', affiliateURL(aff.partnerId));
+    node.setAttribute('target', '_blank');
+    node.setAttribute('rel', 'nofollow sponsored noopener');
+    node.textContent = '쿠팡에서 ' + kw + ' 둘러보기 →';
+    node.hidden = false;
+    return true;
+  }
+
   function initAffiliate() {
     var aff = CFG.coupang || {};
     if (!aff.enabled || !aff.partnerId) return;
     qsa('.gear-card .cta .p').forEach(function (note) { note.hidden = true; });
-    qsa('[data-coupang]').forEach(function (node) {
-      var kw = node.getAttribute('data-coupang');
-      // 쿠팡파트너스 랜딩 URL 형식. lptag에 추적 ID를 넣으면 도착 페이지에서 24시간 제휴 쿠키(trac_lptag)가 설정된다.
-      // (link.coupang.com/a/… 는 파트너스 대시보드가 발급한 링크별 코드용이라 추적 ID를 넣어 만든 주소는 추적되지 않는다.)
-      var url = 'https://link.coupang.com/re/AFFSDP?lptag=' + encodeURIComponent(aff.partnerId) +
-        '&subid=badahanip-web';
-      node.setAttribute('data-coupang-keyword', kw || '낚시채비');
-      node.setAttribute('href', url);
-      node.setAttribute('target', '_blank');
-      node.setAttribute('rel', 'nofollow sponsored noopener');
-      node.hidden = false;
-    });
+    qsa('[data-coupang]').forEach(function (node) { decorateAffiliateLink(node); });
   }
 
   /* ------------------------------------------------------------ 물때 계산기 */
@@ -257,6 +269,29 @@
   }
 
   /* ------------------------------------------------------------ 채비 추천 */
+  // 계산 결과 아래의 '추천 채비 한 번에 준비하기' 카드 — 고른 어종의 대표 프리셋 준비물을 모아 보여준다.
+  function renderRigGearCard(sp, presets) {
+    var aff = CFG.coupang || {};
+    if (!aff.enabled || !aff.partnerId) return;
+    var card = el('rig-gear-card'), list = el('rig-gear-list'), summary = el('rig-gear-summary');
+    if (!card) return;
+    var p = presets && presets[0];
+    if (p) {
+      var rows = [
+        ['낚싯대', p.rod], ['릴', p.reel], ['줄', p.line],
+        ['봉돌·찌', p.sinker], ['바늘', p.hook], ['미끼', p.bait], ['안전', '구명조끼·집게·자']
+      ];
+      if (list) {
+        list.innerHTML = rows.map(function (r) {
+          return '<li><span>' + r[0] + '</span><span class="p">' + r[1] + '</span></li>';
+        }).join('');
+      }
+      if (summary) summary.textContent = sp.name + ' · ' + p.name + ' 기준 준비물입니다.';
+    }
+    decorateAffiliateLink(el('rig-gear-link'), sp.name + ' 낚시 채비');
+    card.hidden = false;
+  }
+
   function initRigCalculator() {
     var form = el('rig-form');
     if (!form) return;
@@ -319,6 +354,7 @@
             '</dl><p class="meta" style="margin-top:10px">' + p.tip + '</p></div>';
         });
         out.innerHTML = html;
+        renderRigGearCard(sp, presets);
       });
     }
 

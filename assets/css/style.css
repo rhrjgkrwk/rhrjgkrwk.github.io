@@ -374,6 +374,11 @@ button:hover, .btn:hover { background: #0c6472; text-decoration: none; }
 .gear-card .p { color: var(--ink-2); font-size: .84rem; }
 .gear-card .cta { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: .84rem; }
 .gear-card .cta a { font-weight: 700; }
+/* 계산기 아래 '추천 채비 한 번에 준비하기' 카드 */
+.gear-card--rig { margin: 16px 0 18px; }
+.gear-card--rig .meta { margin: 0 0 12px; color: var(--ink-2); font-size: .84rem; }
+.gear-card--rig li .p { text-align: right; }
+.affiliate-note { margin: 12px 0 0; color: #6b8494; font-size: .76rem; line-height: 1.5; }
 
 /* footer */
 .site-footer {

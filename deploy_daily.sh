@@ -95,7 +95,7 @@ for _ in $(seq 1 15); do
 done
 
 fail=0
-for path in / /ads.txt /tide/ /fish/ /points/ /sitemap.xml /robots.txt /movieapp/; do
+for path in / /ads.txt /tide/ /fish/ /points/ /rig/ /sitemap.xml /robots.txt /movieapp/; do
   c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$path" || true)
   echo "  $path → $c"
   [ "$c" = "200" ] || fail=1
@@ -111,6 +111,13 @@ esac
 coupang_hit=$(curl -s "$SITE/points/" | grep -c 'AF8739977' || true)
 echo "  /points/ 쿠팡파트너스 추적 ID → ${coupang_hit}건"
 [ "$coupang_hit" -ge 1 ] || { echo "  !! /points/ 에 쿠팡파트너스 ID가 없습니다"; fail=1; }
+
+# /rig/ 계산기 아래 '추천 채비 한 번에 준비하기' 제휴 카드 출력 검사
+rig_html=$(curl -s "$SITE/rig/" || true)
+case "$rig_html" in
+  *'id="rig-gear-card"'*'lptag=AF8739977'*'둘러보기'*) echo "  /rig/ 제휴 카드 → 정상" ;;
+  *) echo "  !! /rig/ 에 추천 채비 제휴 카드(data-coupang/랜딩 URL)가 없습니다"; fail=1 ;;
+esac
 
 title=$(curl -s "$SITE/" | grep -o '<title>[^<]*' | head -1 || true)
 echo "  $title"

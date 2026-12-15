@@ -40,6 +40,25 @@
 
   <div id="rig-result"></div>
 
+  {% if coupang_id %}
+  <aside class="gear-card gear-card--rig" id="rig-gear-card" aria-label="추천 채비 준비물">
+    <h3>🛒 추천 채비 한 번에 준비하기</h3>
+    <p class="meta" id="rig-gear-summary">위 추천 채비에 나온 준비물을 한곳에 모았습니다. 어종을 고르면 그 어종 기준으로 바뀝니다.</p>
+    <ul id="rig-gear-list">
+      <li><span>낚싯대</span><span class="p">어종·포인트에 맞춰 선택</span></li>
+      <li><span>릴·줄</span><span class="p">릴 2500~4000번, 원줄 2~4호</span></li>
+      <li><span>봉돌·찌</span><span class="p">조류에 따라 조절</span></li>
+      <li><span>바늘</span><span class="p">어종별 바늘 3~6호</span></li>
+      <li><span>미끼</span><span class="p">생새우·갯지렁이</span></li>
+      <li><span>안전</span><span class="p">구명조끼·집게·자</span></li>
+    </ul>
+    <div class="cta">
+      <a id="rig-gear-link" data-coupang="낚시 채비" href="https://link.coupang.com/re/AFFSDP?lptag={{ coupang_id }}&amp;subid=badahanip-web" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 낚시 채비 둘러보기 →</a>
+    </div>
+    <p class="affiliate-note">쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 받을 수 있습니다. 구매 가격은 달라지지 않습니다.</p>
+  </aside>
+  {% endif %}
+
   {{ ad_slot('rig-mid', '계산기 아래 광고') }}
 
   <h2 style="font-size:1.25rem;margin:28px 0 12px">채비 프리셋 {{ rig.presets|length }}종</h2>
