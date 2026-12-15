@@ -239,7 +239,14 @@ case "$ipo_ics" in
   *BEGIN:VCALENDAR*) [ "${ipo_events:-0}" -ge 1 ] || { echo "  !! /ipo-calendar/ipo_schedule.ics 에 VEVENT가 없습니다"; fail=1; } ;;
   *) echo "  !! /ipo-calendar/ipo_schedule.ics 가 없거나 iCalendar 형식이 아닙니다"; fail=1 ;;
 esac
-ipo_page=$(curl -s "$SITE/ipo-calendar/" || true)
+ipo_page=""
+for _ in 1 2 3; do   # Pages 엣지 반영이 몇 초 늦을 수 있어 재시도(3회 × 10초)
+  ipo_page=$(curl -s "$SITE/ipo-calendar/" || true)
+  case "$ipo_page" in
+    *"ipo_schedule.ics"*"공모주 일정 캘린더"*) break ;;
+    *) sleep 10 ;;
+  esac
+done
 case "$ipo_page" in
   *"ipo_schedule.ics"*"공모주 일정 캘린더"*) echo "  /ipo-calendar/ 페이지 → 정상" ;;
   *) echo "  !! /ipo-calendar/ 페이지에 캘린더 링크·제목이 없습니다"; fail=1 ;;
