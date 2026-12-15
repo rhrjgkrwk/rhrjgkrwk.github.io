@@ -69,9 +69,9 @@ python3 projects/badahanip-web/scripts/merge_webtools.py \
 
 ## 수익화 연결 (배포본 확인값, 2026-12-15)
 
-- 애드센스 `ca-pub-9274941720298569` — 12종 모두 `<head>` 스크립트 + 슬롯 2개(`data-ad="<이름>"`, 영어 5종은 `insertion` 슬롯).
+- 애드센스 `ca-pub-9274941720298569` — 17종 모두 `<head>` 스크립트 + 슬롯 2개(`data-ad="<이름>"`, 영어 5종은 `insertion` 슬롯).
   슬롯 이름을 실제 숫자 슬롯 ID로 바꾸면 각 `app.js` 의 광고 초기화가 자동 push (숫자가 아니면 "승인 후 표시" 안내만).
-- 쿠팡 파트너스 `AF8739977` — 한국어 7종만(정적 제휴 링크 `subid=webtools-{slug}` + 대가성 문구). 영어 5종은 미사용.
+- 쿠팡 파트너스 `AF8739977` — 한국어 7종 + `retirement-calc`·`vat-calc`(정적 제휴 링크 `subid=webtools-{slug}` + 대가성 문구). 영어 5종과 `dividend-calc`·`json-sql-tools`·`pomodoro-lofi`는 미사용.
 - `ads.txt` 는 바다한입 빌드가 생성하며 `google.com, pub-9274941720298569, DIRECT, ...` 포함(배포 검증 단계에서 확인).
 
 ## 유료 상품 안내 배너 (2026-12-15)
