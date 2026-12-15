@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부가세 계산기 2026 — 일반·간이과세 납부세액 &amp; 프리랜서 3.3% 환급 계산</title>
+<meta name="description" content="공급가액·합계로 부가세 10%를 바로 계산하고, 일반과세자 매출·매입 세액과 간이과세자 업종별 부가율(15~40%) 납부세액을 계산합니다. 프리랜서 3.3% 원천징수액과 5월 종합소득세 환급·추납 예상액까지 한 화면에서 확인하세요.">
+<meta name="keywords" content="부가세 계산기, 부가가치세, 간이과세자 부가율, 일반과세자 납부세액, 프리랜서 3.3%, 원천징수, 종합소득세 환급, 세금계산서">
+<link rel="canonical" href="https://rhrjgkrwk.github.io/vat-calc/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="계산연구소">
+<meta property="og:title" content="부가세 계산기 — 일반·간이과세 &amp; 프리랜서 3.3%">
+<meta property="og:description" content="매출 1억·매입 4천만이면 부가세는 574만원. 간이과세·3.3% 원천징수와 5월 환급액까지 계산합니다.">
+<meta property="og:url" content="https://rhrjgkrwk.github.io/vat-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://rhrjgkrwk.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="부가세 계산기 — 일반·간이과세·3.3%">
+<meta name="twitter:description" content="공급가액·합계 양방향 부가세, 간이과세 부가율, 프리랜서 3.3% 환급까지 한 화면.">
+<meta name="twitter:image" content="https://rhrjgkrwk.github.io/assets/img/og.png">
+<meta name="google-adsense-account" content="ca-pub-9274941720298569">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9274941720298569" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f33'/%3E%3Ctext x='16' y='23' font-size='16' font-family='sans-serif' font-weight='bold' fill='%23f6cf9c' text-anchor='middle'%3E%25%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"WebApplication","name":"부가가치세·프리랜서 3.3% 계산기","url":"https://rhrjgkrwk.github.io/vat-calc/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ko-KR","isAccessibleForFree":true,"description":"공급가액과 합계 금액으로 부가세 10%를 양방향 계산하고, 일반과세자 매출·매입 세액, 간이과세자 업종별 부가율 납부세액, 프리랜서 3.3% 원천징수와 종합소득세 환급·추납 예상액을 계산합니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"계산연구소"}},
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"부가세 10%는 공급가액에 붙나요, 합계에 붙나요?","acceptedAnswer":{"@type":"Answer","text":"부가세는 공급가액에 붙습니다. 공급가액 5,000,000원이면 부가세 500,000원, 합계 5,500,000원입니다. 반대로 통장에 찍힌 합계 5,500,000원에서 공급가액을 뽑으려면 1.1로 나눠 5,000,000원, 부가세는 500,000원입니다."}},
+{"@type":"Question","name":"일반과세자 부가세는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"매출세액(매출 공급가액의 10%)에서 매입세액(매입 공급가액의 10%)과 신용카드 매출전표 발행 세액공제를 뺍니다. 매출 1억원·매입 4,000만원·카드 발행 2,000만원이면 10,000,000 − 4,000,000 − 260,000 = 5,740,000원입니다."}},
+{"@type":"Question","name":"간이과세자는 부가세를 얼마 내나요?","acceptedAnswer":{"@type":"Answer","text":"공급대가 × 업종별 부가율 × 10%에서 매입 공급대가의 0.5%를 뺀 금액입니다. 서비스업(부가율 30%)으로 공급대가 6,000만원이면 1,800,000 − 50,000 = 1,750,000원이고, 공급대가 대비 실효 부담은 2.92%입니다."}},
+{"@type":"Question","name":"간이과세자인데 세금을 안 내도 되는 경우가 있나요?","acceptedAnswer":{"@type":"Answer","text":"연 공급대가가 4,800만원 미만이면 납부의무가 면제됩니다. 다만 간이과세 기준금액은 1억 400만원(2024년 7월 1일 이후, 부동산임대업·과세유흥장소는 4,800만원)이라 그 이상이면 다음 해 7월 1일 일반과세자로 전환됩니다."}},
+{"@type":"Question","name":"프리랜서 3.3%는 어떻게 떼나요?","acceptedAnswer":{"@type":"Answer","text":"사업소득 원천징수로 소득세 3%와 지방소득세 0.3%를 합한 3.3%를 뗍니다. 5,000만원을 받으면 1,650,000원이 원천징수되고 실수령액은 48,350,000원입니다."}},
+{"@type":"Question","name":"3.3%를 뗀 프리랜서는 5월에 세금을 돌려받나요?","acceptedAnswer":{"@type":"Answer","text":"경비율과 소득공제에 따라 다릅니다. 연 수입 5,000만원·단순경비율 60%·소득공제 300만원·표준세액공제 7만원이면 과세표준 1,700만원, 결정세액 1,342,000원으로 기납부 1,650,000원보다 적어 308,000원을 환급받습니다."}}]}
+]
+</script>
+</head>
+<body data-accent="vat">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">계산연구소 <small>무료 웹 계산기</small></a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="../vat-calc/" class="is-active" aria-current="page">부가세·3.3%</a>
+      <a href="../retirement-calc/">퇴직금·퇴직소득세</a>
+      <a href="../dividend-calc/">배당·DRIP</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge-top">🧾 사업·프리랜서 세금</span>
+      <h1>부가세 계산기<br><strong>일반·간이과세</strong>와 <strong>프리랜서 3.3%</strong></h1>
+      <p>공급가액과 합계를 양방향으로 바꿔 부가세 10%를 계산하고, 일반과세자 매출·매입 세액과 간이과세자 업종별 부가율 납부세액을 확인하세요. 3.3% 원천징수 후 5월에 돌려받을 금액도 계산됩니다.</p>
+      <ul class="hero-facts">
+        <li>공급가액 ↔ 합계</li>
+        <li>일반과세자 납부세액</li>
+        <li>간이과세 부가율 15~40%</li>
+        <li>3.3% 환급·추납 추정</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" data-ad="vat-top" aria-label="광고">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block;width:100%"></ins>
+      <span class="ad-note"><small>광고 영역 · Google AdSense 승인 후 자동 표시됩니다</small></span>
+    </div>
+
+    <section class="section">
+      <h2>1. 공급가액 ↔ 부가세 ↔ 합계</h2>
+      <p class="section-lead">세금계산서에 적는 공급가액과, 통장에 찍히는 합계 금액을 서로 바꿉니다.</p>
+      <div class="grid grid--2">
+        <div class="card">
+          <div class="field">
+            <span class="field-label">입력 기준</span>
+            <div class="segmented" id="conv-mode" role="group" aria-label="입력 기준 선택">
+              <button type="button" data-mode="supply" aria-pressed="true">공급가액 입력</button>
+              <button type="button" data-mode="total" aria-pressed="false">합계 입력</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="conv-amount" id="conv-label">공급가액 (부가세 제외)</label>
+            <div class="input-unit"><input id="conv-amount" class="input" type="text" inputmode="numeric" value="5,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <span class="hint">부가세율은 일반과세 10%입니다. 면세·영세율 거래에는 부가세가 붙지 않습니다.</span>
+          </div>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="result-head">
+            <h2>부가세 10%</h2>
+            <span class="note">일반과세 기준</span>
+          </div>
+          <ul class="kv-list">
+            <li><span>공급가액</span><span id="conv-supply">5,000,000원</span></li>
+            <li><span>부가세</span><span id="conv-vat">500,000원</span></li>
+            <li class="is-total"><span><b>합계</b></span><span id="conv-total">5,500,000원</span></li>
+          </ul>
+          <p class="affiliate-note" id="conv-note">공급가액 5,000,000원의 부가세는 500,000원, 합계는 5,500,000원입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad="vat-mid" aria-label="광고">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block;width:100%"></ins>
+      <span class="ad-note"><small>광고 영역 · Google AdSense 승인 후 자동 표시됩니다</small></span>
+    </div>
+
+    <section class="section">
+      <h2>2. 일반과세자 — 납부(환급)세액</h2>
+      <p class="section-lead">매출세액에서 매입세액과 신용카드 매출전표 발행 세액공제(1.3%, 연 1,000만원 한도)를 뺍니다. 금액은 모두 부가세를 제외한 공급가액으로 넣으세요.</p>
+      <div class="grid grid--2">
+        <div class="card">
+          <div class="field">
+            <label for="g-sales">매출 (공급가액)</label>
+            <div class="input-unit"><input id="g-sales" class="input" type="text" inputmode="numeric" value="100,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <span class="hint">세금계산서·카드 매출 등 과세 매출의 공급가액 합계</span>
+          </div>
+          <div class="field">
+            <label for="g-purchases">매입 (공급가액)</label>
+            <div class="input-unit"><input id="g-purchases" class="input" type="text" inputmode="numeric" value="40,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <span class="hint">세금계산서를 받은 매입만 공제됩니다. 적격증빙 없는 매입은 공제되지 않습니다.</span>
+          </div>
+          <div class="field">
+            <label for="g-card">신용카드·현금영수증 발행분 (공급가액)</label>
+            <div class="input-unit"><input id="g-card" class="input" type="text" inputmode="numeric" value="20,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <span class="hint">개인 일반과세자만 해당. 발행금액의 1.3%(음식·숙박 2.6%), 연 1,000만원 한도</span>
+          </div>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="result-head">
+            <h2>납부세액</h2>
+            <span class="note" id="g-badge">납부 예상</span>
+          </div>
+          <p class="big-number"><span class="v" id="g-payable">5,740,000</span><span class="u">원</span></p>
+          <p class="sub-number" id="g-note">매출세액 10,000,000원 − 매입세액 4,000,000원 − 신용카드 세액공제 260,000원 = 5,740,000원입니다.</p>
+          <ul class="kv-list">
+            <li><span>매출세액 (10%)</span><span id="g-output">10,000,000원</span></li>
+            <li><span>매입세액 (10%)</span><span id="g-input">4,000,000원</span></li>
+            <li><span>신용카드 세액공제</span><span id="g-credit">260,000원</span></li>
+            <li class="is-total"><span><b>매출 대비 실효 부담</b></span><span id="g-effective">5.74%</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>3. 간이과세자 — 업종별 부가율</h2>
+      <p class="section-lead">간이과세자는 부가세를 포함한 공급대가에 업종별 부가율을 곱해 계산합니다. 연 공급대가 4,800만원 미만이면 납부의무가 면제됩니다.</p>
+      <div class="grid grid--2">
+        <div class="card">
+          <div class="field">
+            <label for="s-industry">업종</label>
+            <select id="s-industry" class="input"></select>
+            <span class="hint">2021년 7월 1일 이후 공급분부터 적용되는 부가가치율입니다.</span>
+          </div>
+          <div class="field">
+            <label for="s-sales">매출 (공급대가, 부가세 포함)</label>
+            <div class="input-unit"><input id="s-sales" class="input" type="text" inputmode="numeric" value="60,000,000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div class="field">
+            <label for="s-purchases">매입 (공급대가, 부가세 포함)</label>
+            <div class="input-unit"><input id="s-purchases" class="input" type="text" inputmode="numeric" value="10,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <span class="hint">매입은 공급대가의 0.5%만 공제됩니다(세금계산서 수취분).</span>
+          </div>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="result-head">
+            <h2>납부세액</h2>
+            <span class="note">부가율 <span id="s-rate">30%</span></span>
+          </div>
+          <p class="big-number"><span class="v" id="s-payable">1,750,000</span><span class="u">원</span></p>
+          <p class="sub-number" id="s-note"></p>
+          <ul class="kv-list">
+            <li><span>매출세액 (공급대가×부가율×10%)</span><span id="s-output">1,800,000원</span></li>
+            <li><span>매입 공제 (0.5%)</span><span id="s-deduction">50,000원</span></li>
+            <li><span>공급대가 대비 실효 부담</span><span id="s-effective">2.92%</span></li>
+          </ul>
+          <ul class="kv-list" id="s-warn" hidden></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>4. 프리랜서 — 3.3% 원천징수와 5월 환급</h2>
+      <p class="section-lead">사업소득 3.3%(소득세 3% + 지방소득세 0.3%)를 뗀 뒤, 5월 종합소득세 신고에서 실제 세액과 차액을 정산합니다. 단순경비율은 업종·수입 규모에 따라 다르니 국세청 고시를 확인하세요.</p>
+      <div class="grid grid--2">
+        <div class="card">
+          <div class="field">
+            <label for="f-revenue">연간 수입 (세전)</label>
+            <div class="input-unit"><input id="f-revenue" class="input" type="text" inputmode="numeric" value="50,000,000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-expense">경비율</label>
+              <div class="input-unit"><input id="f-expense" class="input" type="text" inputmode="decimal" value="60" autocomplete="off"><span class="unit">%</span></div>
+              <span class="hint">단순경비율 또는 실제 경비 비중</span>
+            </div>
+            <div class="field">
+              <label for="f-deductions">소득공제 합계</label>
+              <div class="input-unit"><input id="f-deductions" class="input" type="text" inputmode="numeric" value="3,000,000" autocomplete="off"><span class="unit">원</span></div>
+              <span class="hint">본인·부양가족 기본공제, 연금·건강보험료 등</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-credits">세액공제 합계</label>
+            <div class="input-unit"><input id="f-credits" class="input" type="text" inputmode="numeric" value="70,000" autocomplete="off"><span class="unit">원</span></div>
+            <span class="hint">표준세액공제 7만원이 기본입니다. 자녀·연금계좌 세액공제를 더하세요.</span>
+          </div>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="result-head">
+            <h2 id="f-diff-label">환급 예상액</h2>
+            <span class="note">5월 종합소득세 정산</span>
+          </div>
+          <p class="big-number"><span class="v" id="f-diff">308,000</span><span class="u">원</span></p>
+          <p class="sub-number" id="f-note"></p>
+          <ul class="kv-list">
+            <li><span>필요경비 (경비율 반영)</span><span id="f-expense-amount">30,000,000원</span></li>
+            <li><span>사업소득금액</span><span id="f-income">20,000,000원</span></li>
+            <li><span>종합소득 과세표준</span><span id="f-base">17,000,000원</span></li>
+            <li><span>산출세액</span><span id="f-computed">1,290,000원</span></li>
+            <li><span>세액공제</span><span id="f-credit">70,000원</span></li>
+            <li><span>결정세액 (지방세 포함)</span><span id="f-decided">1,342,000원</span></li>
+            <li><span>3.3% 기납부세액</span><span id="f-paid">1,650,000원</span></li>
+            <li class="is-total"><span><b>3.3% 떼고 받은 금액</b></span><span id="f-net-received">48,350,000원</span></li>
+          </ul>
+        </div>
+      </div>
+      <h3 style="font-size:.95rem;margin:22px 0 10px">3.3% 떼고 실제로 받는 금액</h3>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>세전 수입</th><th>소득세 3%</th><th>지방소득세 0.3%</th><th>원천징수 합계</th><th>실수령액</th></tr></thead>
+          <tbody id="w33-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>간이과세자 업종별 부가가치율 (2021.7.1 이후)</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>업종</th><th>부가율</th><th>공급대가 1,000만원 기준 납부세액</th></tr></thead>
+          <tbody>
+            <tr><td>소매업·음식점업·재생용 재료 수집 및 판매업</td><td>15%</td><td>150,000원</td></tr>
+            <tr><td>제조업·농업·임업·어업·소화물 전문 운송업</td><td>20%</td><td>200,000원</td></tr>
+            <tr><td>숙박업</td><td>25%</td><td>250,000원</td></tr>
+            <tr><td>건설업·운수 및 창고업·정보통신업</td><td>30%</td><td>300,000원</td></tr>
+            <tr><td>금융·보험·전문과학기술·사업지원·부동산임대업</td><td>40%</td><td>400,000원</td></tr>
+            <tr><td>그 밖의 서비스업</td><td>30%</td><td>300,000원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="affiliate-note">표의 납부세액은 매입 공제를 반영하지 않은 값입니다. 간이과세 기준금액은 1억 400만원(부동산임대업·과세유흥장소 4,800만원)이고, 연 공급대가 4,800만원 미만은 납부의무가 면제됩니다.</p>
+    </section>
+
+    <section class="section">
+      <h2>계산 구조와 주의사항</h2>
+      <div class="card prose">
+        <h3>1. 부가세 10%와 역산</h3>
+        <p>공급가액 × 10%가 부가세이고, 합계 = 공급가액 × 1.1입니다. 합계에서 공급가액을 뽑을 때는 1.1로 나눕니다(합계 × 0.909090…). 5,500,000원이면 공급가액 5,000,000원, 부가세 500,000원입니다.</p>
+        <h3>2. 일반과세자</h3>
+        <p>납부세액 = 매출세액 − 매입세액 − 신용카드 매출전표 발행 세액공제. 매입세액은 사업과 관련된 적격증빙(세금계산서·신용카드매출전표 등)을 받은 것만 공제됩니다. 개인 일반과세자는 매입세액 공제에 한도가 있고, 면세 매출의 매입세액은 공제되지 않습니다.</p>
+        <h3>3. 간이과세자</h3>
+        <p>납부세액 = 공급대가 × 업종별 부가율 × 10% − 매입 공급대가 × 0.5%. 세금계산서 발급 의무가 없고 신고가 연 1회인 대신, 매입세액을 전액 공제받지 못하고 환급도 없습니다. 2024년 7월 1일부터 간이과세 기준금액이 1억 400만원으로 올라 대상이 넓어졌습니다.</p>
+        <h3>4. 프리랜서 3.3%와 5월 정산</h3>
+        <p>3.3%는 최종 세금이 아니라 미리 낸 세금입니다. 5월에 수입 − 필요경비 − 소득공제로 과세표준을 구하고 기본세율(6~45%)로 산출세액을 계산한 뒤, 세액공제와 기납부세액을 반영해 환급 또는 추납이 결정됩니다. 인적용역(프리랜서) 소득은 사업소득으로 신고합니다.</p>
+        <h3>5. 이 계산기에 반영되지 않는 것</h3>
+        <p>의제매입세액 공제, 대손세액 공제, 수출 영세율 환급, 예정고지·예정신고 납부 일정, 가산세, 성실신고 확인, 결손금 이월공제는 반영하지 않습니다. 간이과세자의 신규개업 환산 판정, 업종 분류는 국세청 기준을 확인하세요.</p>
+        <p class="disclaimer">이 계산기는 참고용 시뮬레이션이며 세무 자문이 아닙니다. 실제 신고세액은 증빙과 관할 세무서 판단에 따릅니다.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>자주 묻는 질문</h2>
+      <details class="faq" open>
+        <summary>부가세 10%는 공급가액에 붙나요, 합계에 붙나요?</summary>
+        <div class="a"><p>부가세는 <strong>공급가액에 붙습니다.</strong> 공급가액 5,000,000원이면 부가세 500,000원, 합계 5,500,000원입니다. 반대로 통장에 찍힌 합계 5,500,000원에서 공급가액을 뽑으려면 1.1로 나눠 5,000,000원, 부가세 500,000원입니다. 계약서에 "부가세 포함"이라고 적혀 있으면 합계 기준으로 역산해야 합니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>일반과세자 부가세는 어떻게 계산하나요?</summary>
+        <div class="a"><p>매출세액(매출의 10%)에서 매입세액과 신용카드 세액공제를 뺍니다. 매출 1억원·매입 4,000만원·카드 발행 2,000만원이면 매출세액 10,000,000원 − 매입세액 4,000,000원 − 세액공제 260,000원 = <strong>5,740,000원</strong>입니다. 카드 발행분이 2억원이어도 세액공제는 연 1,000만원까지만 인정됩니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>간이과세자는 부가세를 얼마 내나요?</summary>
+        <div class="a"><p>공급대가 × 업종별 부가율 × 10% − 매입 공급대가 × 0.5%입니다. 그 밖의 서비스업(부가율 30%)으로 공급대가 6,000만원이면 매출세액 1,800,000원 − 매입 공제 50,000원 = <strong>1,750,000원</strong>이고, 공급대가 대비 실효 부담은 2.92%입니다. 같은 매출이라도 소매·음식점(15%)은 절반 수준입니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>간이과세자인데 세금을 안 내도 되는 경우가 있나요?</summary>
+        <div class="a"><p>연 공급대가가 <strong>4,800만원 미만</strong>이면 납부의무가 면제됩니다. 다만 간이과세 기준금액은 1억 400만원(2024년 7월 1일 이후, 부동산임대업·과세유흥장소는 4,800만원)이라 그 이상이면 다음 해 7월 1일 일반과세자로 전환됩니다. 전환되면 세금계산서 발급과 매입세액 전액 공제가 가능해지는 대신 신고가 연 2회로 늘어납니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>프리랜서 3.3%는 어떻게 떼나요?</summary>
+        <div class="a"><p>사업소득 원천징수로 <strong>소득세 3% + 지방소득세 0.3% = 3.3%</strong>를 뗍니다. 5,000만원을 받으면 1,500,000원 + 150,000원 = 1,650,000원이 원천징수되고 실수령액은 48,350,000원입니다. 원천징수영수증은 5월 신고 때 기납부세액 증빙으로 쓰이므로 버리지 마세요.</p></div>
+      </details>
+      <details class="faq">
+        <summary>3.3%를 뗀 프리랜서는 5월에 세금을 돌려받나요?</summary>
+        <div class="a"><p>경비율과 소득공제에 따라 다릅니다. 연 수입 5,000만원·경비율 60%·소득공제 300만원·세액공제 7만원이면 사업소득금액 2,000만원, 과세표준 1,700만원, 산출세액 1,290,000원, 결정세액 1,342,000원(지방세 포함)으로 기납부 1,650,000원보다 적어 <strong>308,000원을 환급</strong>받습니다. 반대로 경비율이 낮거나 다른 소득이 합산되면 추납이 될 수 있습니다.</p></div>
+      </details>
+    </section>
+
+    <section class="section">
+      <h2>🧾 사업·프리랜서 준비물</h2>
+      <p class="section-lead">증빙을 모아두는 것만으로 공제가 달라집니다. 가격·재고는 쿠팡에서 확인하세요.</p>
+      <div class="pick-grid">
+        <div class="pick">
+          <span class="tag">증빙</span>
+          <h3>세금계산서·영수증 보관 파일</h3>
+          <p class="meta">부가세 신고 때 매입세액 공제는 적격증빙에서 갈립니다. 월별로 묶어 두면 신고가 빨라집니다.</p>
+          <a class="btn" href="https://link.coupang.com/re/AFFSDP?lptag=AF8739977&amp;subid=webtools-vat-calc" data-coupang data-subid="webtools-vat-calc" target="_blank" rel="nofollow sponsored noopener">보관 파일 최저가 →</a>
+        </div>
+        <div class="pick">
+          <span class="tag">장부</span>
+          <h3>사업용 가계부·장부</h3>
+          <p class="meta">수입·경비를 매달 기록하면 5월 종합소득세 때 경비율 대신 실제 경비를 입증할 수 있습니다.</p>
+          <a class="btn" href="https://link.coupang.com/re/AFFSDP?lptag=AF8739977&amp;subid=webtools-vat-calc" data-coupang data-subid="webtools-vat-calc" target="_blank" rel="nofollow sponsored noopener">가계부 최저가 →</a>
+        </div>
+        <div class="pick">
+          <span class="tag">보관</span>
+          <h3>서류 보관함</h3>
+          <p class="meta">부가세·소득세 신고서와 납부증명은 5년간 보관 의무가 있습니다.</p>
+          <a class="btn" href="https://link.coupang.com/re/AFFSDP?lptag=AF8739977&amp;subid=webtools-vat-calc" data-coupang data-subid="webtools-vat-calc" target="_blank" rel="nofollow sponsored noopener">보관함 최저가 →</a>
+        </div>
+      </div>
+      <p class="affiliate-note">이 페이지는 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </section>
+
+    <section class="section">
+      <h2>다른 계산기</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="../retirement-calc/"><b>퇴직금·퇴직소득세</b><span>근속연수 공제, 연금 감면</span></a>
+        <a class="tool-card" href="../salary-calc/"><b>2026 연봉 실수령액</b><span>4대보험·소득세</span></a>
+        <a class="tool-card" href="../freelance-rate/"><b>프리랜서 시급 계산기</b><span>목표 순수익 → 시급·리테이너</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="links">
+      <a href="../vat-calc/">부가세·3.3%</a>
+      <a href="../retirement-calc/">퇴직금 계산기</a>
+      <a href="../dividend-calc/">배당·DRIP</a>
+      <a href="../">계산연구소 홈</a>
+    </div>
+    <p>계산 결과는 참고값이며 세무 자문이 아닙니다. 실제 신고세액은 증빙과 관할 세무서 판단에 따릅니다.</p>
+    <p>© 2026 계산연구소 · 문의: rhrjgkrwk@gmail.com</p>
+  </div>
+</footer>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
