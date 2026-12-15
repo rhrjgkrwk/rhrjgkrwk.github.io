@@ -81,11 +81,18 @@ if [ -d "$REPO_DIR/static" ]; then
   echo "정적 파일 복사: $(cd "$REPO_DIR/static" && ls -1 | tr '\n' ' ')"
 fi
 
-# 5-1) 웹툴 17종(무료 계산기·변환기·타이머) 병합 — 위 미러에서 지워지므로 source 브랜치의 webtools/에서
+# 5-1) 공모주 일정 캘린더(.ics) 발행 — 38커뮤니케이션 공개 일정을 새로 수집해 /ipo-calendar/ 아래로
+#      넣고 sitemap.xml에 등록한다. 수집·RFC5545 검사가 실패하면 직전 배포본을 그대로 두고 계속한다
+#      (기존 배포본조차 없으면 여기서 중단 — 구독용 .ics 없이 푸시하지 않는다).
+python3 "$REPO_DIR/scripts/publish_ipo_calendar.py" \
+  --site "$PAGES_DIR" \
+  --ipo-dir "/workspace/projects/monetize-auto/kr-ipo-calendar-ics"
+
+# 5-2) 웹툴 17종(무료 계산기·변환기·타이머) 병합 — 위 미러에서 지워지므로 source 브랜치의 webtools/에서
 #      폴더·sitemap·전 페이지 하단 내비를 다시 넣고 검증한다. 실패하면 푸시하지 않고 중단(이전 배포 유지).
 python3 "$REPO_DIR/scripts/merge_webtools.py" --site "$PAGES_DIR" --webtools "$REPO_DIR/webtools"
 
-# 5-2) 무료 웹툴의 유료 상품 안내 배너 재주입 — 링크·가격·문구는 webtools/product-links.json 하나로
+# 5-3) 무료 웹툴의 유료 상품 안내 배너 재주입 — 링크·가격·문구는 webtools/product-links.json 하나로
 #      관리한다(크몽 #921924 승인 시 설정만 고치면 반영). 마커가 없거나 활성 링크가 빠지면 여기서 중단.
 python3 "$REPO_DIR/scripts/inject_product_promo.py" \
   --site "$PAGES_DIR" --config "$REPO_DIR/webtools/product-links.json"
@@ -117,7 +124,8 @@ for path in / /ads.txt /tide/ /fish/ /points/ /rig/ /sitemap.xml /robots.txt /mo
             /shared/tool.css /shared/webtools-nav.css \
             /pace-calc/ /jeonse-calc/ /salary-calc/ /dev-tools/ /loan-calc/ /health-calc/ /qr-gen/ \
             /compound-interest/ /mortgage-payoff/ /freelance-rate/ /image-tools/ /ai-stack/ \
-            /retirement-calc/ /vat-calc/ /dividend-calc/ /json-sql-tools/ /pomodoro-lofi/; do
+            /retirement-calc/ /vat-calc/ /dividend-calc/ /json-sql-tools/ /pomodoro-lofi/ \
+            /ipo-calendar/ /ipo-calendar/ipo_schedule.ics; do
   c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$path" || true)
   echo "  $path → $c"
   [ "$c" = "200" ] || fail=1
@@ -220,6 +228,26 @@ done
 case "$root_html" in
   *'href="/pace-calc/"'*) echo "  루트 index 웹툴 내비(17종) → 정상" ;;
   *) echo "  !! 루트 index.html 에 웹툴 내비가 없습니다"; fail=1 ;;
+esac
+
+# 공모주 캘린더: 구독용 .ics가 실제로 VEVENT를 담고 있는지 · 페이지 링크 · sitemap 등록
+# (파일이 사라지거나 0건으로 덮이면 구독자 캘린더가 빈 채로 갱신되므로 매일 확인한다)
+ipo_ics=$(curl -s "$SITE/ipo-calendar/ipo_schedule.ics" || true)
+ipo_events=$(printf '%s' "$ipo_ics" | grep -c '^BEGIN:VEVENT' || true)
+echo "  /ipo-calendar/ipo_schedule.ics → VEVENT ${ipo_events}건"
+case "$ipo_ics" in
+  *BEGIN:VCALENDAR*) [ "${ipo_events:-0}" -ge 1 ] || { echo "  !! /ipo-calendar/ipo_schedule.ics 에 VEVENT가 없습니다"; fail=1; } ;;
+  *) echo "  !! /ipo-calendar/ipo_schedule.ics 가 없거나 iCalendar 형식이 아닙니다"; fail=1 ;;
+esac
+ipo_page=$(curl -s "$SITE/ipo-calendar/" || true)
+case "$ipo_page" in
+  *"ipo_schedule.ics"*"공모주 일정 캘린더"*) echo "  /ipo-calendar/ 페이지 → 정상" ;;
+  *) echo "  !! /ipo-calendar/ 페이지에 캘린더 링크·제목이 없습니다"; fail=1 ;;
+esac
+ipo_sitemap=$(curl -s "$SITE/sitemap.xml" || true)
+case "$ipo_sitemap" in
+  *"/ipo-calendar/</loc>"*) echo "  sitemap.xml /ipo-calendar/ → 정상" ;;
+  *) echo "  !! sitemap.xml 에 /ipo-calendar/ 가 없습니다"; fail=1 ;;
 esac
 
 title=$(curl -s "$SITE/" | grep -o '<title>[^<]*' | head -1 || true)
