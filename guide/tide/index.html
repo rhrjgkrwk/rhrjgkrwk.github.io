@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>물때 읽는 법 — 사리·조금, 만조·간조, 조차 계산 원리</title>
+<meta name="description" content="물때 1~15물의 뜻과 사리·조금 구분, 만조·간조 시각이 어떻게 계산되는지, 그리고 이 사이트의 계산 정확도와 한계를 설명합니다.">
+<link rel="canonical" href="https://rhrjgkrwk.github.io/guide/tide/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#06263f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="바다한입">
+<meta property="og:title" content="물때 읽는 법 — 사리·조금, 만조·간조, 조차 계산 원리">
+<meta property="og:description" content="물때 1~15물의 뜻과 사리·조금 구분, 만조·간조 시각이 어떻게 계산되는지, 그리고 이 사이트의 계산 정확도와 한계를 설명합니다.">
+<meta property="og:url" content="https://rhrjgkrwk.github.io/guide/tide/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://rhrjgkrwk.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rhrjgkrwk.github.io/assets/img/og.png">
+<link rel="alternate" hreflang="ko" href="https://rhrjgkrwk.github.io/guide/tide/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306263f'/%3E%3Cpath d='M4 21c4-5 8-5 12 0s8 5 12 0' stroke='%236fd0dd' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "바다한입", "url": "https://rhrjgkrwk.github.io/", "description": "전국 바다낚시 물때·포인트·금어기 자동 갱신", "inLanguage": "ko-KR"}]</script>
+<meta name="google-adsense-account" content="ca-pub-9274941720298569">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9274941720298569" crossorigin="anonymous" data-adsense="1"></script>
+<script>
+window.BADA_CONFIG = {
+  dataBase: "/data",
+  siteUrl: "https://rhrjgkrwk.github.io",
+  adsense: { enabled: true, client: "ca-pub-9274941720298569" },
+  coupang: { enabled: false, partnerId: "" }
+};
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">바다한입 <small>전국 바다낚시 물때·포인트·금어기 자동 갱신</small></a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="/">오늘의 물때</a>
+      <a href="/tide/" class="is-active" aria-current="page">물때 계산기</a>
+      <a href="/points/">포인트</a>
+      <a href="/fish/">어종·금어기</a>
+      <a href="/rig/">채비 추천</a>
+      <a href="/guide/closed-season/">금어기 표</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap wrap--narrow">
+  <nav class="breadcrumb" aria-label="breadcrumb">
+<a href="/">홈</a><span>/</span><span>물때 읽는 법</span></nav>
+
+  <h1 class="page-title">물때 읽는 법 — 사리·조금과 만조·간조</h1>
+  <p class="page-desc">물때는 음력 날짜에 따라 반복되는 조수 간만의 주기입니다. 1~15물이 한 번 돌고 다시 반복되며,
+  1물과 15물이 사리(대조), 7~8물이 조금(소조)입니다.</p>
+
+  <h2 style="font-size:1.2rem;margin:24px 0 10px">1. 물때 번호와 사리·조금</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>물때</th><th>음력</th><th>구분</th><th>특징</th></tr></thead>
+      <tbody>
+        <tr><td>1물</td><td>1일·16일</td><td>사리</td><td>물이 가장 크게 든다. 조류가 세고 갯바위·방조제 고립 위험이 크다.</td></tr>
+        <tr><td>2물</td><td>2일·17일</td><td>사리</td><td>여전히 큰 물. 밤낚시 입질이 좋은 구간.</td></tr>
+        <tr><td>3~5물</td><td>3~5일·18~20일</td><td>중물</td><td>조류가 적당히 흐른다. 낚시하기 가장 무난.</td></tr>
+        <tr><td>6~9물</td><td>6~9일·21~24일</td><td>조금</td><td>물이 적게 움직인다. 수심 있는 포인트나 선상이 유리.</td></tr>
+        <tr><td>10~14물</td><td>10~14일·25~29일</td><td>중물</td><td>다시 물이 커지며 사리로 넘어간다.</td></tr>
+        <tr><td>15물</td><td>15일·30일</td><td>사리</td><td>보름·그믐. 1물과 같은 큰 물.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 style="font-size:1.2rem;margin:24px 0 10px">2. 사리와 조금은 왜 생기나</h2>
+  <p>달과 태양이 같은 방향(삭, 음력 1일)이나 반대 방향(망, 음력 15일)에 놓이면 두 힘이 겹쳐 조차가 커집니다.
+  이것이 <strong>사리</strong>입니다. 반대로 달과 태양이 직각(음력 7~8일, 22~23일)이면 힘이 서로 상쇄되어
+  <strong>조금</strong>이 됩니다. 실제 바다에서는 해안 지형과 수심 때문에 사리·조금이 하루 이틀 늦게 나타나기도 합니다.</p>
+
+  <h2 style="font-size:1.2rem;margin:24px 0 10px">3. 만조·간조 시각은 어떻게 계산하나</h2>
+  <p>조석은 달과 태양의 인력으로 생기는 파동입니다. 이 사이트는 <strong>달의 남중 시각</strong>을 천문 계산으로 구하고,
+  관측소마다 축적된 <strong>조화상수(M2·S2·K1·O1)</strong>로 조위를 합성해 만조·간조 시각과 조차를 계산합니다.
+  M2(달 반일주조)와 S2(태양 반일주조)의 위상차가 사리·조금 주기를 만들고, K1·O1(일주조)이 하루 두 고조의 크기를 다르게 만듭니다.</p>
+  <div class="notice" style="margin:14px 0">
+    <strong>정확도 안내</strong> — 서해 6개 지점은 공표 조화상수를 사용하고, 나머지 지점은 인접 관측소 값으로 유추했습니다.
+    시각 오차가 최대 ±30분 날 수 있습니다. 갯바위 고립, 갯벌 입수처럼 안전이 걸린 판단은
+    <a href="https://www.khoa.go.kr/" rel="nofollow noopener" target="_blank">국립해양조사원 조석예보</a>를 기준으로 하세요.
+  </div>
+
+  <aside class="ad-slot" data-ad-slot="guide-tide-mid" aria-label="광고">
+  <span class="ad-label">AD</span>
+  <ins class="adsbygoogle" style="display:block;width:100%" data-ad-slot="guide-tide-mid"
+       data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <span class="ad-note" hidden><small>본문 중간 광고 · Google AdSense 승인 후 자동 표시</small></span>
+</aside>
+
+
+  <h2 style="font-size:1.2rem;margin:24px 0 10px">4. 동해는 왜 물때가 약한가</h2>
+  <p>동해안은 조차가 20~40cm로 서해(최대 9m)에 비해 매우 작습니다. 포항 구룡포 앞바다처럼 무조점(조석 진폭이 0이 되는 곳)이
+  가까운 곳은 조차가 20cm 안팎입니다. 동해에서는 물때보다 <strong>파고·너울·수온</strong>이 출조 판단에 더 중요합니다.</p>
+
+  <h2 style="font-size:1.2rem;margin:24px 0 10px">5. 물때별 공략 요약</h2>
+  <div class="grid grid--3">
+    <div class="card"><h3>사리</h3><p>조류가 세다. 갯바위는 물이 들어오는 창조 시간에 집중하고, 봉돌을 1~2단 무겁게. 갯벌·방조제 고립 주의.</p></div>
+    <div class="card"><h3>중물</h3><p>가장 무난한 구간. 감성돔·우럭 모두 기대할 수 있고 원거리·근거리 모두 공략 가능.</p></div>
+    <div class="card"><h3>조금</h3><p>조류가 약해 어렵다. 수심 있는 포인트, 선상, 야간 낚시로 방향 전환. 채비는 가볍게.</p></div>
+  </div>
+
+  <p style="margin-top:22px"><a class="btn" href="/tide/">관측소별 물때 계산기 →</a></p>
+
+  <aside class="ad-slot" data-ad-slot="guide-tide-bottom" aria-label="광고">
+  <span class="ad-label">AD</span>
+  <ins class="adsbygoogle" style="display:block;width:100%" data-ad-slot="guide-tide-bottom"
+       data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <span class="ad-note" hidden><small>하단 광고 · Google AdSense 승인 후 자동 표시</small></span>
+</aside>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>바다한입</h4>
+        <p>전국 바다낚시 물때·포인트·금어기 자동 갱신<br>유튜브 <strong>바다한입</strong>이 운영합니다.</p>
+      </div>
+      <div>
+        <h4>바로가기</h4>
+        <ul>
+          <li><a href="/">오늘의 물때</a></li>
+          <li><a href="/tide/">물때 계산기</a></li>
+          <li><a href="/points/">포인트</a></li>
+          <li><a href="/fish/">어종·금어기</a></li>
+          <li><a href="/rig/">채비 추천</a></li>
+          <li><a href="/guide/closed-season/">금어기 표</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>가이드</h4>
+        <ul>
+          <li><a href="/guide/tide/">물때 읽는 법</a></li>
+          <li><a href="/guide/safety/">갯바위 안전 수칙</a></li>
+          <li><a href="/about/">사이트 소개</a></li>
+          <li><a href="/privacy/">개인정보처리방침</a></li>
+          <li><a href="/contact/">문의</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <p>물때·조석 정보는 관측소 조화상수로 계산한 예측값이며, 최대 ±30분의 오차가 있을 수 있습니다.
+      안전과 출조 판단은 <a href="https://www.khoa.go.kr/" rel="nofollow noopener" target="_blank">국립해양조사원 조석예보</a>와
+      기상청 특보를 확인하세요.</p>
+      <p>금어기·금지체장은 수산자원관리법 시행령 별표1·별표2 기준으로 정리했으며, 시·도 고시가 우선할 수 있습니다.
+      데이터 갱신: 2026-12-15 · © 2026 바다한입</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>채비 추천 계산기 — 어종·계절·물때별 낚싯대·릴·봉돌</title>
+<meta name="description" content="어종과 계절, 물때를 고르면 낚싯대·릴·줄·봉돌·바늘·미끼 조합과 물때별 공략법을 보여줍니다.">
+<link rel="canonical" href="https://rhrjgkrwk.github.io/rig/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#06263f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="바다한입">
+<meta property="og:title" content="채비 추천 계산기 — 어종·계절·물때별 낚싯대·릴·봉돌">
+<meta property="og:description" content="어종과 계절, 물때를 고르면 낚싯대·릴·줄·봉돌·바늘·미끼 조합과 물때별 공략법을 보여줍니다.">
+<meta property="og:url" content="https://rhrjgkrwk.github.io/rig/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://rhrjgkrwk.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rhrjgkrwk.github.io/assets/img/og.png">
+<link rel="alternate" hreflang="ko" href="https://rhrjgkrwk.github.io/rig/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306263f'/%3E%3Cpath d='M4 21c4-5 8-5 12 0s8 5 12 0' stroke='%236fd0dd' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "바다한입", "url": "https://rhrjgkrwk.github.io/", "description": "전국 바다낚시 물때·포인트·금어기 자동 갱신", "inLanguage": "ko-KR"}]</script>
+<meta name="google-adsense-account" content="ca-pub-9274941720298569">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9274941720298569" crossorigin="anonymous" data-adsense="1"></script>
+<script>
+window.BADA_CONFIG = {
+  dataBase: "/data",
+  siteUrl: "https://rhrjgkrwk.github.io",
+  adsense: { enabled: true, client: "ca-pub-9274941720298569" },
+  coupang: { enabled: false, partnerId: "" }
+};
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">바다한입 <small>전국 바다낚시 물때·포인트·금어기 자동 갱신</small></a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="/">오늘의 물때</a>
+      <a href="/tide/">물때 계산기</a>
+      <a href="/points/">포인트</a>
+      <a href="/fish/">어종·금어기</a>
+      <a href="/rig/" class="is-active" aria-current="page">채비 추천</a>
+      <a href="/guide/closed-season/">금어기 표</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="breadcrumb">
+<a href="/">홈</a><span>/</span><span>채비 추천</span></nav>
+
+  <h1 class="page-title">채비 추천 계산기</h1>
+  <p class="page-desc">어종과 계절, 물때를 고르면 낚싯대·릴·줄·봉돌·바늘·미끼 조합과 그 물때에 맞는 공략법을 보여줍니다.
+  금어기와 금지체장도 함께 확인합니다.</p>
+
+  <form id="rig-form" class="card" style="margin-bottom:18px">
+    <div class="form-row">
+      <div class="field">
+        <label for="rig-species">어종</label>
+        <select id="rig-species"></select>
+      </div>
+      <div class="field">
+        <label for="rig-method">낚시 방식</label>
+        <select id="rig-method">
+          <option value="walking">워킹(갯바위·방파제)</option>
+          <option value="boat">선상</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rig-month">월</label>
+        <select id="rig-month">
+<option value="1">1월</option><option value="2">2월</option><option value="3">3월</option><option value="4">4월</option><option value="5">5월</option><option value="6">6월</option><option value="7">7월</option><option value="8">8월</option><option value="9">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12" selected>12월</option>        </select>
+      </div>
+      <div class="field">
+        <label for="rig-phase">물때</label>
+        <select id="rig-phase">
+          <option value="사리">사리(대조)</option>
+          <option value="중물">중물</option>
+          <option value="조금">조금(소조)</option>
+        </select>
+      </div>
+    </div>
+    <button type="submit">채비 추천 보기</button>
+  </form>
+
+  <div id="rig-result"></div>
+
+  <aside class="ad-slot" data-ad-slot="rig-mid" aria-label="광고">
+  <span class="ad-label">AD</span>
+  <ins class="adsbygoogle" style="display:block;width:100%" data-ad-slot="rig-mid"
+       data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <span class="ad-note" hidden><small>계산기 아래 광고 · Google AdSense 승인 후 자동 표시</small></span>
+</aside>
+
+
+  <h2 style="font-size:1.25rem;margin:28px 0 12px">채비 프리셋 12종</h2>
+  <div class="grid grid--2">
+    <div class="card">
+      <h3>감성돔 찌낚시 (갯바위·방파제)</h3>
+      <dl class="kv">
+        <dt>낚싯대</dt><dd>2호 갯바위 릴대 5.0~5.3m (또는 1.5호대)</dd>
+        <dt>릴</dt><dd>스피닝 2500~3000번, 드래그 2~3kg</dd>
+        <dt>줄</dt><dd>원줄 나일론 2.5~3호, 목줄 플로로 1.5~2호</dd>
+        <dt>채비</dt><dd>반유동 찌 + 수중찌, 5~7m 목줄</dd>
+        <dt>봉돌·찌</dt><dd>봉돌 3B~1호(조류에 따라), 수중찌 B~2B</dd>
+        <dt>바늘</dt><dd>감성돔바늘 3~5호</dd>
+        <dt>미끼</dt><dd>생새우·집게·크릴</dd>
+      </dl>
+      <p class="meta" style="margin-top:8px">조류가 흐르는 때(3·4·11·12물)에 집중. 입질이 없으면 목줄을 1m씩 늘려 층을 바꾼다.</p>
+    </div>
+    <div class="card">
+      <h3>감성돔 야간 원투</h3>
+      <dl class="kv">
+        <dt>낚싯대</dt><dd>원투대 3.9~4.2m 25~30호</dd>
+        <dt>릴</dt><dd>스피닝 4000~5000번</dd>
+        <dt>줄</dt><dd>원줄 나일론 3~4호, 목줄 2호</dd>
+        <dt>채비</dt><dd>유동봉돌 원투채비, 1.5~2m 목줄</dd>
+        <dt>봉돌·찌</dt><dd>봉돌 20~25호</dd>
+        <dt>바늘</dt><dd>감성돔바늘 4~6호</dd>
+        <dt>미끼</dt><dd>생새우·갯지렁이</dd>
+      </dl>
+      <p class="meta" style="margin-top:8px">야간에는 20~40m 앞 턱을 노린다. 찌 없이 손맛으로 챔질.</p>
+    </div>
+    <div class="card">
+      <h3>우럭 찌낚시·외줄</h3>
+      <dl class="kv">
+        <dt>낚싯대</dt><dd>1.5~2호 릴대 4.5~5.0m</dd>
+        <dt>릴</dt><dd>스피닝 2500번</dd>
+        <dt>줄</dt><dd>원줄 3호, 목줄 2호</dd>
+        <dt>채비</dt><dd>외바늘 or 2바늘 외줄, 바닥에서 20~50cm</dd>
+        <dt>봉돌·찌</dt><dd>봉돌 8~15호</dd>
+        <dt>바늘</dt><dd>감성돔·우럭바늘 4~6호</dd>
+        <dt>미끼</dt><dd>생새우·청갯지렁이·크릴</dd>
+      </dl>
+      <p class="meta" style="margin-top:8px">바닥층을 유지하는 게 핵심. 조류가 세면 봉돌을 2단 올린다.</p>
+    </div>
+    <div class="card">
+      <h3>광어 루어 (지그헤드)</h3>
+      <dl class="kv">
+        <dt>낚싯대</dt><dd>루어대 1.8~2.4m ML~M</dd>
+        <dt>릴</dt><dd>스피닝 2500~3000번, PE 0.8~1.2호</dd>
+        <dt>줄</dt><dd>PE 0.8~1.2호 + 플로로 목줄 3~4호</dd>
+        <dt>채비</dt><dd>지그헤드 7~20g + 웜 3~5인치</dd>
+        <dt>봉돌·찌</dt><dd>-</dd>
+        <dt>바늘</dt><dd>지그헤드 훅 2/0~4/0</dd>
+        <dt>미끼</dt><dd>웜·생새우(병용)</dd>
+      </dl>
+      <p class="meta" style="margin-top:8px">바닥을 두 번 튕기고 3초 멈춤. 모래·펄 경계를 따라 끈다.</p>
+    </div>
+    <div class="card">
+      <h3>사비키 (고등어·전갱이·학꽁치)</h3>
+      <dl class="kv">
+        <dt>낚싯대</dt><dd>사비키대 2.1~2.7m 또는 루어대</dd>
+        <dt>릴</dt><dd>스피닝 2000~2500번</dd>
+        <dt>줄</dt><dd>PE 0.6~1.0호</dd>
+        <dt>채비</dt><dd>사비키 3~5단, 가지 1.5~2호</dd>
+        <dt>봉돌·찌</dt><dd>봉돌 5~15호</dd>
+        <dt>바늘</dt><dd>사비키 전용 훅</dd>
+        <dt>미끼</dt><dd>깃털·작은 웜</dd>
+      </dl>
+      <p class="meta" style="margin-top:8px">던진 뒤 3~5초 가라앉히고 빠르게 3회 당겼다 쉰다.</p>
+    </div>
+    <div class="card">
+      <h3>가자미·붕장어 원투</h3>
+      <dl class="kv">
+        <dt>낚싯대</dt><dd>원투대 3.9~4.2m 25~30호</dd>
+        <dt>릴</dt><dd>스피닝 4000번</dd>
+        <dt>줄</dt><dd>원줄 3~4호, 목줄 2.5호</dd>
+        <dt>채비</dt><dd>2~3바늘 다단채비(가지 40cm)</dd>
+        <dt>봉돌·찌</dt><dd>봉돌 20~30호</dd>
+        <dt>바늘</dt><dd>가자미바늘 8~12호</dd>
+        <dt>미끼</dt><dd>청갯지렁이·오징어살</dd>
+      </dl>
+      <p class="meta" style="margin-top:8px">바닥을 끌지 말고 한 자리에서 기다린다. 30분마다 자리를 옮긴다.</p>
+    </div>
+    <div class="card">
+      <h3>선상 외줄 (대구·참조기·옥돔)</h3>
+      <dl class="kv">
+        <dt>낚싯대</dt><dd>선상대 2.1~2.4m 50~80호</dd>
+        <dt>릴</dt><dd>전동릴 또는 2단 스피닝</dd>
+        <dt>줄</dt><dd>PE 2~3호, 목줄 3호</dd>
+        <dt>채비</dt><dd>2~3바늘 외줄, 가지 30~50cm</dd>
+        <dt>봉돌·찌</dt><dd>봉돌 60~100호</dd>
+        <dt>바늘</dt><dd>대구·참조기바늘 10~14호</dd>
+        <dt>미끼</dt><dd>고등어살·오징어살</dd>
+      </dl>
+      <p class="meta" style="margin-top:8px">선장 위치 신호에 맞춰 바닥을 찍는다. 흘림이 크면 봉돌을 올린다.</p>
+    </div>
+    <div class="card">
+      <h3>오징어 에기</h3>
+      <dl class="kv">
+        <dt>낚싯대</dt><dd>에기대 2.1~2.4m</dd>
+        <dt>릴</dt><dd>스피닝 2500~3000번, PE 0.6~0.8호</dd>
+        <dt>줄</dt><dd>PE 0.6~0.8호</dd>
+        <dt>채비</dt><dd>에기 2.5~3.5호 + 보조바늘</dd>
+        <dt>봉돌·찌</dt><dd>-</dd>
+        <dt>바늘</dt><dd>보조바늘 2단</dd>
+        <dt>미끼</dt><dd>야광 에기</dd>
+      </dl>
+      <p class="meta" style="margin-top:8px">바닥에서 3~5회 샤크링 후 천천히 떨어뜨린다. 밤에는 야광.</p>
+    </div>
+    <div class="card">
+      <h3>문어채비</h3>
+      <dl class="kv">
+        <dt>낚싯대</dt><dd>2호 릴대 4.5m</dd>
+        <dt>릴</dt><dd>스피닝 3000번</dd>
+        <dt>줄</dt><dd>원줄 3호</dd>
+        <dt>채비</dt><dd>문어다리(에기) 3~5개</dd>
+        <dt>봉돌·찌</dt><dd>봉돌 10~20호</dd>
+        <dt>바늘</dt><dd>-</dd>
+        <dt>미끼</dt><dd>문어다리·게</dd>
+      </dl>
+      <p class="meta" style="margin-top:8px">바위 틈에 넣고 5초 기다렸다가 천천히 들어올린다.</p>
+    </div>
+    <div class="card">
+      <h3>갈치 원투·외줄</h3>
+      <dl class="kv">
+        <dt>낚싯대</dt><dd>원투대 3.9m 30호</dd>
+        <dt>릴</dt><dd>스피닝 4000~5000번</dd>
+        <dt>줄</dt><dd>원줄 3호, 목줄 2호 + 은분</dd>
+        <dt>채비</dt><dd>갈치 2~3바늘 채비, 은분 목줄</dd>
+        <dt>봉돌·찌</dt><dd>발광 봉돌 15~25호</dd>
+        <dt>바늘</dt><dd>갈치바늘(장병) 8~10호</dd>
+        <dt>미끼</dt><dd>꽁치·오징어살</dd>
+      </dl>
+      <p class="meta" style="margin-top:8px">야간에 발광 채비가 필수. 조류를 따라 흘리듯 던진다.</p>
+    </div>
+    <div class="card">
+      <h3>쇼어지깅 (방어·삼치·부시리)</h3>
+      <dl class="kv">
+        <dt>낚싯대</dt><dd>쇼어지깅대 8~9ft, PE 1.5~2.5호</dd>
+        <dt>릴</dt><dd>스피닝 4000~5000번</dd>
+        <dt>줄</dt><dd>PE 1.5~2.5호 + 플로로 4~5호</dd>
+        <dt>채비</dt><dd>메탈지그 40~120g</dd>
+        <dt>봉돌·찌</dt><dd>-</dd>
+        <dt>바늘</dt><dd>교체 싱글훅 권장</dd>
+        <dt>미끼</dt><dd>메탈지그·미노</dd>
+      </dl>
+      <p class="meta" style="margin-top:8px">새벽·저녁에 표층~중층을 빠르게. 입질은 대부분 낙하 중에 온다.</p>
+    </div>
+    <div class="card">
+      <h3>겨울 갯바위 외줄 (쥐노래미·볼락)</h3>
+      <dl class="kv">
+        <dt>낚싯대</dt><dd>1호 릴대 4.5m</dd>
+        <dt>릴</dt><dd>스피닝 2000~2500번</dd>
+        <dt>줄</dt><dd>원줄 2~2.5호, 목줄 1.5호</dd>
+        <dt>채비</dt><dd>1~2바늘 외줄, 바닥 20cm</dd>
+        <dt>봉돌·찌</dt><dd>봉돌 5~10호</dd>
+        <dt>바늘</dt><dd>볼락바늘 5~7호</dd>
+        <dt>미끼</dt><dd>생새우·갯지렁이·웜</dd>
+      </dl>
+      <p class="meta" style="margin-top:8px">바닥을 가볍게 흔들어준다. 겨울에는 아이젠 필수.</p>
+    </div>
+  </div>
+
+  <h2 style="font-size:1.25rem;margin:28px 0 12px">물때별 공략</h2>
+  <div class="grid grid--3">
+    <div class="card">
+      <h3>사리(대조) — 조류가 가장 세다</h3>
+      <p>물이 크게 들고 나므로 조류가 강하다. 갯바위에서는 물이 들어오는 시간(창조)에 입질이 몰리고, 방파제 루어는 바닥을 무겁게 해야 한다. 서해 갯벌·방조제는 고립 위험이 커진다.</p>
+      <p class="meta">봉돌: 평소보다 1~2단 무겁게</p>
+    </div>
+    <div class="card">
+      <h3>중물 — 균형 잡힌 물때</h3>
+      <p>조류가 적당히 흐르고 낚시하기 가장 무난한 구간. 감성돔·우럭 모두 기대할 수 있다.</p>
+      <p class="meta">봉돌: 표준 무게</p>
+    </div>
+    <div class="card">
+      <h3>조금(소조) — 물이 적게 움직인다</h3>
+      <p>조류가 약해 어려운 날. 수심이 얕은 포인트나 선상, 야간 낚시로 방향을 바꾸는 편이 좋다. 가벼운 봉돌과 얇은 목줄로 채비를 섬세하게.</p>
+      <p class="meta">봉돌: 평소보다 1단 가볍게</p>
+    </div>
+  </div>
+
+  <aside class="ad-slot" data-ad-slot="rig-bottom" aria-label="광고">
+  <span class="ad-label">AD</span>
+  <ins class="adsbygoogle" style="display:block;width:100%" data-ad-slot="rig-bottom"
+       data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <span class="ad-note" hidden><small>하단 광고 · Google AdSense 승인 후 자동 표시</small></span>
+</aside>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>바다한입</h4>
+        <p>전국 바다낚시 물때·포인트·금어기 자동 갱신<br>유튜브 <strong>바다한입</strong>이 운영합니다.</p>
+      </div>
+      <div>
+        <h4>바로가기</h4>
+        <ul>
+          <li><a href="/">오늘의 물때</a></li>
+          <li><a href="/tide/">물때 계산기</a></li>
+          <li><a href="/points/">포인트</a></li>
+          <li><a href="/fish/">어종·금어기</a></li>
+          <li><a href="/rig/">채비 추천</a></li>
+          <li><a href="/guide/closed-season/">금어기 표</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>가이드</h4>
+        <ul>
+          <li><a href="/guide/tide/">물때 읽는 법</a></li>
+          <li><a href="/guide/safety/">갯바위 안전 수칙</a></li>
+          <li><a href="/about/">사이트 소개</a></li>
+          <li><a href="/privacy/">개인정보처리방침</a></li>
+          <li><a href="/contact/">문의</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <p>물때·조석 정보는 관측소 조화상수로 계산한 예측값이며, 최대 ±30분의 오차가 있을 수 있습니다.
+      안전과 출조 판단은 <a href="https://www.khoa.go.kr/" rel="nofollow noopener" target="_blank">국립해양조사원 조석예보</a>와
+      기상청 특보를 확인하세요.</p>
+      <p>금어기·금지체장은 수산자원관리법 시행령 별표1·별표2 기준으로 정리했으며, 시·도 고시가 우선할 수 있습니다.
+      데이터 갱신: 2026-12-15 · © 2026 바다한입</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>
