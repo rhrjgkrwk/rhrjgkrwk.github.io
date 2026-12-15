@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-15T22:23:13+09:00",
- "data_date": "2026-12-15",
+ "generated_at": "2026-12-16T05:16:06+09:00",
+ "data_date": "2026-12-16",
  "month": 12,
  "sources": [
   {
@@ -25,11 +25,11 @@
   "seo": {
    "name": "서해안",
    "desc": "인천·태안·군산·목포",
-   "score": 67,
-   "grade": "좋음",
-   "wave_m": 0.44,
-   "sst_c": 11.4,
-   "wind_kmh": 23.0,
+   "score": 71,
+   "grade": "보통",
+   "wave_m": 0.36,
+   "sst_c": 11.3,
+   "wind_kmh": 22.2,
    "stations": [
     "incheon",
     "pyeongtaek",
@@ -78,9 +78,9 @@
    "desc": "여수·통영·거제·부산",
    "score": 62,
    "grade": "좋음",
-   "wave_m": 0.76,
-   "sst_c": 14.9,
-   "wind_kmh": 27.8,
+   "wave_m": 0.7,
+   "sst_c": 14.7,
+   "wind_kmh": 26.6,
    "stations": [
     "wando",
     "yeosu",
@@ -124,11 +124,11 @@
   "dong": {
    "name": "동해안",
    "desc": "포항·울진·삼척·속초",
-   "score": 36,
+   "score": 54,
    "grade": "아쉬움",
-   "wave_m": 2.52,
+   "wave_m": 1.09,
    "sst_c": 14.7,
-   "wind_kmh": 26.8,
+   "wind_kmh": 19.8,
    "stations": [
     "pohang",
     "hupo",
@@ -173,11 +173,11 @@
   "jeju": {
    "name": "제주",
    "desc": "제주시·서귀포·성산",
-   "score": 41,
+   "score": 48,
    "grade": "아쉬움",
-   "wave_m": 1.81,
-   "sst_c": 19.0,
-   "wind_kmh": 31.3,
+   "wave_m": 1.18,
+   "sst_c": 19.1,
+   "wind_kmh": 33.3,
    "stations": [
     "jeju",
     "seongsan",
@@ -221,27 +221,27 @@
   "incheon": {
    "name": "인천",
    "region": "seo",
-   "wave_m": 0.24,
+   "wave_m": 0.32,
    "wave_period_s": null,
-   "sst_c": 10.5,
+   "sst_c": 10.4,
    "air_c": 6.6,
-   "wind_kmh": 23.9,
-   "precip_prob": 29,
-   "weather": "흐림",
-   "weather_code": 3,
-   "sunrise": "2026-12-15T07:40",
-   "sunset": "2026-12-15T17:16",
-   "muldae": "7물",
+   "wind_kmh": 30.4,
+   "precip_prob": 100,
+   "weather": "이슬비",
+   "weather_code": 51,
+   "sunrise": "2026-12-16T07:41",
+   "sunset": "2026-12-16T17:17",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
-    "score": 70,
-    "grade": "좋음",
-    "color": "good",
+    "score": 56,
+    "grade": "보통",
+    "color": "fair",
     "detail": {
-     "wave": "0.2m 잔잔",
-     "wind": "24km/h 다소 강함",
-     "sst": "10.5℃",
+     "wave": "0.3m 무난",
+     "wind": "30km/h 강함",
+     "sst": "10.4℃",
      "tide": "조금(조류 약함)"
     }
    }
@@ -249,17 +249,17 @@
   "pyeongtaek": {
    "name": "평택",
    "region": "seo",
-   "wave_m": 0.24,
+   "wave_m": 0.18,
    "wave_period_s": null,
-   "sst_c": 10.3,
-   "air_c": 6.9,
-   "wind_kmh": 24.1,
-   "precip_prob": 0,
-   "weather": "구름조금",
-   "weather_code": 2,
-   "sunrise": "2026-12-15T07:38",
-   "sunset": "2026-12-15T17:17",
-   "muldae": "7물",
+   "sst_c": 10.5,
+   "air_c": 6.4,
+   "wind_kmh": 24.4,
+   "precip_prob": 100,
+   "weather": "이슬비",
+   "weather_code": 53,
+   "sunrise": "2026-12-16T07:38",
+   "sunset": "2026-12-16T17:17",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
@@ -269,7 +269,7 @@
     "detail": {
      "wave": "0.2m 잔잔",
      "wind": "24km/h 다소 강함",
-     "sst": "10.3℃",
+     "sst": "10.5℃",
      "tide": "조금(조류 약함)"
     }
    }
@@ -277,27 +277,27 @@
   "anheung": {
    "name": "안흥",
    "region": "seo",
-   "wave_m": 0.4,
+   "wave_m": 0.28,
    "wave_period_s": null,
-   "sst_c": 11.3,
-   "air_c": 8.1,
-   "wind_kmh": 29.8,
-   "precip_prob": 6,
-   "weather": "구름조금",
-   "weather_code": 2,
-   "sunrise": "2026-12-15T07:40",
-   "sunset": "2026-12-15T17:20",
-   "muldae": "7물",
+   "sst_c": 11.0,
+   "air_c": 8.4,
+   "wind_kmh": 26.7,
+   "precip_prob": 100,
+   "weather": "이슬비",
+   "weather_code": 53,
+   "sunrise": "2026-12-16T07:40",
+   "sunset": "2026-12-16T17:20",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
-    "score": 66,
-    "grade": "보통",
-    "color": "fair",
+    "score": 71,
+    "grade": "좋음",
+    "color": "good",
     "detail": {
-     "wave": "0.4m 무난",
-     "wind": "30km/h 다소 강함",
-     "sst": "11.3℃",
+     "wave": "0.3m 잔잔",
+     "wind": "27km/h 다소 강함",
+     "sst": "11.0℃",
      "tide": "조금(조류 약함)"
     }
    }
@@ -305,27 +305,27 @@
   "boryeong": {
    "name": "보령",
    "region": "seo",
-   "wave_m": 0.34,
+   "wave_m": 0.26,
    "wave_period_s": null,
-   "sst_c": 10.5,
-   "air_c": 7.1,
-   "wind_kmh": 22.6,
-   "precip_prob": 10,
-   "weather": "구름조금",
-   "weather_code": 2,
-   "sunrise": "2026-12-15T07:37",
-   "sunset": "2026-12-15T17:19",
-   "muldae": "7물",
+   "sst_c": 10.3,
+   "air_c": 6.7,
+   "wind_kmh": 19.8,
+   "precip_prob": 100,
+   "weather": "이슬비",
+   "weather_code": 53,
+   "sunrise": "2026-12-16T07:38",
+   "sunset": "2026-12-16T17:20",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
-    "score": 64,
-    "grade": "보통",
-    "color": "fair",
+    "score": 79,
+    "grade": "좋음",
+    "color": "good",
     "detail": {
-     "wave": "0.3m 무난",
-     "wind": "23km/h 다소 강함",
-     "sst": "10.5℃",
+     "wave": "0.3m 잔잔",
+     "wind": "20km/h 보통",
+     "sst": "10.3℃",
      "tide": "조금(조류 약함)"
     }
    }
@@ -333,27 +333,27 @@
   "gunsan": {
    "name": "군산",
    "region": "seo",
-   "wave_m": 0.48,
+   "wave_m": 0.44,
    "wave_period_s": null,
-   "sst_c": 10.7,
-   "air_c": 7.6,
-   "wind_kmh": 23.4,
-   "precip_prob": 25,
-   "weather": "흐림",
-   "weather_code": 3,
-   "sunrise": "2026-12-15T07:36",
-   "sunset": "2026-12-15T17:20",
-   "muldae": "7물",
+   "sst_c": 10.6,
+   "air_c": 7.1,
+   "wind_kmh": 19.8,
+   "precip_prob": 100,
+   "weather": "이슬비",
+   "weather_code": 53,
+   "sunrise": "2026-12-16T07:37",
+   "sunset": "2026-12-16T17:21",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
-    "score": 65,
-    "grade": "보통",
-    "color": "fair",
+    "score": 74,
+    "grade": "좋음",
+    "color": "good",
     "detail": {
-     "wave": "0.5m 무난",
-     "wind": "23km/h 다소 강함",
-     "sst": "10.7℃",
+     "wave": "0.4m 무난",
+     "wind": "20km/h 보통",
+     "sst": "10.6℃",
      "tide": "조금(조류 약함)"
     }
    }
@@ -361,27 +361,27 @@
   "wido": {
    "name": "위도",
    "region": "seo",
-   "wave_m": 0.68,
+   "wave_m": 0.5,
    "wave_period_s": null,
-   "sst_c": 11.8,
-   "air_c": 8.4,
-   "wind_kmh": 15.8,
-   "precip_prob": 55,
-   "weather": "구름조금",
-   "weather_code": 2,
-   "sunrise": "2026-12-15T07:36",
-   "sunset": "2026-12-15T17:22",
-   "muldae": "7물",
+   "sst_c": 11.7,
+   "air_c": 8.2,
+   "wind_kmh": 15.3,
+   "precip_prob": 100,
+   "weather": "이슬비",
+   "weather_code": 55,
+   "sunrise": "2026-12-16T07:37",
+   "sunset": "2026-12-16T17:23",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
-    "score": 65,
-    "grade": "보통",
-    "color": "fair",
+    "score": 75,
+    "grade": "좋음",
+    "color": "good",
     "detail": {
-     "wave": "0.7m 다소 높음",
-     "wind": "16km/h 보통",
-     "sst": "11.8℃",
+     "wave": "0.5m 무난",
+     "wind": "15km/h 보통",
+     "sst": "11.7℃",
      "tide": "조금(조류 약함)"
     }
    }
@@ -389,27 +389,27 @@
   "mokpo": {
    "name": "목포",
    "region": "seo",
-   "wave_m": 0.18,
+   "wave_m": 0.36,
    "wave_period_s": null,
-   "sst_c": 12.9,
-   "air_c": 8.0,
-   "wind_kmh": 12.0,
-   "precip_prob": 41,
-   "weather": "흐림",
-   "weather_code": 3,
-   "sunrise": "2026-12-15T07:34",
-   "sunset": "2026-12-15T17:24",
-   "muldae": "7물",
+   "sst_c": 12.6,
+   "air_c": 7.8,
+   "wind_kmh": 18.4,
+   "precip_prob": 100,
+   "weather": "이슬비",
+   "weather_code": 53,
+   "sunrise": "2026-12-16T07:34",
+   "sunset": "2026-12-16T17:24",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
-    "score": 88,
-    "grade": "최상",
-    "color": "great",
+    "score": 76,
+    "grade": "좋음",
+    "color": "good",
     "detail": {
-     "wave": "0.2m 잔잔",
-     "wind": "12km/h 약함",
-     "sst": "12.9℃",
+     "wave": "0.4m 무난",
+     "wind": "18km/h 보통",
+     "sst": "12.6℃",
      "tide": "조금(조류 약함)"
     }
    }
@@ -417,26 +417,26 @@
   "heuksando": {
    "name": "흑산도",
    "region": "seo",
-   "wave_m": 0.98,
+   "wave_m": 0.56,
    "wave_period_s": null,
    "sst_c": 13.3,
-   "air_c": 9.8,
-   "wind_kmh": 32.5,
-   "precip_prob": 75,
+   "air_c": 9.0,
+   "wind_kmh": 22.9,
+   "precip_prob": 100,
    "weather": "이슬비",
    "weather_code": 51,
-   "sunrise": "2026-12-15T07:37",
-   "sunset": "2026-12-15T17:28",
-   "muldae": "7물",
+   "sunrise": "2026-12-16T07:38",
+   "sunset": "2026-12-16T17:28",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
-    "score": 50,
-    "grade": "아쉬움",
-    "color": "poor",
+    "score": 68,
+    "grade": "보통",
+    "color": "fair",
     "detail": {
-     "wave": "1.0m 다소 높음",
-     "wind": "32km/h 강함",
+     "wave": "0.6m 무난",
+     "wind": "23km/h 다소 강함",
      "sst": "13.3℃",
      "tide": "조금(조류 약함)"
     }
@@ -445,17 +445,17 @@
   "wando": {
    "name": "완도",
    "region": "nam",
-   "wave_m": 0.58,
+   "wave_m": 0.54,
    "wave_period_s": null,
-   "sst_c": 14.6,
-   "air_c": 9.3,
-   "wind_kmh": 29.4,
-   "precip_prob": 59,
-   "weather": "흐림",
-   "weather_code": 3,
-   "sunrise": "2026-12-15T07:31",
-   "sunset": "2026-12-15T17:24",
-   "muldae": "7물",
+   "sst_c": 14.5,
+   "air_c": 8.8,
+   "wind_kmh": 29.5,
+   "precip_prob": 100,
+   "weather": "비",
+   "weather_code": 61,
+   "sunrise": "2026-12-16T07:32",
+   "sunset": "2026-12-16T17:24",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
@@ -463,9 +463,9 @@
     "grade": "좋음",
     "color": "good",
     "detail": {
-     "wave": "0.6m 무난",
-     "wind": "29km/h 다소 강함",
-     "sst": "14.6℃",
+     "wave": "0.5m 무난",
+     "wind": "30km/h 다소 강함",
+     "sst": "14.5℃",
      "tide": "조금(조류 약함)"
     }
    }
@@ -475,15 +475,15 @@
    "region": "nam",
    "wave_m": 0.52,
    "wave_period_s": null,
-   "sst_c": 13.9,
-   "air_c": 7.8,
-   "wind_kmh": 31.1,
-   "precip_prob": 14,
-   "weather": "이슬비",
-   "weather_code": 51,
-   "sunrise": "2026-12-15T07:28",
-   "sunset": "2026-12-15T17:19",
-   "muldae": "7물",
+   "sst_c": 13.6,
+   "air_c": 8.8,
+   "wind_kmh": 33.2,
+   "precip_prob": 69,
+   "weather": "구름조금",
+   "weather_code": 2,
+   "sunrise": "2026-12-16T07:29",
+   "sunset": "2026-12-16T17:19",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
@@ -492,8 +492,8 @@
     "color": "fair",
     "detail": {
      "wave": "0.5m 무난",
-     "wind": "31km/h 강함",
-     "sst": "13.9℃",
+     "wind": "33km/h 강함",
+     "sst": "13.6℃",
      "tide": "조금(조류 약함)"
     }
    }
@@ -501,27 +501,27 @@
   "tongyeong": {
    "name": "통영",
    "region": "nam",
-   "wave_m": 0.42,
+   "wave_m": 0.5,
    "wave_period_s": null,
-   "sst_c": 14.3,
-   "air_c": 9.1,
-   "wind_kmh": 26.8,
-   "precip_prob": 4,
-   "weather": "흐림",
-   "weather_code": 3,
-   "sunrise": "2026-12-15T07:26",
-   "sunset": "2026-12-15T17:16",
-   "muldae": "7물",
+   "sst_c": 14.0,
+   "air_c": 10.9,
+   "wind_kmh": 22.8,
+   "precip_prob": 76,
+   "weather": "이슬비",
+   "weather_code": 51,
+   "sunrise": "2026-12-16T07:26",
+   "sunset": "2026-12-16T17:16",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
-    "score": 70,
-    "grade": "좋음",
-    "color": "good",
+    "score": 69,
+    "grade": "보통",
+    "color": "fair",
     "detail": {
-     "wave": "0.4m 무난",
-     "wind": "27km/h 다소 강함",
-     "sst": "14.3℃",
+     "wave": "0.5m 무난",
+     "wind": "23km/h 다소 강함",
+     "sst": "14.0℃",
      "tide": "조금(조류 약함)"
     }
    }
@@ -529,17 +529,17 @@
   "geojedo": {
    "name": "거제",
    "region": "nam",
-   "wave_m": 0.9,
+   "wave_m": 0.82,
    "wave_period_s": null,
-   "sst_c": 15.3,
-   "air_c": 8.7,
-   "wind_kmh": 22.7,
-   "precip_prob": 69,
-   "weather": "흐림",
-   "weather_code": 3,
-   "sunrise": "2026-12-15T07:25",
-   "sunset": "2026-12-15T17:15",
-   "muldae": "7물",
+   "sst_c": 15.1,
+   "air_c": 10.9,
+   "wind_kmh": 20.1,
+   "precip_prob": 90,
+   "weather": "이슬비",
+   "weather_code": 53,
+   "sunrise": "2026-12-16T07:25",
+   "sunset": "2026-12-16T17:15",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
@@ -547,9 +547,9 @@
     "grade": "보통",
     "color": "fair",
     "detail": {
-     "wave": "0.9m 다소 높음",
-     "wind": "23km/h 다소 강함",
-     "sst": "15.3℃",
+     "wave": "0.8m 다소 높음",
+     "wind": "20km/h 다소 강함",
+     "sst": "15.1℃",
      "tide": "조금(조류 약함)"
     }
    }
@@ -557,17 +557,17 @@
   "busan": {
    "name": "부산",
    "region": "nam",
-   "wave_m": 1.38,
+   "wave_m": 1.12,
    "wave_period_s": null,
-   "sst_c": 16.3,
-   "air_c": 9.8,
-   "wind_kmh": 29.2,
-   "precip_prob": 2,
-   "weather": "구름조금",
-   "weather_code": 2,
-   "sunrise": "2026-12-15T07:24",
-   "sunset": "2026-12-15T17:13",
-   "muldae": "7물",
+   "sst_c": 16.1,
+   "air_c": 11.9,
+   "wind_kmh": 27.4,
+   "precip_prob": 75,
+   "weather": "이슬비",
+   "weather_code": 51,
+   "sunrise": "2026-12-16T07:24",
+   "sunset": "2026-12-16T17:13",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
@@ -575,9 +575,9 @@
     "grade": "아쉬움",
     "color": "poor",
     "detail": {
-     "wave": "1.4m 높음(갯바위 위험)",
-     "wind": "29km/h 다소 강함",
-     "sst": "16.3℃",
+     "wave": "1.1m 높음(갯바위 위험)",
+     "wind": "27km/h 다소 강함",
+     "sst": "16.1℃",
      "tide": "조금(조류 약함)"
     }
    }
@@ -585,26 +585,26 @@
   "pohang": {
    "name": "포항",
    "region": "dong",
-   "wave_m": 2.68,
+   "wave_m": 1.14,
    "wave_period_s": null,
    "sst_c": 15.4,
-   "air_c": 8.5,
-   "wind_kmh": 31.9,
-   "precip_prob": 86,
+   "air_c": 10.6,
+   "wind_kmh": 26.3,
+   "precip_prob": 57,
    "weather": "흐림",
    "weather_code": 3,
-   "sunrise": "2026-12-15T07:25",
-   "sunset": "2026-12-15T17:09",
-   "muldae": "7물",
+   "sunrise": "2026-12-16T07:26",
+   "sunset": "2026-12-16T17:09",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
-    "score": 31,
+    "score": 49,
     "grade": "아쉬움",
     "color": "poor",
     "detail": {
-     "wave": "2.7m 매우 높음(출조 비권장)",
-     "wind": "32km/h 강함",
+     "wave": "1.1m 높음(갯바위 위험)",
+     "wind": "26km/h 다소 강함",
      "sst": "15.4℃",
      "tide": "조금(조류 약함)"
     }
@@ -613,27 +613,27 @@
   "hupo": {
    "name": "후포",
    "region": "dong",
-   "wave_m": 2.82,
+   "wave_m": 1.16,
    "wave_period_s": null,
-   "sst_c": 16.5,
-   "air_c": 7.0,
-   "wind_kmh": 26.9,
-   "precip_prob": 100,
-   "weather": "흐림",
-   "weather_code": 3,
-   "sunrise": "2026-12-15T07:26",
-   "sunset": "2026-12-15T17:07",
-   "muldae": "7물",
+   "sst_c": 17.2,
+   "air_c": 8.6,
+   "wind_kmh": 21.6,
+   "precip_prob": 76,
+   "weather": "이슬비",
+   "weather_code": 51,
+   "sunrise": "2026-12-16T07:27",
+   "sunset": "2026-12-16T17:07",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
-    "score": 40,
+    "score": 50,
     "grade": "아쉬움",
     "color": "poor",
     "detail": {
-     "wave": "2.8m 매우 높음(출조 비권장)",
-     "wind": "27km/h 다소 강함",
-     "sst": "16.5℃",
+     "wave": "1.2m 높음(갯바위 위험)",
+     "wind": "22km/h 다소 강함",
+     "sst": "17.2℃",
      "tide": "조금(조류 약함)"
     }
    }
@@ -641,26 +641,26 @@
   "samcheok": {
    "name": "삼척",
    "region": "dong",
-   "wave_m": 2.44,
+   "wave_m": 1.08,
    "wave_period_s": null,
    "sst_c": 16.3,
-   "air_c": 6.4,
-   "wind_kmh": 25.3,
-   "precip_prob": 100,
-   "weather": "흐림",
-   "weather_code": 3,
-   "sunrise": "2026-12-15T07:29",
-   "sunset": "2026-12-15T17:06",
-   "muldae": "7물",
+   "air_c": 8.2,
+   "wind_kmh": 18.3,
+   "precip_prob": 88,
+   "weather": "이슬비",
+   "weather_code": 53,
+   "sunrise": "2026-12-16T07:29",
+   "sunset": "2026-12-16T17:06",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
-    "score": 39,
-    "grade": "아쉬움",
-    "color": "poor",
+    "score": 58,
+    "grade": "보통",
+    "color": "fair",
     "detail": {
-     "wave": "2.4m 매우 높음(출조 비권장)",
-     "wind": "25km/h 다소 강함",
+     "wave": "1.1m 높음(갯바위 위험)",
+     "wind": "18km/h 보통",
      "sst": "16.3℃",
      "tide": "조금(조류 약함)"
     }
@@ -669,27 +669,27 @@
   "mukho": {
    "name": "묵호",
    "region": "dong",
-   "wave_m": 2.5,
+   "wave_m": 1.1,
    "wave_period_s": null,
-   "sst_c": 14.3,
-   "air_c": 6.1,
-   "wind_kmh": 23.5,
-   "precip_prob": 100,
-   "weather": "흐림",
-   "weather_code": 3,
-   "sunrise": "2026-12-15T07:30",
-   "sunset": "2026-12-15T17:06",
-   "muldae": "7물",
+   "sst_c": 14.5,
+   "air_c": 7.4,
+   "wind_kmh": 9.7,
+   "precip_prob": 86,
+   "weather": "이슬비",
+   "weather_code": 51,
+   "sunrise": "2026-12-16T07:31",
+   "sunset": "2026-12-16T17:06",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
-    "score": 38,
-    "grade": "아쉬움",
-    "color": "poor",
+    "score": 62,
+    "grade": "보통",
+    "color": "fair",
     "detail": {
-     "wave": "2.5m 매우 높음(출조 비권장)",
-     "wind": "24km/h 다소 강함",
-     "sst": "14.3℃",
+     "wave": "1.1m 높음(갯바위 위험)",
+     "wind": "10km/h 약함",
+     "sst": "14.5℃",
      "tide": "조금(조류 약함)"
     }
    }
@@ -697,27 +697,27 @@
   "sokcho": {
    "name": "속초",
    "region": "dong",
-   "wave_m": 2.16,
+   "wave_m": 1.0,
    "wave_period_s": null,
-   "sst_c": 10.0,
-   "air_c": 5.7,
-   "wind_kmh": 23.6,
-   "precip_prob": 100,
-   "weather": "흐림",
-   "weather_code": 3,
-   "sunrise": "2026-12-15T07:34",
-   "sunset": "2026-12-15T17:06",
-   "muldae": "7물",
+   "sst_c": 9.4,
+   "air_c": 6.8,
+   "wind_kmh": 12.5,
+   "precip_prob": 92,
+   "weather": "이슬비",
+   "weather_code": 51,
+   "sunrise": "2026-12-16T07:35",
+   "sunset": "2026-12-16T17:06",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
-    "score": 32,
-    "grade": "아쉬움",
-    "color": "poor",
+    "score": 62,
+    "grade": "보통",
+    "color": "fair",
     "detail": {
-     "wave": "2.2m 매우 높음(출조 비권장)",
-     "wind": "24km/h 다소 강함",
-     "sst": "10.0℃",
+     "wave": "1.0m 다소 높음",
+     "wind": "12km/h 보통",
+     "sst": "9.4℃",
      "tide": "조금(조류 약함)"
     }
    }
@@ -725,27 +725,27 @@
   "ulleung": {
    "name": "울릉도",
    "region": "dong",
-   "wave_m": 2.5,
+   "wave_m": 1.04,
    "wave_period_s": null,
-   "sst_c": 15.4,
-   "air_c": 5.9,
-   "wind_kmh": 29.7,
+   "sst_c": 15.3,
+   "air_c": 8.5,
+   "wind_kmh": 30.3,
    "precip_prob": 0,
-   "weather": "구름조금",
-   "weather_code": 2,
-   "sunrise": "2026-12-15T07:24",
-   "sunset": "2026-12-15T16:58",
-   "muldae": "7물",
+   "weather": "대체로 맑음",
+   "weather_code": 1,
+   "sunrise": "2026-12-16T07:24",
+   "sunset": "2026-12-16T16:58",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
-    "score": 39,
+    "score": 41,
     "grade": "아쉬움",
     "color": "poor",
     "detail": {
-     "wave": "2.5m 매우 높음(출조 비권장)",
-     "wind": "30km/h 다소 강함",
-     "sst": "15.4℃",
+     "wave": "1.0m 높음(갯바위 위험)",
+     "wind": "30km/h 강함",
+     "sst": "15.3℃",
      "tide": "조금(조류 약함)"
     }
    }
@@ -753,27 +753,27 @@
   "jeju": {
    "name": "제주",
    "region": "jeju",
-   "wave_m": 1.38,
+   "wave_m": 1.12,
    "wave_period_s": null,
-   "sst_c": 18.6,
-   "air_c": 11.8,
-   "wind_kmh": 29.6,
+   "sst_c": 18.7,
+   "air_c": 10.7,
+   "wind_kmh": 34.0,
    "precip_prob": 100,
    "weather": "이슬비",
    "weather_code": 51,
-   "sunrise": "2026-12-15T07:30",
-   "sunset": "2026-12-15T17:27",
-   "muldae": "7물",
+   "sunrise": "2026-12-16T07:31",
+   "sunset": "2026-12-16T17:28",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
-    "score": 50,
+    "score": 42,
     "grade": "아쉬움",
     "color": "poor",
     "detail": {
-     "wave": "1.4m 높음(갯바위 위험)",
-     "wind": "30km/h 다소 강함",
-     "sst": "18.6℃",
+     "wave": "1.1m 높음(갯바위 위험)",
+     "wind": "34km/h 강함",
+     "sst": "18.7℃",
      "tide": "조금(조류 약함)"
     }
    }
@@ -781,26 +781,26 @@
   "seongsan": {
    "name": "성산포",
    "region": "jeju",
-   "wave_m": 2.4,
+   "wave_m": 1.42,
    "wave_period_s": null,
    "sst_c": 19.0,
-   "air_c": 13.5,
-   "wind_kmh": 41.8,
+   "air_c": 12.7,
+   "wind_kmh": 40.8,
    "precip_prob": 100,
-   "weather": "비",
-   "weather_code": 61,
-   "sunrise": "2026-12-15T07:28",
-   "sunset": "2026-12-15T17:25",
-   "muldae": "7물",
+   "weather": "이슬비",
+   "weather_code": 51,
+   "sunrise": "2026-12-16T07:29",
+   "sunset": "2026-12-16T17:26",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
-    "score": 32,
+    "score": 42,
     "grade": "아쉬움",
     "color": "poor",
     "detail": {
-     "wave": "2.4m 매우 높음(출조 비권장)",
-     "wind": "42km/h 강함",
+     "wave": "1.4m 높음(갯바위 위험)",
+     "wind": "41km/h 강함",
      "sst": "19.0℃",
      "tide": "조금(조류 약함)"
     }
@@ -809,27 +809,27 @@
   "seogwipo": {
    "name": "서귀포",
    "region": "jeju",
-   "wave_m": 1.66,
+   "wave_m": 1.0,
    "wave_period_s": null,
-   "sst_c": 19.5,
-   "air_c": 12.1,
-   "wind_kmh": 22.5,
+   "sst_c": 19.7,
+   "air_c": 12.6,
+   "wind_kmh": 25.0,
    "precip_prob": 100,
-   "weather": "흐림",
-   "weather_code": 3,
-   "sunrise": "2026-12-15T07:29",
-   "sunset": "2026-12-15T17:27",
-   "muldae": "7물",
+   "weather": "이슬비",
+   "weather_code": 51,
+   "sunrise": "2026-12-16T07:30",
+   "sunset": "2026-12-16T17:28",
+   "muldae": "8물",
    "phase": "조금",
    "phase_label": "조금(소조)",
    "index": {
-    "score": 40,
-    "grade": "아쉬움",
-    "color": "poor",
+    "score": 61,
+    "grade": "보통",
+    "color": "fair",
     "detail": {
-     "wave": "1.7m 매우 높음(출조 비권장)",
-     "wind": "22km/h 다소 강함",
-     "sst": "19.5℃",
+     "wave": "1.0m 다소 높음",
+     "wind": "25km/h 다소 강함",
+     "sst": "19.7℃",
      "tide": "조금(조류 약함)"
     }
    }
@@ -837,12 +837,12 @@
  },
  "points": {
   "incheon-wolmido": {
-   "index": 70,
-   "grade": "좋음",
-   "wave_m": 0.24,
-   "sst_c": 10.5,
-   "wind_kmh": 23.9,
-   "muldae": "7물",
+   "index": 56,
+   "grade": "보통",
+   "wave_m": 0.32,
+   "sst_c": 10.4,
+   "wind_kmh": 30.4,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -860,12 +860,12 @@
    ]
   },
   "incheon-sorae": {
-   "index": 70,
-   "grade": "좋음",
-   "wave_m": 0.24,
-   "sst_c": 10.5,
-   "wind_kmh": 23.9,
-   "muldae": "7물",
+   "index": 56,
+   "grade": "보통",
+   "wave_m": 0.32,
+   "sst_c": 10.4,
+   "wind_kmh": 30.4,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -883,12 +883,12 @@
    ]
   },
   "incheon-eulwangri": {
-   "index": 70,
-   "grade": "좋음",
-   "wave_m": 0.24,
-   "sst_c": 10.5,
-   "wind_kmh": 23.9,
-   "muldae": "7물",
+   "index": 56,
+   "grade": "보통",
+   "wave_m": 0.32,
+   "sst_c": 10.4,
+   "wind_kmh": 30.4,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -906,12 +906,12 @@
    ]
   },
   "incheon-yeongjong-wangsan": {
-   "index": 70,
-   "grade": "좋음",
-   "wave_m": 0.24,
-   "sst_c": 10.5,
-   "wind_kmh": 23.9,
-   "muldae": "7물",
+   "index": 56,
+   "grade": "보통",
+   "wave_m": 0.32,
+   "sst_c": 10.4,
+   "wind_kmh": 30.4,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -929,12 +929,12 @@
    ]
   },
   "incheon-jawol": {
-   "index": 70,
-   "grade": "좋음",
-   "wave_m": 0.24,
-   "sst_c": 10.5,
-   "wind_kmh": 23.9,
-   "muldae": "7물",
+   "index": 56,
+   "grade": "보통",
+   "wave_m": 0.32,
+   "sst_c": 10.4,
+   "wind_kmh": 30.4,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -954,10 +954,10 @@
   "siheung-oido": {
    "index": 70,
    "grade": "좋음",
-   "wave_m": 0.24,
-   "sst_c": 10.3,
-   "wind_kmh": 24.1,
-   "muldae": "7물",
+   "wave_m": 0.18,
+   "sst_c": 10.5,
+   "wind_kmh": 24.4,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -977,10 +977,10 @@
   "hwaseong-jebudo": {
    "index": 70,
    "grade": "좋음",
-   "wave_m": 0.24,
-   "sst_c": 10.3,
-   "wind_kmh": 24.1,
-   "muldae": "7물",
+   "wave_m": 0.18,
+   "sst_c": 10.5,
+   "wind_kmh": 24.4,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1000,10 +1000,10 @@
   "hwaseong-gungpyeong": {
    "index": 70,
    "grade": "좋음",
-   "wave_m": 0.24,
-   "sst_c": 10.3,
-   "wind_kmh": 24.1,
-   "muldae": "7물",
+   "wave_m": 0.18,
+   "sst_c": 10.5,
+   "wind_kmh": 24.4,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1023,10 +1023,10 @@
   "pyeongtaek-hwaseongho": {
    "index": 70,
    "grade": "좋음",
-   "wave_m": 0.24,
-   "sst_c": 10.3,
-   "wind_kmh": 24.1,
-   "muldae": "7물",
+   "wave_m": 0.18,
+   "sst_c": 10.5,
+   "wind_kmh": 24.4,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1044,12 +1044,12 @@
    ]
   },
   "taean-anheung": {
-   "index": 66,
-   "grade": "보통",
-   "wave_m": 0.4,
-   "sst_c": 11.3,
-   "wind_kmh": 29.8,
-   "muldae": "7물",
+   "index": 71,
+   "grade": "좋음",
+   "wave_m": 0.28,
+   "sst_c": 11.0,
+   "wind_kmh": 26.7,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1067,12 +1067,12 @@
    ]
   },
   "taean-mallipo": {
-   "index": 66,
-   "grade": "보통",
-   "wave_m": 0.4,
-   "sst_c": 11.3,
-   "wind_kmh": 29.8,
-   "muldae": "7물",
+   "index": 71,
+   "grade": "좋음",
+   "wave_m": 0.28,
+   "sst_c": 11.0,
+   "wind_kmh": 26.7,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1090,12 +1090,12 @@
    ]
   },
   "taean-mongsanpo": {
-   "index": 66,
-   "grade": "보통",
-   "wave_m": 0.4,
-   "sst_c": 11.3,
-   "wind_kmh": 29.8,
-   "muldae": "7물",
+   "index": 71,
+   "grade": "좋음",
+   "wave_m": 0.28,
+   "sst_c": 11.0,
+   "wind_kmh": 26.7,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1113,12 +1113,12 @@
    ]
   },
   "seosan-ganwoldo": {
-   "index": 64,
-   "grade": "보통",
-   "wave_m": 0.34,
-   "sst_c": 10.5,
-   "wind_kmh": 22.6,
-   "muldae": "7물",
+   "index": 79,
+   "grade": "좋음",
+   "wave_m": 0.26,
+   "sst_c": 10.3,
+   "wind_kmh": 19.8,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1136,12 +1136,12 @@
    ]
   },
   "boryeong-daecheon": {
-   "index": 64,
-   "grade": "보통",
-   "wave_m": 0.34,
-   "sst_c": 10.5,
-   "wind_kmh": 22.6,
-   "muldae": "7물",
+   "index": 79,
+   "grade": "좋음",
+   "wave_m": 0.26,
+   "sst_c": 10.3,
+   "wind_kmh": 19.8,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1159,12 +1159,12 @@
    ]
   },
   "boryeong-muchangpo": {
-   "index": 64,
-   "grade": "보통",
-   "wave_m": 0.34,
-   "sst_c": 10.5,
-   "wind_kmh": 22.6,
-   "muldae": "7물",
+   "index": 79,
+   "grade": "좋음",
+   "wave_m": 0.26,
+   "sst_c": 10.3,
+   "wind_kmh": 19.8,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1182,12 +1182,12 @@
    ]
   },
   "seocheon-hongwon": {
-   "index": 65,
-   "grade": "보통",
-   "wave_m": 0.48,
-   "sst_c": 10.7,
-   "wind_kmh": 23.4,
-   "muldae": "7물",
+   "index": 74,
+   "grade": "좋음",
+   "wave_m": 0.44,
+   "sst_c": 10.6,
+   "wind_kmh": 19.8,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1205,12 +1205,12 @@
    ]
   },
   "gunsan-saemangeum": {
-   "index": 65,
-   "grade": "보통",
-   "wave_m": 0.48,
-   "sst_c": 10.7,
-   "wind_kmh": 23.4,
-   "muldae": "7물",
+   "index": 74,
+   "grade": "좋음",
+   "wave_m": 0.44,
+   "sst_c": 10.6,
+   "wind_kmh": 19.8,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1228,12 +1228,12 @@
    ]
   },
   "gunsan-seonyudo": {
-   "index": 65,
-   "grade": "보통",
-   "wave_m": 0.48,
-   "sst_c": 10.7,
-   "wind_kmh": 23.4,
-   "muldae": "7물",
+   "index": 74,
+   "grade": "좋음",
+   "wave_m": 0.44,
+   "sst_c": 10.6,
+   "wind_kmh": 19.8,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1251,12 +1251,12 @@
    ]
   },
   "buan-gyeokpo": {
-   "index": 65,
-   "grade": "보통",
-   "wave_m": 0.68,
-   "sst_c": 11.8,
-   "wind_kmh": 15.8,
-   "muldae": "7물",
+   "index": 75,
+   "grade": "좋음",
+   "wave_m": 0.5,
+   "sst_c": 11.7,
+   "wind_kmh": 15.3,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1274,12 +1274,12 @@
    ]
   },
   "buan-wido": {
-   "index": 65,
-   "grade": "보통",
-   "wave_m": 0.68,
-   "sst_c": 11.8,
-   "wind_kmh": 15.8,
-   "muldae": "7물",
+   "index": 75,
+   "grade": "좋음",
+   "wave_m": 0.5,
+   "sst_c": 11.7,
+   "wind_kmh": 15.3,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1297,12 +1297,12 @@
    ]
   },
   "mokpo-dalido": {
-   "index": 88,
-   "grade": "최상",
-   "wave_m": 0.18,
-   "sst_c": 12.9,
-   "wind_kmh": 12.0,
-   "muldae": "7물",
+   "index": 76,
+   "grade": "좋음",
+   "wave_m": 0.36,
+   "sst_c": 12.6,
+   "wind_kmh": 18.4,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1320,12 +1320,12 @@
    ]
   },
   "sinan-aphae": {
-   "index": 88,
-   "grade": "최상",
-   "wave_m": 0.18,
-   "sst_c": 12.9,
-   "wind_kmh": 12.0,
-   "muldae": "7물",
+   "index": 76,
+   "grade": "좋음",
+   "wave_m": 0.36,
+   "sst_c": 12.6,
+   "wind_kmh": 18.4,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1343,12 +1343,12 @@
    ]
   },
   "sinan-hongdo": {
-   "index": 50,
-   "grade": "아쉬움",
-   "wave_m": 0.98,
+   "index": 68,
+   "grade": "보통",
+   "wave_m": 0.56,
    "sst_c": 13.3,
-   "wind_kmh": 32.5,
-   "muldae": "7물",
+   "wind_kmh": 22.9,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1369,9 +1369,9 @@
    "index": 61,
    "grade": "보통",
    "wave_m": 0.52,
-   "sst_c": 13.9,
-   "wind_kmh": 31.1,
-   "muldae": "7물",
+   "sst_c": 13.6,
+   "wind_kmh": 33.2,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1392,9 +1392,9 @@
    "index": 61,
    "grade": "보통",
    "wave_m": 0.52,
-   "sst_c": 13.9,
-   "wind_kmh": 31.1,
-   "muldae": "7물",
+   "sst_c": 13.6,
+   "wind_kmh": 33.2,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1415,9 +1415,9 @@
    "index": 61,
    "grade": "보통",
    "wave_m": 0.52,
-   "sst_c": 13.9,
-   "wind_kmh": 31.1,
-   "muldae": "7물",
+   "sst_c": 13.6,
+   "wind_kmh": 33.2,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1438,9 +1438,9 @@
    "index": 61,
    "grade": "보통",
    "wave_m": 0.52,
-   "sst_c": 13.9,
-   "wind_kmh": 31.1,
-   "muldae": "7물",
+   "sst_c": 13.6,
+   "wind_kmh": 33.2,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1461,9 +1461,9 @@
    "index": 61,
    "grade": "보통",
    "wave_m": 0.52,
-   "sst_c": 13.9,
-   "wind_kmh": 31.1,
-   "muldae": "7물",
+   "sst_c": 13.6,
+   "wind_kmh": 33.2,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1483,10 +1483,10 @@
   "jangheung-hoejon": {
    "index": 70,
    "grade": "좋음",
-   "wave_m": 0.58,
-   "sst_c": 14.6,
-   "wind_kmh": 29.4,
-   "muldae": "7물",
+   "wave_m": 0.54,
+   "sst_c": 14.5,
+   "wind_kmh": 29.5,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1506,10 +1506,10 @@
   "wando-sinji": {
    "index": 70,
    "grade": "좋음",
-   "wave_m": 0.58,
-   "sst_c": 14.6,
-   "wind_kmh": 29.4,
-   "muldae": "7물",
+   "wave_m": 0.54,
+   "sst_c": 14.5,
+   "wind_kmh": 29.5,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1529,10 +1529,10 @@
   "haenam-ttangkkeut": {
    "index": 70,
    "grade": "좋음",
-   "wave_m": 0.58,
-   "sst_c": 14.6,
-   "wind_kmh": 29.4,
-   "muldae": "7물",
+   "wave_m": 0.54,
+   "sst_c": 14.5,
+   "wind_kmh": 29.5,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1550,12 +1550,12 @@
    ]
   },
   "tongyeong-mireukdo": {
-   "index": 70,
-   "grade": "좋음",
-   "wave_m": 0.42,
-   "sst_c": 14.3,
-   "wind_kmh": 26.8,
-   "muldae": "7물",
+   "index": 69,
+   "grade": "보통",
+   "wave_m": 0.5,
+   "sst_c": 14.0,
+   "wind_kmh": 22.8,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1573,12 +1573,12 @@
    ]
   },
   "tongyeong-yokjido": {
-   "index": 70,
-   "grade": "좋음",
-   "wave_m": 0.42,
-   "sst_c": 14.3,
-   "wind_kmh": 26.8,
-   "muldae": "7물",
+   "index": 69,
+   "grade": "보통",
+   "wave_m": 0.5,
+   "sst_c": 14.0,
+   "wind_kmh": 22.8,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1598,10 +1598,10 @@
   "geoje-gujora": {
    "index": 61,
    "grade": "보통",
-   "wave_m": 0.9,
-   "sst_c": 15.3,
-   "wind_kmh": 22.7,
-   "muldae": "7물",
+   "wave_m": 0.82,
+   "sst_c": 15.1,
+   "wind_kmh": 20.1,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1621,10 +1621,10 @@
   "geoje-oedo": {
    "index": 61,
    "grade": "보통",
-   "wave_m": 0.9,
-   "sst_c": 15.3,
-   "wind_kmh": 22.7,
-   "muldae": "7물",
+   "wave_m": 0.82,
+   "sst_c": 15.1,
+   "wind_kmh": 20.1,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1644,10 +1644,10 @@
   "busan-taejongdae": {
    "index": 49,
    "grade": "아쉬움",
-   "wave_m": 1.38,
-   "sst_c": 16.3,
-   "wind_kmh": 29.2,
-   "muldae": "7물",
+   "wave_m": 1.12,
+   "sst_c": 16.1,
+   "wind_kmh": 27.4,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1667,10 +1667,10 @@
   "busan-gijang-daebyeon": {
    "index": 49,
    "grade": "아쉬움",
-   "wave_m": 1.38,
-   "sst_c": 16.3,
-   "wind_kmh": 29.2,
-   "muldae": "7물",
+   "wave_m": 1.12,
+   "sst_c": 16.1,
+   "wind_kmh": 27.4,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1690,10 +1690,10 @@
   "busan-songjeong": {
    "index": 49,
    "grade": "아쉬움",
-   "wave_m": 1.38,
-   "sst_c": 16.3,
-   "wind_kmh": 29.2,
-   "muldae": "7물",
+   "wave_m": 1.12,
+   "sst_c": 16.1,
+   "wind_kmh": 27.4,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1711,12 +1711,12 @@
    ]
   },
   "namhae-mijo": {
-   "index": 70,
-   "grade": "좋음",
-   "wave_m": 0.42,
-   "sst_c": 14.3,
-   "wind_kmh": 26.8,
-   "muldae": "7물",
+   "index": 69,
+   "grade": "보통",
+   "wave_m": 0.5,
+   "sst_c": 14.0,
+   "wind_kmh": 22.8,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1734,12 +1734,12 @@
    ]
   },
   "sacheon-samcheonpo": {
-   "index": 70,
-   "grade": "좋음",
-   "wave_m": 0.42,
-   "sst_c": 14.3,
-   "wind_kmh": 26.8,
-   "muldae": "7물",
+   "index": 69,
+   "grade": "보통",
+   "wave_m": 0.5,
+   "sst_c": 14.0,
+   "wind_kmh": 22.8,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1757,12 +1757,12 @@
    ]
   },
   "pohang-guryongpo": {
-   "index": 31,
+   "index": 49,
    "grade": "아쉬움",
-   "wave_m": 2.68,
+   "wave_m": 1.14,
    "sst_c": 15.4,
-   "wind_kmh": 31.9,
-   "muldae": "7물",
+   "wind_kmh": 26.3,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1780,12 +1780,12 @@
    ]
   },
   "pohang-yeongil": {
-   "index": 31,
+   "index": 49,
    "grade": "아쉬움",
-   "wave_m": 2.68,
+   "wave_m": 1.14,
    "sst_c": 15.4,
-   "wind_kmh": 31.9,
-   "muldae": "7물",
+   "wind_kmh": 26.3,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1803,12 +1803,12 @@
    ]
   },
   "uljin-hupo": {
-   "index": 40,
+   "index": 50,
    "grade": "아쉬움",
-   "wave_m": 2.82,
-   "sst_c": 16.5,
-   "wind_kmh": 26.9,
-   "muldae": "7물",
+   "wave_m": 1.16,
+   "sst_c": 17.2,
+   "wind_kmh": 21.6,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1826,12 +1826,12 @@
    ]
   },
   "samcheok-jangho": {
-   "index": 39,
-   "grade": "아쉬움",
-   "wave_m": 2.44,
+   "index": 58,
+   "grade": "보통",
+   "wave_m": 1.08,
    "sst_c": 16.3,
-   "wind_kmh": 25.3,
-   "muldae": "7물",
+   "wind_kmh": 18.3,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1849,12 +1849,12 @@
    ]
   },
   "donghae-chuam": {
-   "index": 38,
-   "grade": "아쉬움",
-   "wave_m": 2.5,
-   "sst_c": 14.3,
-   "wind_kmh": 23.5,
-   "muldae": "7물",
+   "index": 62,
+   "grade": "보통",
+   "wave_m": 1.1,
+   "sst_c": 14.5,
+   "wind_kmh": 9.7,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1872,12 +1872,12 @@
    ]
   },
   "gangneung-anmok": {
-   "index": 38,
-   "grade": "아쉬움",
-   "wave_m": 2.5,
-   "sst_c": 14.3,
-   "wind_kmh": 23.5,
-   "muldae": "7물",
+   "index": 62,
+   "grade": "보통",
+   "wave_m": 1.1,
+   "sst_c": 14.5,
+   "wind_kmh": 9.7,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1895,12 +1895,12 @@
    ]
   },
   "yangyang-namae": {
-   "index": 32,
-   "grade": "아쉬움",
-   "wave_m": 2.16,
-   "sst_c": 10.0,
-   "wind_kmh": 23.6,
-   "muldae": "7물",
+   "index": 62,
+   "grade": "보통",
+   "wave_m": 1.0,
+   "sst_c": 9.4,
+   "wind_kmh": 12.5,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1918,12 +1918,12 @@
    ]
   },
   "sokcho-cheongho": {
-   "index": 32,
-   "grade": "아쉬움",
-   "wave_m": 2.16,
-   "sst_c": 10.0,
-   "wind_kmh": 23.6,
-   "muldae": "7물",
+   "index": 62,
+   "grade": "보통",
+   "wave_m": 1.0,
+   "sst_c": 9.4,
+   "wind_kmh": 12.5,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1941,12 +1941,12 @@
    ]
   },
   "goseong-ayajin": {
-   "index": 32,
-   "grade": "아쉬움",
-   "wave_m": 2.16,
-   "sst_c": 10.0,
-   "wind_kmh": 23.6,
-   "muldae": "7물",
+   "index": 62,
+   "grade": "보통",
+   "wave_m": 1.0,
+   "sst_c": 9.4,
+   "wind_kmh": 12.5,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1964,12 +1964,12 @@
    ]
   },
   "ulleung-jeodong": {
-   "index": 39,
+   "index": 41,
    "grade": "아쉬움",
-   "wave_m": 2.5,
-   "sst_c": 15.4,
-   "wind_kmh": 29.7,
-   "muldae": "7물",
+   "wave_m": 1.04,
+   "sst_c": 15.3,
+   "wind_kmh": 30.3,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -1987,12 +1987,12 @@
    ]
   },
   "jeju-dodu": {
-   "index": 50,
+   "index": 42,
    "grade": "아쉬움",
-   "wave_m": 1.38,
-   "sst_c": 18.6,
-   "wind_kmh": 29.6,
-   "muldae": "7물",
+   "wave_m": 1.12,
+   "sst_c": 18.7,
+   "wind_kmh": 34.0,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -2010,12 +2010,12 @@
    ]
   },
   "jeju-sarabong": {
-   "index": 50,
+   "index": 42,
    "grade": "아쉬움",
-   "wave_m": 1.38,
-   "sst_c": 18.6,
-   "wind_kmh": 29.6,
-   "muldae": "7물",
+   "wave_m": 1.12,
+   "sst_c": 18.7,
+   "wind_kmh": 34.0,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -2033,12 +2033,12 @@
    ]
   },
   "seogwipo-beomhwan": {
-   "index": 40,
-   "grade": "아쉬움",
-   "wave_m": 1.66,
-   "sst_c": 19.5,
-   "wind_kmh": 22.5,
-   "muldae": "7물",
+   "index": 61,
+   "grade": "보통",
+   "wave_m": 1.0,
+   "sst_c": 19.7,
+   "wind_kmh": 25.0,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -2056,12 +2056,12 @@
    ]
   },
   "seogwipo-wimi": {
-   "index": 40,
-   "grade": "아쉬움",
-   "wave_m": 1.66,
-   "sst_c": 19.5,
-   "wind_kmh": 22.5,
-   "muldae": "7물",
+   "index": 61,
+   "grade": "보통",
+   "wave_m": 1.0,
+   "sst_c": 19.7,
+   "wind_kmh": 25.0,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -2079,12 +2079,12 @@
    ]
   },
   "seongsan-ojo": {
-   "index": 32,
+   "index": 42,
    "grade": "아쉬움",
-   "wave_m": 2.4,
+   "wave_m": 1.42,
    "sst_c": 19.0,
-   "wind_kmh": 41.8,
-   "muldae": "7물",
+   "wind_kmh": 40.8,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -2102,12 +2102,12 @@
    ]
   },
   "jeju-gimnyeong": {
-   "index": 32,
+   "index": 42,
    "grade": "아쉬움",
-   "wave_m": 2.4,
+   "wave_m": 1.42,
    "sst_c": 19.0,
-   "wind_kmh": 41.8,
-   "muldae": "7물",
+   "wind_kmh": 40.8,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -2125,12 +2125,12 @@
    ]
   },
   "jeju-hyeopjae": {
-   "index": 50,
+   "index": 42,
    "grade": "아쉬움",
-   "wave_m": 1.38,
-   "sst_c": 18.6,
-   "wind_kmh": 29.6,
-   "muldae": "7물",
+   "wave_m": 1.12,
+   "sst_c": 18.7,
+   "wind_kmh": 34.0,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -2148,12 +2148,12 @@
    ]
   },
   "jeju-moseulpo": {
-   "index": 50,
+   "index": 42,
    "grade": "아쉬움",
-   "wave_m": 1.38,
-   "sst_c": 18.6,
-   "wind_kmh": 29.6,
-   "muldae": "7물",
+   "wave_m": 1.12,
+   "sst_c": 18.7,
+   "wind_kmh": 34.0,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -2171,12 +2171,12 @@
    ]
   },
   "jeju-udo": {
-   "index": 32,
+   "index": 42,
    "grade": "아쉬움",
-   "wave_m": 2.4,
+   "wave_m": 1.42,
    "sst_c": 19.0,
-   "wind_kmh": 41.8,
-   "muldae": "7물",
+   "wind_kmh": 40.8,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -2194,12 +2194,12 @@
    ]
   },
   "jeju-marado": {
-   "index": 50,
+   "index": 42,
    "grade": "아쉬움",
-   "wave_m": 1.38,
-   "sst_c": 18.6,
-   "wind_kmh": 29.6,
-   "muldae": "7물",
+   "wave_m": 1.12,
+   "sst_c": 18.7,
+   "wind_kmh": 34.0,
+   "muldae": "8물",
    "phase": "조금",
    "top_species": [
     {
@@ -2218,16 +2218,16 @@
   }
  },
  "muldae_today": {
-  "lunar_day": 7,
-  "muldae": 7,
-  "name": "7물",
+  "lunar_day": 8,
+  "muldae": 8,
+  "name": "8물",
   "phase": "조금",
   "phase_label": "조금(소조)"
  },
  "muldae_tomorrow": {
-  "lunar_day": 8,
-  "muldae": 8,
-  "name": "8물",
+  "lunar_day": 9,
+  "muldae": 9,
+  "name": "9물",
   "phase": "조금",
   "phase_label": "조금(소조)"
  }
