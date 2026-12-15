@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% from "macros.html" import ad_slot, grade_badge, crumbs %}
+{% set today_events = station_events('incheon') %}
+{% set next_high = (today_events | selectattr('type','equalto','H') | list) %}
+{% set week = muldae_days[:7] %}
+{% block content %}
+
+<section class="hero">
+  <div class="wrap">
+    <span class="today-badge">🌊 {{ today_iso }} {{ ko_date(today_iso) }} 기준 · 데이터 {{ live.generated_at[:16]|replace('T',' ') }} 갱신</span>
+    <h1>오늘 물때는 <strong>{{ today_row.name }}</strong> {{ today_row.phase_label }}<br>전국 바다낚시 출조 정보</h1>
+    <p>서해·남해·동해·제주 포인트별 만조·간조 시각과 출조 지수, 이번 달 노릴 어종과 금어기까지 한 화면에 정리했습니다.</p>
+    <dl class="hero-grid">
+      <div class="hero-stat">
+        <dt>오늘 물때</dt>
+        <dd>{{ today_row.name }} <small style="font-weight:500;color:#bcd7e3">(음력 {{ today_row.lunar_day }}일)</small></dd>
+      </div>
+      <div class="hero-stat">
+        <dt>출조 최적 권역</dt>
+        <dd>{{ best_region.name }} {{ best_region.score }}점</dd>
+      </div>
+      <div class="hero-stat">
+        <dt>인천 기준 다음 만조</dt>
+        <dd>{% if next_high %}{{ next_high[0].time }}{% else %}-{% endif %}</dd>
+      </div>
+      <div class="hero-stat">
+        <dt>{{ month }}월 주력 어종</dt>
+        <dd>{{ top_species_now[0].name }}</dd>
+      </div>
+    </dl>
+    <p style="margin-top:20px">
+      <a class="btn" href="{{ '/tide/'|u }}">물때 계산기 열기 →</a>
+      <a class="btn btn--ghost" href="{{ '/points/'|u }}">포인트 {{ points|length }}곳 보기</a>
+    </p>
+  </div>
+</section>
+
+<div class="wrap">
+  {{ ad_slot('home-top', '상단 광고') }}
+</div>
+
+<section class="wrap">
+  <div class="section-head">
+    <h2>권역별 오늘 출조 지수</h2>
+    <p>파고·바람·수온·물때를 합산한 0~100점</p>
+    <a class="more" href="{{ '/points/'|u }}">포인트 전체 →</a>
+  </div>
+  <div class="grid grid--4">
+    {% for key in region_order %}
+    {% set r = regions[key] %}
+    <a class="card region-card" href="{{ ('/region/' ~ key ~ '/')|u }}" style="text-decoration:none">
+      <span class="region-score">{{ r.score if r.score is not none else '-' }}</span>
+      <h3>{{ r.name }}</h3>
+      <p>{{ r.desc }}</p>
+      <div>{{ grade_badge(r.grade) }}</div>
+      <dl>
+        <dt>파고</dt><dd>{{ r.wave_m if r.wave_m is not none else '-' }}m</dd>
+        <dt>수온</dt><dd>{{ r.sst_c if r.sst_c is not none else '-' }}℃</dd>
+        <dt>바람</dt><dd>{{ r.wind_kmh if r.wind_kmh is not none else '-' }}km/h</dd>
+        <dt>포인트</dt><dd>{{ points|selectattr('region','equalto',key)|list|length }}곳</dd>
+      </dl>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head">
+    <h2>이번 주 물때</h2>
+    <p>음력 기준 1~15물이 반복되며, 1·15물이 사리(대조), 7·8물이 조금(소조)입니다</p>
+  </div>
+  <div class="muldae-strip">
+    {% for d in week %}
+    <div class="muldae-day{% if d.date == today_iso %} is-today{% endif %}">
+      <strong>{{ d.date[5:7]|int }}/{{ d.date[8:10]|int }}</strong>
+      <span class="m">{{ d.name }}</span>
+      <span>{{ d.phase }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  <p style="margin-top:12px"><a href="{{ '/guide/tide/'|u }}">물때 읽는 법 자세히 →</a> · <a href="{{ '/tide/'|u }}">관측소별 만조·간조 시각 →</a></p>
+</section>
+
+<section class="wrap">
+  <div class="section-head">
+    <h2>오늘 출조 지수 높은 포인트</h2>
+    <p>{{ today_iso }} 기준 · 실시간 파고·바람 반영</p>
+  </div>
+  <div class="grid grid--3">
+    {% set top = [] %}
+    {% for p in points %}
+      {% set lp = live.points.get(p.slug, {}) %}
+      {% if lp.index is not none %}{% set _ = top.append((lp.index, p)) %}{% endif %}
+    {% endfor %}
+    {% for score, p in top_points %}
+    <a class="card" href="{{ ('/points/' ~ p.slug ~ '/')|u }}" style="text-decoration:none">
+      <div class="meta"><span class="badge badge--sand">{{ region_name[p.region] }}</span>
+        <span>{{ p.subregion }}</span>
+        <span>{{ '워킹' if 'walking' in p.methods else '' }}{{ '·선상' if 'boat' in p.methods else '' }}</span></div>
+      <h3>{{ p.name }}</h3>
+      <p>{{ p.description[:70] }}…</p>
+      <div class="meta">
+        {{ grade_badge(live.points.get(p.slug, {}).get('grade', '-'), score) }}
+        <span>파고 {{ live.points.get(p.slug, {}).get('wave_m', '-') }}m</span>
+        <span>{{ live.points.get(p.slug, {}).get('muldae', '-') }}</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head">
+    <h2>{{ month }}월에 노릴 어종</h2>
+    <p>월별 시즌 점수와 금어기를 함께 확인하세요</p>
+    <a class="more" href="{{ '/fish/'|u }}">어종 전체 →</a>
+  </div>
+  <div class="grid grid--3">
+    {% for sp in top_species_now %}
+    <a class="card" href="{{ ('/fish/' ~ sp.slug ~ '/')|u }}" style="text-decoration:none">
+      <div class="meta">
+        <span class="badge badge--sand">{{ sp.group }}</span>
+        {% if month in sp.closed.months %}<span class="badge badge--ban">금어기</span>
+        {% else %}<span class="badge badge--ok">포획 가능</span>{% endif %}
+      </div>
+      <h3>{{ sp.name }}</h3>
+      <p>{{ sp.summary[:64] }}…</p>
+      <div class="meta">
+        <span>시즌 {{ sp.month_score[month-1] }}/3</span>
+        <span>금지체장 {{ sp.min_size_cm ~ 'cm' if sp.min_size_cm else '별도' }}</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="grid grid--2">
+    <div class="card">
+      <h3>📅 금어기·금지체장 확인</h3>
+      <p>{{ month }}월에 금어기인 어종을 한눈에 볼 수 있습니다. 법령 원문과 지역 단서까지 정리했습니다.</p>
+      <p><a class="btn btn--ghost" href="{{ '/guide/closed-season/'|u }}">금어기 전체 표 보기</a></p>
+    </div>
+    <div class="card">
+      <h3>🎣 채비 추천 계산기</h3>
+      <p>어종·계절·물때를 고르면 낚싯대·릴·봉돌·바늘·미끼 조합을 정리해 드립니다.</p>
+      <p><a class="btn btn--ghost" href="{{ '/rig/'|u }}">채비 추천 받기</a></p>
+    </div>
+  </div>
+  <div class="notice" style="margin-top:18px">
+    <strong>데이터 안내</strong> — 조석은 관측소 조화상수로 계산한 예측값으로 최대 ±30분 오차가 있습니다.
+    파고·수온·바람은 Open-Meteo(CC BY 4.0) 자료를 {{ live.generated_at[:10] }} 기준으로 반영했습니다.
+    실제 출조 전 국립해양조사원 조석예보와 기상청 특보를 확인하세요.
+  </div>
+</section>
+
+<div class="wrap">{{ ad_slot('home-bottom', '하단 광고') }}</div>
+{% endblock %}

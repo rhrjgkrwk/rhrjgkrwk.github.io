@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "macros.html" import ad_slot, crumbs %}
+{% block content %}
+<div class="wrap wrap--narrow">
+  {{ crumbs([('홈', '/'), ('안전 수칙', None)]) }}
+  <h1 class="page-title">갯바위·방파제 안전 수칙</h1>
+  <p class="page-desc">바다낚시 사고의 대부분은 파도와 물때를 잘못 읽어서 생깁니다. 출조 전 5분만 확인해도 크게 줄일 수 있습니다.</p>
+
+  <div class="callout callout--warn" style="margin-bottom:18px">
+    <strong>출조 전 3가지 확인</strong> — ① 기상청 파고·풍랑 특보 ② 국립해양조사원 만조 시각 ③ 갯바위 입도 통제 여부
+  </div>
+
+  <h2 style="font-size:1.2rem;margin:22px 0 10px">1. 나가기 전</h2>
+  <ul>
+    <li>파고 <strong>1m 이상</strong>이거나 풍랑주의보가 발효되면 갯바위 출조를 취소합니다. 너울은 파고가 낮아도 밀려옵니다.</li>
+    <li>만조 시각을 확인해 <strong>철수 시간</strong>을 먼저 정합니다. 들어온 길이 물에 잠기면 고립됩니다.</li>
+    <li>혼자 가지 않습니다. 2인 이상, 가능하면 갯바위 경험이 있는 사람과 동행합니다.</li>
+    <li>구명조끼는 벗지 않습니다. 방파제·갯바위 모두 착용이 원칙입니다.</li>
+  </ul>
+
+  <h2 style="font-size:1.2rem;margin:22px 0 10px">2. 테트라포드·방파제</h2>
+  <ul>
+    <li>테트라포드 위는 걷지 않습니다. 젖은 표면은 미끄럽고 틈에 발이 빠집니다.</li>
+    <li>방파제 끝단(삼각대)은 파도가 직접 때리는 곳입니다. 사리 때는 더 위험합니다.</li>
+    <li>겨울철 결빙 구간은 아이젠 없이 접근하지 않습니다.</li>
+  </ul>
+
+  <h2 style="font-size:1.2rem;margin:22px 0 10px">3. 갯바위</h2>
+  <ul>
+    <li>물이 들어오는 시간(창조)에는 뒤쪽 퇴로를 확인하며 낚시합니다.</li>
+    <li>파도가 바위를 넘는 소리(너울성 파도)가 들리면 즉시 높은 곳으로 이동합니다.</li>
+    <li>2인 이상일 때도 동시에 캐스팅하지 않습니다. 한 명씩.</li>
+    <li>휴대전화는 방수 팩에 넣고, 119 신고를 위해 배터리를 확인합니다.</li>
+  </ul>
+
+  {{ ad_slot('guide-safety-mid', '본문 중간 광고') }}
+
+  <h2 style="font-size:1.2rem;margin:22px 0 10px">4. 갯벌</h2>
+  <ul>
+    <li>개장 시간과 통제 구역을 지킵니다. 무단 입갯은 과태료 대상입니다.</li>
+    <li>무릎 이상 빠지는 곳은 들어가지 않습니다. 물때를 벗어나면 조류에 밀립니다.</li>
+  </ul>
+
+  <h2 style="font-size:1.2rem;margin:22px 0 10px">5. 장비 체크리스트</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>구분</th><th>준비물</th></tr></thead>
+      <tbody>
+        <tr><td>안전</td><td>구명조끼, 아이젠(겨울), 랜턴, 호루라기, 응급키트</td></tr>
+        <tr><td>복장</td><td>방수·방풍 상하의, 장갑, 미끄럼 방지 장화</td></tr>
+        <tr><td>낚시</td><td>낚싯대, 릴, 채비, 봉돌, 바늘, 미끼, 자(금지체장 확인용), 집게</td></tr>
+        <tr><td>기타</td><td>쓰레기 봉투, 물, 여분 배터리</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="notice" style="margin-top:20px">
+    이 페이지는 일반적인 안전 정보이며 현장 상황을 대신하지 않습니다.
+    출조지의 통제 공지와 기상 특보를 항상 우선하세요.
+  </div>
+
+  <p style="margin-top:20px"><a class="btn" href="{{ '/tide/'|u }}">오늘 만조 시각 확인 →</a></p>
+
+  {{ ad_slot('guide-safety-bottom', '하단 광고') }}
+</div>
+{% endblock %}

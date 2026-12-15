@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "macros.html" import ad_slot, crumbs %}
+{% block content %}
+<div class="wrap wrap--narrow">
+  {{ crumbs([('홈', '/'), (heading, None)]) }}
+  <h1 class="page-title">{{ heading }}</h1>
+  <div class="prose">
+    {{ body|safe }}
+  </div>
+  {{ ad_slot('page-bottom', '문서 하단 광고') }}
+</div>
+{% endblock %}

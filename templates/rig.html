@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% from "macros.html" import ad_slot, crumbs %}
+{% block content %}
+<div class="wrap">
+  {{ crumbs([('홈', '/'), ('채비 추천', None)]) }}
+  <h1 class="page-title">채비 추천 계산기</h1>
+  <p class="page-desc">어종과 계절, 물때를 고르면 낚싯대·릴·줄·봉돌·바늘·미끼 조합과 그 물때에 맞는 공략법을 보여줍니다.
+  금어기와 금지체장도 함께 확인합니다.</p>
+
+  <form id="rig-form" class="card" style="margin-bottom:18px">
+    <div class="form-row">
+      <div class="field">
+        <label for="rig-species">어종</label>
+        <select id="rig-species"></select>
+      </div>
+      <div class="field">
+        <label for="rig-method">낚시 방식</label>
+        <select id="rig-method">
+          <option value="walking">워킹(갯바위·방파제)</option>
+          <option value="boat">선상</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rig-month">월</label>
+        <select id="rig-month">
+          {% for i in range(1, 13) %}<option value="{{ i }}"{% if i == month %} selected{% endif %}>{{ i }}월</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="rig-phase">물때</label>
+        <select id="rig-phase">
+          <option value="사리">사리(대조)</option>
+          <option value="중물">중물</option>
+          <option value="조금">조금(소조)</option>
+        </select>
+      </div>
+    </div>
+    <button type="submit">채비 추천 보기</button>
+  </form>
+
+  <div id="rig-result"></div>
+
+  {{ ad_slot('rig-mid', '계산기 아래 광고') }}
+
+  <h2 style="font-size:1.25rem;margin:28px 0 12px">채비 프리셋 {{ rig.presets|length }}종</h2>
+  <div class="grid grid--2">
+    {% for p in rig.presets %}
+    <div class="card">
+      <h3>{{ p.name }}</h3>
+      <dl class="kv">
+        <dt>낚싯대</dt><dd>{{ p.rod }}</dd>
+        <dt>릴</dt><dd>{{ p.reel }}</dd>
+        <dt>줄</dt><dd>{{ p.line }}</dd>
+        <dt>채비</dt><dd>{{ p.rig }}</dd>
+        <dt>봉돌·찌</dt><dd>{{ p.sinker }}</dd>
+        <dt>바늘</dt><dd>{{ p.hook }}</dd>
+        <dt>미끼</dt><dd>{{ p.bait }}</dd>
+      </dl>
+      <p class="meta" style="margin-top:8px">{{ p.tip }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <h2 style="font-size:1.25rem;margin:28px 0 12px">물때별 공략</h2>
+  <div class="grid grid--3">
+    {% for key, adv in rig.tide_advice.items() %}
+    <div class="card">
+      <h3>{{ adv.title }}</h3>
+      <p>{{ adv.text }}</p>
+      <p class="meta">봉돌: {{ adv.sinker }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  {{ ad_slot('rig-bottom', '하단 광고') }}
+</div>
+{% endblock %}

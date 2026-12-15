@@ -1,0 +1,5 @@
+# 빌드 산출물 (Actions에서 매번 생성)
+site/
+__pycache__/
+*.pyc
+.DS_Store

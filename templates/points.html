@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% from "macros.html" import ad_slot, grade_badge, crumbs %}
+{% block content %}
+<div class="wrap">
+  {{ crumbs([('홈', '/'), ('포인트', None)]) }}
+  <h1 class="page-title">전국 바다낚시 포인트 {{ points|length }}곳</h1>
+  <p class="page-desc">서해안·남해안·동해안·제주 주요 워킹·선상 포인트를 지역과 방식으로 골라 보세요.
+  각 포인트마다 대상어, 계절, 오늘 물때와 출조 지수를 함께 정리했습니다.</p>
+
+  <div id="point-filter">
+    <div class="chips" role="group" aria-label="권역 필터">
+      <button type="button" class="chip" data-group="region" data-value="all" aria-pressed="true">전체 권역</button>
+      {% for key in region_order %}
+      <button type="button" class="chip" data-group="region" data-value="{{ key }}" aria-pressed="false">{{ region_name[key] }}</button>
+      {% endfor %}
+    </div>
+    <div class="chips" role="group" aria-label="방식 필터">
+      <button type="button" class="chip" data-group="method" data-value="all" aria-pressed="true">전체 방식</button>
+      <button type="button" class="chip" data-group="method" data-value="walking" aria-pressed="false">워킹(갯바위·방파제)</button>
+      <button type="button" class="chip" data-group="method" data-value="boat" aria-pressed="false">선상</button>
+    </div>
+  </div>
+  <p class="meta" style="color:#47606f;font-size:.86rem;margin:0 0 16px">
+    표시 중 <strong id="point-count">{{ points|length }}</strong>곳 · 오늘({{ today_iso }}) 물때 {{ today_row.name }} {{ today_row.phase_label }}
+  </p>
+
+  <div class="grid grid--3">
+    {% for p in points %}
+    {% set lp = live.points.get(p.slug, {}) %}
+    <a class="card" href="{{ ('/points/' ~ p.slug ~ '/')|u }}" style="text-decoration:none"
+       data-point="{{ p.slug }}" data-region="{{ p.region }}" data-method="{{ p.methods|join(' ') }}">
+      <div class="meta">
+        <span class="badge badge--sand">{{ region_name[p.region] }}</span>
+        <span>{{ p.subregion }}</span>
+        <span>{{ '워킹' if 'walking' in p.methods else '' }}{{ '·선상' if 'boat' in p.methods else '' }}</span>
+      </div>
+      <h3>{{ p.name }}</h3>
+      <p>{{ p.description[:62] }}…</p>
+      <div class="meta">
+        {% if lp.grade %}{{ grade_badge(lp.grade, lp.index) }}{% endif %}
+        <span>파고 {{ lp.wave_m if lp.wave_m is not none else '-' }}m</span>
+        <span>수온 {{ lp.sst_c if lp.sst_c is not none else '-' }}℃</span>
+      </div>
+      <div class="meta" style="margin-top:6px">
+        {% for s in lp.top_species or [] %}<span class="badge badge--ok">{{ s.name }}</span>{% endfor %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  <p id="point-empty" hidden class="notice">조건에 맞는 포인트가 없습니다. 필터를 바꿔 보세요.</p>
+
+  {{ ad_slot('points-list', '목록 아래 광고') }}
+
+  <h2 style="font-size:1.2rem;margin:26px 0 12px">권역별로 보기</h2>
+  <div class="grid grid--4">
+    {% for key in region_order %}
+    <a class="card" href="{{ ('/region/' ~ key ~ '/')|u }}" style="text-decoration:none">
+      <h3>{{ region_name[key] }}</h3>
+      <p class="meta">{{ regions[key].desc }} · {{ points|selectattr('region','equalto',key)|list|length }}곳</p>
+      <div>{{ grade_badge(regions[key].grade, regions[key].score) }}</div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

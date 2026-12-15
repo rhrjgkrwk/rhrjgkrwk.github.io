@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% from "macros.html" import ad_slot, gear_slot, crumbs, season_bars %}
+{% block content %}
+<div class="wrap">
+  {{ crumbs([('홈', '/'), ('어종·금어기', '/fish/'), (fish.name, None)]) }}
+  <h1 class="page-title">{{ fish.name }} — 금어기·금지체장·시즌·채비</h1>
+  <p class="page-desc">{{ fish.summary }}</p>
+
+  <div class="split">
+    <div>
+      <div class="grid grid--2" style="margin-bottom:16px">
+        <div class="card">
+          <div class="meta">금어기 {{ '— 이번 달 해당' if fish_banned else '' }}</div>
+          <h3 style="font-size:1.2rem">{{ fish.closed.text }}</h3>
+          <p class="meta">적용: {{ fish.closed.regions }}</p>
+        </div>
+        <div class="card">
+          <div class="meta">금지체장</div>
+          <h3 style="font-size:1.2rem">{{ fish.size_note }}</h3>
+          <p class="meta">이 크기 이하는 잡으면 안 됩니다. 즉시 방류.</p>
+        </div>
+      </div>
+
+      {% if fish_banned %}
+      <div class="callout callout--warn" style="margin-bottom:16px">
+        <strong>{{ month }}월은 {{ fish.name }} 금어기입니다.</strong> 이 기간에 잡히면 크기와 상관없이 방류해야 합니다.
+        시·도지사가 기간을 달리 고시한 경우 해당 고시가 우선합니다.
+      </div>
+      {% endif %}
+
+      <div class="card" style="margin-bottom:16px">
+        <h3>월별 시즌</h3>
+        {{ season_bars(fish.month_score) }}
+        <p class="meta" style="margin-top:8px">
+          진한 막대일수록 잘 나오는 달입니다. {{ month }}월은 <strong>{{ fish.month_score[month-1] }}/3</strong> 수준입니다.
+        </p>
+      </div>
+
+      {{ ad_slot('fish-top', '어종 페이지 광고') }}
+
+      <div class="card" style="margin-bottom:16px">
+        <h3>공략법</h3>
+        <p>{{ fish.tips }}</p>
+        <p class="meta">추천 미끼: {{ fish.baits|join(', ') if fish.baits else '정보 없음' }}</p>
+      </div>
+
+      {% if presets %}
+      <h2 style="font-size:1.2rem;margin:24px 0 10px">추천 채비</h2>
+      {% for p in presets %}
+      <div class="card" style="margin-bottom:12px">
+        <h3>{{ p.name }}</h3>
+        <dl class="kv">
+          <dt>낚싯대</dt><dd>{{ p.rod }}</dd>
+          <dt>릴</dt><dd>{{ p.reel }}</dd>
+          <dt>줄</dt><dd>{{ p.line }}</dd>
+          <dt>채비</dt><dd>{{ p.rig }}</dd>
+          <dt>봉돌·찌</dt><dd>{{ p.sinker }}</dd>
+          <dt>바늘</dt><dd>{{ p.hook }}</dd>
+          <dt>미끼</dt><dd>{{ p.bait }}</dd>
+        </dl>
+        <p class="meta" style="margin-top:8px">{{ p.tip }}</p>
+      </div>
+      {% endfor %}
+      {% endif %}
+
+      {% if fish_points %}
+      <h2 style="font-size:1.2rem;margin:26px 0 10px">{{ fish.name }} 잘 나오는 포인트</h2>
+      <div class="grid grid--2">
+        {% for p in fish_points %}
+        <a class="card" href="{{ ('/points/' ~ p.slug ~ '/')|u }}" style="text-decoration:none">
+          <div class="meta"><span class="badge badge--sand">{{ region_name[p.region] }}</span><span>{{ p.subregion }}</span></div>
+          <h3>{{ p.name }}</h3>
+          <p class="meta">{{ p.description[:50] }}…</p>
+        </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {{ ad_slot('fish-bottom', '어종 페이지 하단 광고') }}
+
+      <div class="notice" style="margin-top:20px">
+        <strong>법령 기준</strong> — {{ species_meta.basis }}<br>
+        최종 확인: {{ species_meta.checked_at }} · {{ species_meta.notice }}
+      </div>
+    </div>
+
+    <aside>
+      <div class="card sticky-side" style="margin-bottom:16px">
+        <h3>{{ fish.name }} 요약</h3>
+        <dl class="kv">
+          <dt>분류</dt><dd>{{ fish.group }}</dd>
+          <dt>분포</dt><dd>{% for r in fish.regions %}{{ region_name[r] }}{% if not loop.last %}·{% endif %}{% endfor %}</dd>
+          <dt>금어기</dt><dd>{{ fish.closed.text }}</dd>
+          <dt>금지체장</dt><dd>{{ fish.size_note }}</dd>
+          <dt>{{ month }}월</dt><dd>{{ fish.month_score[month-1] }}/3</dd>
+        </dl>
+      </div>
+
+      <div style="margin-bottom:16px">
+        {{ gear_slot(fish.name ~ ' 채비 준비물', [
+          ('낚싯대', presets[0].rod if presets else '포인트에 맞춰 선택'),
+          ('채비', presets[0].rig if presets else '-'),
+          ('바늘', presets[0].hook if presets else '-'),
+          ('미끼', fish.baits[0] if fish.baits else '-'),
+          ('안전', '구명조끼·집게·자')
+        ], fish.name ~ ' 낚시 채비') }}
+      </div>
+
+      <div class="card">
+        <h3>{{ month }}월 다른 어종</h3>
+        <ul class="tag-list">
+          {% for s in top_species_now %}
+          <li><a href="{{ ('/fish/' ~ s.slug ~ '/')|u }}">{{ s.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      {{ ad_slot('fish-side', '어종 페이지 사이드 광고') }}
+    </aside>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% from "macros.html" import ad_slot, crumbs %}
+{% block content %}
+<div class="wrap">
+  {{ crumbs([('홈', '/'), ('금어기·금지체장', None)]) }}
+  <h1 class="page-title">금어기 · 금지체장 전체 표</h1>
+  <p class="page-desc">
+    수산자원관리법 시행령 <strong>별표1(포획·채취 금지 기간·구역 및 수심, 2026.6.23. 개정)</strong>과
+    <strong>별표2(포획·채취금지 체장 또는 체중, 2024.6.4. 개정)</strong>, 그리고
+    「수산자원의 포획금지기간에 관한 고시」(꽃게·고등어)를 기준으로 옮겼습니다.
+    낚시 관리 및 육성법 시행령 제3조가 이 기준을 준용하므로 <strong>낚시에도 그대로 적용</strong>됩니다.
+  </p>
+
+  <div class="notice" style="margin-bottom:18px">
+    <strong>{{ month }}월 전국 금어 어종</strong> —
+    {% if banned_now %}{% for s in banned_now %}<a href="{{ ('/fish/' ~ s.slug ~ '/')|u }}">{{ s.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+    {% else %}없음{% endif %}.
+    시·도지사는 법령보다 강화해 고시할 수 있고(수산자원관리법 제14조제4항), 낚시금지구역은 별도입니다.
+  </div>
+
+  {{ ad_slot('closed-top', '표 상단 광고') }}
+
+  <h2 style="font-size:1.25rem;margin:22px 0 12px">월별 금어 달력</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>어종</th>{% for i in range(1, 13) %}<th style="text-align:center">{{ i }}</th>{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {% for sp in species %}
+        <tr>
+          <td><a href="{{ ('/fish/' ~ sp.slug ~ '/')|u }}">{{ sp.name }}</a></td>
+          {% for i in range(1, 13) %}
+          <td style="text-align:center;{% if i in sp.closed.months %}background:#fdeceb;color:#b4483a;font-weight:700{% endif %}">
+            {{ '●' if i in sp.closed.months else '' }}
+          </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="meta" style="font-size:.82rem;color:#47606b">● = 금어기. 일부만 걸리는 달이나 지역 단서가 있는 경우도 ●로 표시했으니 정확한 날짜는 아래 표의 문장을 확인하세요.</p>
+
+  <h2 style="font-size:1.25rem;margin:26px 0 12px">어종별 금어기·금지체장</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>어종</th><th>금어기 (법령 문장)</th><th>적용 해역</th><th>금지체장·체중</th></tr></thead>
+      <tbody>
+        {% for sp in species %}
+        <tr>
+          <td><a href="{{ ('/fish/' ~ sp.slug ~ '/')|u }}">{{ sp.name }}</a></td>
+          <td>{{ sp.closed.text }}</td>
+          <td>{{ sp.closed.regions }}</td>
+          <td>{{ sp.size_note }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {{ ad_slot('closed-bottom', '표 하단 광고') }}
+
+  <h2 style="font-size:1.25rem;margin:26px 0 12px">자주 묻는 질문</h2>
+  <div class="grid grid--2">
+    <div class="card">
+      <h3>금지체장 이하가 잡히면?</h3>
+      <p>즉시 방류해야 합니다. 어류는 전장(주둥이~꼬리지느러미 끝), 게는 두흉갑장, 조개는 각장·각고,
+      오징어는 외투장으로 잽니다.</p>
+    </div>
+    <div class="card">
+      <h3>금어기 기간에 낚시하면?</h3>
+      <p>대상 어종이 잡히면 포획·채취 금지 위반이 될 수 있습니다. 잡히면 바로 방류하고,
+      가급적 다른 어종을 노리거나 조업을 피하는 편이 안전합니다.</p>
+    </div>
+    <div class="card">
+      <h3>지자체 고시가 다르다는데?</h3>
+      <p>시·도지사는 법령 기준보다 기간을 늘리거나 구역을 추가할 수 있습니다. 출조 지역의
+      시·도 공고를 함께 확인하세요.</p>
+    </div>
+    <div class="card">
+      <h3>대게·꽃게 암컷은?</h3>
+      <p>대게·붉은대게 암컷과 배에 알이 붙은 꽃게·민꽃게 암컷은 기간·크기와 관계없이 잡을 수 없습니다
+      (시행령 제6조제3항).</p>
+    </div>
+  </div>
+
+  <div class="notice" style="margin-top:22px">
+    <strong>출처</strong> — {{ species_meta.basis }}<br>
+    법령 원문: <a href="https://www.law.go.kr/" rel="nofollow noopener" target="_blank">국가법령정보센터</a> ·
+    해양수산부 자료실(<a href="https://www.mof.go.kr/" rel="nofollow noopener" target="_blank">mof.go.kr</a>)
+    · 최종 대조 {{ species_meta.checked_at }}
+  </div>
+</div>
+{% endblock %}

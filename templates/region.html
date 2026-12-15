@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% from "macros.html" import ad_slot, grade_badge, crumbs %}
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <span class="today-badge">{{ today_iso }} {{ ko_date(today_iso) }} · 물때 {{ today_row.name }} {{ today_row.phase_label }}</span>
+    <h1>{{ region_name[region_key] }} 바다낚시 포인트 · 물때</h1>
+    <p>{{ region.desc }} 일대 {{ region_points|length }}개 포인트의 오늘 출조 지수와 이번 달 대상어를 정리했습니다.</p>
+    <dl class="hero-grid">
+      <div class="hero-stat"><dt>오늘 출조 지수</dt><dd>{{ region.score if region.score is not none else '-' }}점</dd></div>
+      <div class="hero-stat"><dt>평균 파고</dt><dd>{{ region.wave_m if region.wave_m is not none else '-' }}m</dd></div>
+      <div class="hero-stat"><dt>평균 수온</dt><dd>{{ region.sst_c if region.sst_c is not none else '-' }}℃</dd></div>
+      <div class="hero-stat"><dt>포인트</dt><dd>{{ region_points|length }}곳</dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="wrap" style="padding-top:22px">
+  <div class="section-head">
+    <h2>{{ month }}월 {{ region_name[region_key] }} 추천 대상어</h2>
+    <p>월별 시즌 점수 기준</p>
+  </div>
+  <div class="grid grid--3">
+    {% for b in region.best_species %}
+    <a class="card" href="{{ ('/fish/' ~ b.slug ~ '/')|u }}" style="text-decoration:none">
+      <div class="meta">
+        <span class="badge badge--sand">시즌 {{ b.score }}/3</span>
+        {% if b.banned %}<span class="badge badge--ban">이번 달 금어기</span>
+        {% else %}<span class="badge badge--ok">포획 가능</span>{% endif %}
+      </div>
+      <h3>{{ b.name }}</h3>
+    </a>
+    {% endfor %}
+  </div>
+
+  {{ ad_slot('region-top', '권역 상단 광고') }}
+
+  <h2 style="font-size:1.25rem;margin:26px 0 12px">{{ main_station.name }} 기준 이번 주 물때</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>날짜</th><th>물때</th><th>구분</th><th>만조</th><th>간조</th><th class="num">조차</th></tr></thead>
+      <tbody>
+        {% for row in week_rows %}
+        <tr{% if row[0] == today_iso %} style="background:#f2fbfc"{% endif %}>
+          <td>{{ ko_date_short(row[0]) }}</td>
+          <td>{{ row[2] }}</td>
+          <td>{{ row[3] }}</td>
+          <td class="tide-high">{% for e in row[5] if e[0] == 'H' %}{{ e[1] }}{% if not loop.last %} · {% endif %}{% endfor %}</td>
+          <td class="tide-low">{% for e in row[5] if e[0] == 'L' %}{{ e[1] }}{% if not loop.last %} · {% endif %}{% endfor %}</td>
+          <td class="num">{{ row[4]|round|int }}cm</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 style="font-size:1.25rem;margin:28px 0 12px">{{ region_name[region_key] }} 포인트 {{ region_points|length }}곳</h2>
+  <div class="grid grid--3">
+    {% for p in region_points %}
+    {% set lp = live.points.get(p.slug, {}) %}
+    <a class="card" href="{{ ('/points/' ~ p.slug ~ '/')|u }}" style="text-decoration:none">
+      <div class="meta"><span class="badge badge--sand">{{ p.subregion }}</span><span>{{ '워킹' if 'walking' in p.methods else '' }}{{ '·선상' if 'boat' in p.methods else '' }}</span></div>
+      <h3>{{ p.name }}</h3>
+      <p>{{ p.description[:58] }}…</p>
+      <div class="meta">
+        {% if lp.grade %}{{ grade_badge(lp.grade, lp.index) }}{% endif %}
+        <span>{{ lp.muldae or '' }}</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  <h2 style="font-size:1.25rem;margin:28px 0 12px">{{ region_name[region_key] }} 조석 관측소</h2>
+  <div class="grid grid--4">
+    {% for s in rstations %}
+    <a class="card" href="{{ ('/tide/' ~ s.slug ~ '/')|u }}" style="text-decoration:none">
+      <h3>{{ s.name }}</h3>
+      <p class="meta">{{ '공표 조화상수' if s.source == 'published' else '유추값(±30분)' }}</p>
+    </a>
+    {% endfor %}
+  </div>
+
+  {{ ad_slot('region-bottom', '권역 하단 광고') }}
+</div>
+{% endblock %}

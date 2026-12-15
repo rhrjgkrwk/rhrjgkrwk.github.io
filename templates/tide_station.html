@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% from "macros.html" import ad_slot, crumbs %}
+{% block content %}
+<div class="wrap">
+  {{ crumbs([('홈', '/'), ('물때 계산기', '/tide/'), (station.name ~ ' 물때표', None)]) }}
+  <h1 class="page-title">{{ station.name }} 물때표 — 3주간 만조·간조</h1>
+  <p class="page-desc">{{ station.name }}({{ region_name[station.region] }}) 앞바다의 만조·간조 시각과 조차입니다.
+  오늘은 {{ today_row.name }} {{ today_row.phase_label }}입니다. {{ accuracy }}.</p>
+
+  <div class="grid grid--3" style="margin-bottom:18px">
+    {% set first = series[0] %}
+    <div class="card">
+      <div class="meta">오늘의 물때</div>
+      <h3 style="font-size:1.5rem;margin:2px 0">{{ first[2] }} <span style="font-size:.9rem;font-weight:600;color:#47606f">{{ first[3] }}</span></h3>
+      <p class="meta">음력 {{ today_row.lunar_day }}일 · 조차 {{ first[4]|round|int }}cm</p>
+    </div>
+    <div class="card">
+      <div class="meta">첫 만조</div>
+      {% set ns = namespace(first_high=None) %}
+      {% for e in first[5] %}{% if e[0] == 'H' and ns.first_high is none %}{% set ns.first_high = e %}{% endif %}{% endfor %}
+      <h3 style="font-size:1.5rem;margin:2px 0">{{ ns.first_high[1] if ns.first_high else '-' }}</h3>
+      <p class="meta">조위 {{ (ns.first_high[2]|height_text) if ns.first_high else '-' }}</p>
+    </div>
+    <div class="card">
+      <div class="meta">이 관측소 포인트</div>
+      <h3 style="font-size:1.5rem;margin:2px 0">{{ points_here|length }}곳</h3>
+      <p class="meta"><a href="{{ '/points/'|u }}">포인트 목록 보기 →</a></p>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>날짜</th><th>물때</th><th>구분</th><th>만조</th><th>간조</th><th class="num">조차</th></tr>
+      </thead>
+      <tbody>
+        {% for row in series %}
+        <tr{% if row[0] == today_iso %} style="background:#f2fbfc"{% endif %}>
+          <td>{{ ko_date_short(row[0]) }}</td>
+          <td>{{ row[2] }}</td>
+          <td>{{ row[3] }}</td>
+          <td class="tide-high">
+            {% for e in row[5] if e[0] == 'H' %}{{ e[1] }}{% if not loop.last %} · {% endif %}{% endfor %}
+          </td>
+          <td class="tide-low">
+            {% for e in row[5] if e[0] == 'L' %}{{ e[1] }}{% if not loop.last %} · {% endif %}{% endfor %}
+          </td>
+          <td class="num">{{ row[4]|round|int }}cm</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {{ ad_slot('tide-station', '물때표 아래 광고') }}
+
+  <div class="notice" style="margin:20px 0">
+    <strong>정확도</strong> — {{ accuracy }}. {{ note }}<br>
+    조위는 평균해면을 0으로 한 상대값입니다. 안전·출조 판단은
+    <a href="https://www.khoa.go.kr/" rel="nofollow noopener" target="_blank">국립해양조사원 조석예보</a>를 확인하세요.
+  </div>
+
+  {% if points_here %}
+  <h2 style="font-size:1.2rem;margin:26px 0 12px">{{ station.name }} 기준 포인트</h2>
+  <div class="grid grid--3">
+    {% for p in points_here %}
+    <a class="card" href="{{ ('/points/' ~ p.slug ~ '/')|u }}" style="text-decoration:none">
+      <div class="meta"><span class="badge badge--sand">{{ region_name[p.region] }}</span><span>{{ p.subregion }}</span></div>
+      <h3>{{ p.name }}</h3>
+      <p>{{ p.description[:60] }}…</p>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

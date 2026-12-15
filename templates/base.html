@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.desc }}">
+<link rel="canonical" href="{{ page.canonical }}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#06263f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ brand }}">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.desc }}">
+<meta property="og:url" content="{{ page.canonical }}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="{{ '/assets/img/og.png'|abs_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ '/assets/img/og.png'|abs_url }}">
+<link rel="alternate" hreflang="ko" href="{{ page.canonical }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306263f'/%3E%3Cpath d='M4 21c4-5 8-5 12 0s8 5 12 0' stroke='%236fd0dd' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="{{ '/assets/img/icon-192.png'|u }}">
+<link rel="stylesheet" href="{{ '/assets/css/style.css'|u }}">
+<script type="application/ld+json">{{ page.jsonld|safe }}</script>
+{% if adsense_client %}<meta name="google-adsense-account" content="{{ adsense_client }}">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ adsense_client }}" crossorigin="anonymous" data-adsense="1"></script>
+{% endif %}
+<script>
+window.BADA_CONFIG = {
+  dataBase: "{{ '/data'|u }}",
+  siteUrl: "{{ site_url }}",
+  adsense: { enabled: {{ 'true' if adsense_client else 'false' }}, client: "{{ adsense_client }}" },
+  coupang: { enabled: {{ 'true' if coupang_id else 'false' }}, partnerId: "{{ coupang_id }}" }
+};
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/'|u }}">{{ brand }} <small>{{ tagline }}</small></a>
+    <nav class="nav" aria-label="주 메뉴">
+      {% for href, label in nav %}
+      <a href="{{ href|u }}"{% if active == href %} class="is-active" aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>{{ brand }}</h4>
+        <p>{{ tagline }}<br>유튜브 <strong>바다한입</strong>이 운영합니다.</p>
+      </div>
+      <div>
+        <h4>바로가기</h4>
+        <ul>
+          {% for href, label in nav %}
+          <li><a href="{{ href|u }}">{{ label }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h4>가이드</h4>
+        <ul>
+          <li><a href="{{ '/guide/tide/'|u }}">물때 읽는 법</a></li>
+          <li><a href="{{ '/guide/safety/'|u }}">갯바위 안전 수칙</a></li>
+          <li><a href="{{ '/about/'|u }}">사이트 소개</a></li>
+          <li><a href="{{ '/privacy/'|u }}">개인정보처리방침</a></li>
+          <li><a href="{{ '/contact/'|u }}">문의</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <p>물때·조석 정보는 관측소 조화상수로 계산한 예측값이며, 최대 ±30분의 오차가 있을 수 있습니다.
+      안전과 출조 판단은 <a href="https://www.khoa.go.kr/" rel="nofollow noopener" target="_blank">국립해양조사원 조석예보</a>와
+      기상청 특보를 확인하세요.</p>
+      <p>금어기·금지체장은 수산자원관리법 시행령 별표1·별표2 기준으로 정리했으며, 시·도 고시가 우선할 수 있습니다.
+      데이터 갱신: {{ live.generated_at[:10] }} · © {{ year }} {{ brand }}</p>
+    </div>
+  </div>
+</footer>
+<script src="{{ '/assets/js/app.js'|u }}" defer></script>
+</body>
+</html>

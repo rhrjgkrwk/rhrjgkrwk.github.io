@@ -1,0 +1,70 @@
+{# 공용 매크로 #}
+
+{% macro ad_slot(slot_id, note='광고 영역') %}
+<aside class="ad-slot" data-ad-slot="{{ slot_id }}" aria-label="광고">
+  <span class="ad-label">AD</span>
+  <ins class="adsbygoogle" style="display:block;width:100%" data-ad-slot="{{ slot_id }}"
+       data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <span class="ad-note" hidden><small>{{ note }} · Google AdSense 승인 후 자동 표시</small></span>
+</aside>
+{% endmacro %}
+
+{% macro gear_slot(title, items, keyword) %}
+<div class="gear-card">
+  <h3>🎒 {{ title }}</h3>
+  <ul>
+    {% for label, value in items %}
+    <li><span>{{ label }}</span><span class="p">{{ value }}</span></li>
+    {% endfor %}
+  </ul>
+  <div class="cta">
+    <a data-coupang="{{ keyword }}" data-keyword="{{ keyword }}" hidden>쿠팡에서 {{ keyword }} 최저가 보기 →</a>
+    <span class="p">제휴 링크는 쿠팡파트너스 승인 후 연결됩니다.</span>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro crumbs(items) %}
+<nav class="breadcrumb" aria-label="breadcrumb">
+  {% for name, href in items %}
+    {% if href %}<a href="{{ href|u }}">{{ name }}</a>{% else %}<span>{{ name }}</span>{% endif %}
+    {% if not loop.last %}<span>/</span>{% endif %}
+  {% endfor %}
+</nav>
+{% endmacro %}
+
+{% macro grade_badge(grade, score=None) %}
+{% set cls = {'최상':'great','좋음':'good','보통':'fair','아쉬움':'poor'}.get(grade, 'ok') %}
+<span class="badge badge--{{ cls }}">{{ grade }}{% if score is not none %} {{ score }}점{% endif %}</span>
+{% endmacro %}
+
+{% macro tide_list(events) %}
+<ul class="tide-events">
+  {% for e in events %}
+  <li class="{{ 'high' if e.type == 'H' else 'low' }}">
+    <div class="k">{{ '만조' if e.type == 'H' else '간조' }}</div>
+    <div class="t">{{ e.time }}</div>
+    <div class="h">조위 {{ e.height|height_text }}</div>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro season_bars(scores) %}
+<div class="season-bars" aria-hidden="true">
+  {% for s in scores %}
+  <div class="s{{ s }}" style="height: {{ (s / 3 * 100)|round|int if s else 8 }}%"></div>
+  {% endfor %}
+</div>
+<div class="season-labels">
+  {% for i in range(1, 13) %}<span>{{ i }}</span>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro closed_badge(fish, month) %}
+{% if month in fish.closed.months %}
+<span class="badge badge--ban">금어기</span>
+{% else %}
+<span class="badge badge--ok">포획 가능</span>
+{% endif %}
+{% endmacro %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% from "macros.html" import ad_slot, crumbs %}
+{% block content %}
+<div class="wrap wrap--narrow">
+  {{ crumbs([('홈', '/'), ('물때 읽는 법', None)]) }}
+  <h1 class="page-title">물때 읽는 법 — 사리·조금과 만조·간조</h1>
+  <p class="page-desc">물때는 음력 날짜에 따라 반복되는 조수 간만의 주기입니다. 1~15물이 한 번 돌고 다시 반복되며,
+  1물과 15물이 사리(대조), 7~8물이 조금(소조)입니다.</p>
+
+  <h2 style="font-size:1.2rem;margin:24px 0 10px">1. 물때 번호와 사리·조금</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>물때</th><th>음력</th><th>구분</th><th>특징</th></tr></thead>
+      <tbody>
+        <tr><td>1물</td><td>1일·16일</td><td>사리</td><td>물이 가장 크게 든다. 조류가 세고 갯바위·방조제 고립 위험이 크다.</td></tr>
+        <tr><td>2물</td><td>2일·17일</td><td>사리</td><td>여전히 큰 물. 밤낚시 입질이 좋은 구간.</td></tr>
+        <tr><td>3~5물</td><td>3~5일·18~20일</td><td>중물</td><td>조류가 적당히 흐른다. 낚시하기 가장 무난.</td></tr>
+        <tr><td>6~9물</td><td>6~9일·21~24일</td><td>조금</td><td>물이 적게 움직인다. 수심 있는 포인트나 선상이 유리.</td></tr>
+        <tr><td>10~14물</td><td>10~14일·25~29일</td><td>중물</td><td>다시 물이 커지며 사리로 넘어간다.</td></tr>
+        <tr><td>15물</td><td>15일·30일</td><td>사리</td><td>보름·그믐. 1물과 같은 큰 물.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 style="font-size:1.2rem;margin:24px 0 10px">2. 사리와 조금은 왜 생기나</h2>
+  <p>달과 태양이 같은 방향(삭, 음력 1일)이나 반대 방향(망, 음력 15일)에 놓이면 두 힘이 겹쳐 조차가 커집니다.
+  이것이 <strong>사리</strong>입니다. 반대로 달과 태양이 직각(음력 7~8일, 22~23일)이면 힘이 서로 상쇄되어
+  <strong>조금</strong>이 됩니다. 실제 바다에서는 해안 지형과 수심 때문에 사리·조금이 하루 이틀 늦게 나타나기도 합니다.</p>
+
+  <h2 style="font-size:1.2rem;margin:24px 0 10px">3. 만조·간조 시각은 어떻게 계산하나</h2>
+  <p>조석은 달과 태양의 인력으로 생기는 파동입니다. 이 사이트는 <strong>달의 남중 시각</strong>을 천문 계산으로 구하고,
+  관측소마다 축적된 <strong>조화상수(M2·S2·K1·O1)</strong>로 조위를 합성해 만조·간조 시각과 조차를 계산합니다.
+  M2(달 반일주조)와 S2(태양 반일주조)의 위상차가 사리·조금 주기를 만들고, K1·O1(일주조)이 하루 두 고조의 크기를 다르게 만듭니다.</p>
+  <div class="notice" style="margin:14px 0">
+    <strong>정확도 안내</strong> — 서해 6개 지점은 공표 조화상수를 사용하고, 나머지 지점은 인접 관측소 값으로 유추했습니다.
+    시각 오차가 최대 ±30분 날 수 있습니다. 갯바위 고립, 갯벌 입수처럼 안전이 걸린 판단은
+    <a href="https://www.khoa.go.kr/" rel="nofollow noopener" target="_blank">국립해양조사원 조석예보</a>를 기준으로 하세요.
+  </div>
+
+  {{ ad_slot('guide-tide-mid', '본문 중간 광고') }}
+
+  <h2 style="font-size:1.2rem;margin:24px 0 10px">4. 동해는 왜 물때가 약한가</h2>
+  <p>동해안은 조차가 20~40cm로 서해(최대 9m)에 비해 매우 작습니다. 포항 구룡포 앞바다처럼 무조점(조석 진폭이 0이 되는 곳)이
+  가까운 곳은 조차가 20cm 안팎입니다. 동해에서는 물때보다 <strong>파고·너울·수온</strong>이 출조 판단에 더 중요합니다.</p>
+
+  <h2 style="font-size:1.2rem;margin:24px 0 10px">5. 물때별 공략 요약</h2>
+  <div class="grid grid--3">
+    <div class="card"><h3>사리</h3><p>조류가 세다. 갯바위는 물이 들어오는 창조 시간에 집중하고, 봉돌을 1~2단 무겁게. 갯벌·방조제 고립 주의.</p></div>
+    <div class="card"><h3>중물</h3><p>가장 무난한 구간. 감성돔·우럭 모두 기대할 수 있고 원거리·근거리 모두 공략 가능.</p></div>
+    <div class="card"><h3>조금</h3><p>조류가 약해 어렵다. 수심 있는 포인트, 선상, 야간 낚시로 방향 전환. 채비는 가볍게.</p></div>
+  </div>
+
+  <p style="margin-top:22px"><a class="btn" href="{{ '/tide/'|u }}">관측소별 물때 계산기 →</a></p>
+
+  {{ ad_slot('guide-tide-bottom', '하단 광고') }}
+</div>
+{% endblock %}

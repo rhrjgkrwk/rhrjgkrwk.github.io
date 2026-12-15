@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% from "macros.html" import ad_slot, crumbs %}
+{% block content %}
+<div class="wrap">
+  {{ crumbs([('홈', '/'), ('물때 계산기', None)]) }}
+  <h1 class="page-title">물때 계산기 — 관측소별 만조·간조 시각</h1>
+  <p class="page-desc">관측소와 날짜를 고르면 만조·간조 시각, 조위, 조차와 물때를 보여줍니다.
+  전국 22개 조석 관측소를 기준으로 앞으로 90일치를 계산해 두었습니다.</p>
+
+  <form id="tide-form" class="card" style="margin-bottom:18px">
+    <div class="form-row">
+      <div class="field">
+        <label for="station">조석 관측소</label>
+        <select id="station" name="station">
+          {% for s in stations %}
+          <option value="{{ s.slug }}"{% if s.slug == default_station.slug %} selected{% endif %}>{{ s.name }} ({{ region_name[s.region] }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="date">날짜</label>
+        <select id="date" name="date">
+          <option value="">불러오는 중…</option>
+        </select>
+      </div>
+    </div>
+    <p class="meta" id="tide-status" style="margin:0;color:#47606f;font-size:.85rem"></p>
+  </form>
+
+  <div class="tide-box" id="tide-result" style="margin-bottom:20px">
+    <h2 id="tide-title" style="margin:0 0 4px;font-size:1.15rem">{{ default_station.name }} · {{ ko_date(today_iso) }} 물때 {{ today_row.name }}</h2>
+    <p id="tide-sub" style="margin:0 0 14px;color:#47606f;font-size:.88rem">
+      {{ today_row.phase_label }} · 조차 약 {{ default_rows[0][4]|round|int }}cm
+    </p>
+    <ul class="tide-events" id="tide-events">
+      {% for e in default_rows[0][5] %}
+      <li class="{{ 'high' if e[0] == 'H' else 'low' }}">
+        <div class="k">{{ '만조' if e[0] == 'H' else '간조' }}</div>
+        <div class="t">{{ e[1] }}</div>
+        <div class="h">조위 {{ e[2]|height_text }}</div>
+      </li>
+      {% endfor %}
+    </ul>
+    <svg class="tide-chart" id="tide-chart" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="오늘의 조위 곡선"></svg>
+  </div>
+
+  {{ ad_slot('tide-mid', '계산기 아래 광고') }}
+
+  <h2 style="font-size:1.2rem;margin:26px 0 12px">{{ default_station.name }} 앞으로 10일</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>날짜</th><th>물때</th><th>구분</th><th>만조</th><th>간조</th><th class="num">조차</th></tr></thead>
+      <tbody>
+        {% for row in default_rows %}
+        <tr>
+          <td><a href="{{ ('/tide/' ~ default_station.slug ~ '/')|u }}">{{ row[0] }}</a></td>
+          <td>{{ row[2] }}</td>
+          <td>{{ row[3] }}</td>
+          <td class="tide-high">
+            {% for e in row[5] if e[0] == 'H' %}{{ e[1] }}{% if not loop.last %} · {% endif %}{% endfor %}
+          </td>
+          <td class="tide-low">
+            {% for e in row[5] if e[0] == 'L' %}{{ e[1] }}{% if not loop.last %} · {% endif %}{% endfor %}
+          </td>
+          <td class="num">{{ row[4]|round|int }}cm</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="notice" style="margin-top:20px">
+    <strong>계산 기준</strong> — 만조·간조 시각은 달의 남중 시각과 관측소별 조화상수(M2·S2·K1·O1)로 계산한 예측값입니다.
+    국립해양조사원 공식 조석예보와 최대 ±30분 차이가 날 수 있으니, 안전이 걸린 판단은 공식 예보를 확인하세요.
+    <a href="{{ '/guide/tide/'|u }}">물때 읽는 법 보기 →</a>
+  </div>
+
+  <h2 style="font-size:1.2rem;margin:28px 0 12px">관측소별 물때표</h2>
+  <div class="grid grid--4">
+    {% for s in stations %}
+    <a class="card" href="{{ ('/tide/' ~ s.slug ~ '/')|u }}" style="text-decoration:none">
+      <h3>{{ s.name }}</h3>
+      <div class="meta">{{ region_name[s.region] }} · {{ points|selectattr('station','equalto',s.slug)|list|length }}개 포인트</div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
