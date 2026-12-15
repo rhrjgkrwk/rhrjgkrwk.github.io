@@ -50,6 +50,11 @@ def main() -> int:
         return 2
 
     pages = sorted(SITE.rglob("*.html"))
+    # 사이트 페이지가 아닌 정적 통과 파일(static/ → 빌드 시 site/ 루트로 복사되는
+    # 검색엔진 소유확인 google*.html 등)은 title·canonical·h1 검사 대상에서 뺀다.
+    STATIC_DIR = ROOT / "static"
+    passthrough = {p.name for p in STATIC_DIR.glob("*.html")} if STATIC_DIR.is_dir() else set()
+    pages = [p for p in pages if not (p.parent == SITE and p.name in passthrough)]
     for path in pages:
         rel = "/" + str(path.relative_to(SITE)).replace("index.html", "")
         checked += 1
