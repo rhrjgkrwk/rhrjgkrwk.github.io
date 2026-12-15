@@ -238,6 +238,24 @@ table.data td.num-strong { font-weight: 800; }
 }
 .affiliate-note { font-size: .74rem; color: var(--ink-3); margin: 10px 0 0; line-height: 1.5; }
 
+/* ---------------------------------------------------------- 유료 상품 안내 배너 */
+.promo {
+  margin: 22px 0; padding: 13px 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--accent-soft), #fff 64%);
+}
+.promo-line { margin: 0; font-size: .86rem; line-height: 1.65; color: var(--ink-2); }
+.promo-line b { color: var(--ink); }
+.promo-line a { font-weight: 800; color: var(--accent); }
+.promo-tag {
+  display: inline-block; margin-right: 7px; padding: 1px 7px;
+  font-size: .68rem; font-weight: 800; letter-spacing: -.01em;
+  color: var(--accent); background: #fff;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, #fff); border-radius: 6px;
+}
+
 .pick-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
 @media (min-width: 700px) { .pick-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .pick {

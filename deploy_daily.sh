@@ -74,9 +74,21 @@ git reset -q --hard origin/main
 find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
 cp -a "$REPO_DIR/site/." .
 
+# 5-0) 정적 파일 보존 — 미러가 루트를 비우므로 build.py 가 site/ 에 복사한 static/ 파일
+#      (Google Search Console 소유확인 google*.html 등)을 배포 트리 루트에 다시 넣는다.
+if [ -d "$REPO_DIR/static" ]; then
+  cp -a "$REPO_DIR/static/." .
+  echo "정적 파일 복사: $(cd "$REPO_DIR/static" && ls -1 | tr '\n' ' ')"
+fi
+
 # 5-1) 웹툴 12종(무료 계산기) 병합 — 위 미러에서 지워지므로 source 브랜치의 webtools/에서
 #      폴더·sitemap·전 페이지 하단 내비를 다시 넣고 검증한다. 실패하면 푸시하지 않고 중단(이전 배포 유지).
 python3 "$REPO_DIR/scripts/merge_webtools.py" --site "$PAGES_DIR" --webtools "$REPO_DIR/webtools"
+
+# 5-2) 무료 웹툴의 유료 상품 안내 배너 재주입 — 링크·가격·문구는 webtools/product-links.json 하나로
+#      관리한다(크몽 #921924 승인 시 설정만 고치면 반영). 마커가 없거나 활성 링크가 빠지면 여기서 중단.
+python3 "$REPO_DIR/scripts/inject_product_promo.py" \
+  --site "$PAGES_DIR" --config "$REPO_DIR/webtools/product-links.json"
 
 git add -A
 if git diff --staged --quiet; then
@@ -101,6 +113,7 @@ done
 
 fail=0
 for path in / /ads.txt /tide/ /fish/ /points/ /rig/ /sitemap.xml /robots.txt /movieapp/ \
+            /google7f6caaadf60c0fe1.html \
             /shared/tool.css /shared/webtools-nav.css \
             /pace-calc/ /jeonse-calc/ /salary-calc/ /dev-tools/ /loan-calc/ /health-calc/ /qr-gen/ \
             /compound-interest/ /mortgage-payoff/ /freelance-rate/ /image-tools/ /ai-stack/; do
@@ -119,6 +132,38 @@ esac
 coupang_hit=$(curl -s "$SITE/points/" | grep -c 'AF8739977' || true)
 echo "  /points/ 쿠팡파트너스 추적 ID → ${coupang_hit}건"
 [ "$coupang_hit" -ge 1 ] || { echo "  !! /points/ 에 쿠팡파트너스 ID가 없습니다"; fail=1; }
+
+# Google Search Console 소유확인 파일 — 200 + 토큰 본문이 그대로 서빙되어야 함
+# (static/ → build.py site/ → main 루트 미러 경로가 끊기면 소유권 확인이 해제되므로 매일 확인한다)
+site_verif=$(curl -s "$SITE/google7f6caaadf60c0fe1.html" || true)
+echo "  google7f6caaadf60c0fe1.html → ${site_verif}"
+case "$site_verif" in
+  *"google-site-verification: google7f6caaadf60c0fe1.html"*) ;;
+  *) echo "  !! Google 소유확인 파일 본문이 다릅니다(404 또는 내용 불일치) — static/ 배포 상태 확인"; fail=1 ;;
+esac
+
+# 무료 웹툴의 유료 상품 배너: product-links.json 의 활성 링크가 라이브 페이지에 실제로 노출되는지
+# (01상품 링크가 배포 미러·내비 재주입 과정에서 통째로 날아가는 회귀를 매일 판별)
+mapfile -t PROMO_CHECKS < <(python3 -c '
+import json, sys
+cfg = json.load(open(sys.argv[1], encoding="utf-8"))
+for slug, entries in cfg["pages"].items():
+    for e in entries:
+        for o in cfg["products"][e["product"]].get("offers", []):
+            if o.get("url"):
+                print(slug + "\t" + o["url"].split("//", 1)[-1])
+' "$REPO_DIR/webtools/product-links.json")
+if [ "${#PROMO_CHECKS[@]}" -eq 0 ]; then
+  echo "  !! 상품 링크 설정을 읽지 못했습니다"; fail=1
+fi
+for pair in ${PROMO_CHECKS[@]+"${PROMO_CHECKS[@]}"}; do
+  slug=${pair%%$'\t'*}
+  frag=${pair##*$'\t'}
+  case "$(curl -s "$SITE/$slug/" || true)" in
+    *"$frag"*) echo "  /$slug/ 상품 배너 → 정상" ;;
+    *) echo "  !! /$slug/ 에 유료 상품 링크($frag)가 없습니다"; fail=1 ;;
+  esac
+done
 
 # /rig/ 계산기 아래 '추천 채비 한 번에 준비하기' 제휴 카드 출력 검사
 rig_html=$(curl -s "$SITE/rig/" || true)

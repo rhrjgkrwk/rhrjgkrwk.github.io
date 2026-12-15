@@ -1,0 +1,58 @@
+{
+  "_note": "무료 웹툴의 유료 상품 안내 배너 단일 관리 파일. 페이지 HTML의 <!-- PROD-PROMO:<slug> --> 자리에 scripts/inject_product_promo.py 가 배너를 주입한다(마커 위치는 손대지 않는다). 상품 링크·가격·문구는 여기서만 고치고 스크립트를 다시 실행하면 webtools/ 원본과 배포본(main)이 함께 갱신된다.",
+  "_kmong": "크몽 #921924 는 심사 중이다. 승인되면 products['housing-planner-pack'].offers 배열에 {channel:'kmong', label:'크몽 19,000원', url:'<승인 후 실제 URL>'} 을 추가하고 inject_product_promo.py 를 재실행하면 jeonse-calc·loan-calc 배너에 크몽 링크가 함께 붙는다.",
+  "updated": "2026-12-15",
+  "products": {
+    "housing-planner-pack": {
+      "badge": "📗 엑셀 시뮬레이터",
+      "title": "2026~2028 내 집 마련 자금계획 & 스트레스 DSR 엑셀 — 검증 수식 139개",
+      "offers": [
+        {
+          "channel": "gumroad",
+          "label": "Gumroad $14",
+          "url": "https://7116480952345.gumroad.com/l/housing-planner-pack"
+        }
+      ],
+      "pending": [
+        {
+          "channel": "kmong",
+          "gig_id": "921924",
+          "label": "크몽 19,000원",
+          "status": "심사 중"
+        }
+      ]
+    },
+    "legacy-mcp-kit": {
+      "badge": "🧰 MCP 키트",
+      "title": "Java 1.7·Oracle PL/SQL Legacy MCP Kit — 도구 8종 + CLAUDE.md 룰북 + 프롬프트 20선",
+      "offers": [
+        {
+          "channel": "gumroad",
+          "label": "Gumroad $29",
+          "url": "https://7116480952345.gumroad.com/l/legacy-mcp-kit"
+        }
+      ],
+      "pending": []
+    }
+  },
+  "pages": {
+    "jeonse-calc": [
+      {
+        "product": "housing-planner-pack",
+        "lead": "이 계산을 3년 계획으로"
+      }
+    ],
+    "loan-calc": [
+      {
+        "product": "housing-planner-pack",
+        "lead": "같은 금리를 내 소득 한도까지"
+      }
+    ],
+    "dev-tools": [
+      {
+        "product": "legacy-mcp-kit",
+        "lead": "AI가 레거시 빌드를 깨지 않게"
+      }
+    ]
+  }
+}

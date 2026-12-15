@@ -32,6 +32,7 @@ DATA = ROOT / "data"
 SITE = ROOT / "site"
 TPL = ROOT / "templates"
 ASSETS = ROOT / "assets"
+STATIC = ROOT / "static"   # 빌드가 지우지 않는 정적 파일(검색엔진 소유확인 파일 등)
 
 sys.path.insert(0, str(ROOT / "tools"))
 import tide as tide_mod  # noqa: E402
@@ -704,6 +705,15 @@ def main() -> int:
         print("  · AdSense 클라이언트 ID 없음 — 광고 자리는 안내 박스로 표시")
     if not COUPANG_ID:
         print("  · 쿠팡파트너스 ID 없음 — 장비 카드는 체크리스트로만 표시")
+
+    # ----------------------------------------------------------- 정적 파일(소유확인·광고 인증 등)
+    # build.py 가 site/ 를 통째로 지우고 다시 만들기 때문에, static/ 아래 파일(예: Google
+    # Search Console 소유확인 google*.html)이 다음 05:10 배포에서 사라지지 않도록 매 빌드 끝에 복사한다.
+    if STATIC.is_dir():
+        shutil.copytree(STATIC, SITE, dirs_exist_ok=True)
+        for f in sorted(STATIC.iterdir()):
+            if f.is_file():
+                print(f"  · 정적 파일 배포: /{f.name}")
 
     (SITE / "build-info.json").write_text(
         json.dumps(

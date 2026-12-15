@@ -59,6 +59,27 @@ python3 projects/badahanip-web/scripts/merge_webtools.py \
 - 쿠팡 파트너스 `AF8739977` — 한국어 7종만(정적 제휴 링크 `subid=webtools-{slug}` + 대가성 문구). 영어 5종은 미사용.
 - `ads.txt` 는 바다한입 빌드가 생성하며 `google.com, pub-9274941720298569, DIRECT, ...` 포함(배포 검증 단계에서 확인).
 
+## 유료 상품 안내 배너 (2026-12-15)
+
+무료 툴 결과 아래에 관련 유료 상품 1줄 CTA를 둡니다. 링크·가격·문구는 **`webtools/product-links.json` 한 파일**에서 관리합니다.
+
+| 페이지 | 상품 | 링크 |
+|---|---|---|
+| `/jeonse-calc/` · `/loan-calc/` (결과 카드 아래) | 2026~2028 내 집 마련 자금계획 & 스트레스 DSR 엑셀(검증 수식 139개) | Gumroad $14 |
+| `/dev-tools/` (툴 탭 아래) | Java 1.7·Oracle PL/SQL Legacy MCP Kit(도구 8종+룰북+프롬프트 20선) | Gumroad $29 |
+
+- 배너 위치는 페이지 HTML의 `<!-- PROD-PROMO:<slug> -->` 마커입니다. 그 자리는 손대지 않습니다.
+- 문구·가격·링크를 바꾼 뒤 `python3 scripts/inject_product_promo.py --site webtools` 를 실행하면 원본 HTML이 갱신됩니다.
+  `deploy_daily.sh` 5-2단계가 배포본에서 같은 스크립트를 다시 실행하므로, 설정만 고쳐도 다음 05:10 배포에 반영됩니다.
+- 크몽 #921924(19,000원)는 심사 중입니다. 승인되면 `products["housing-planner-pack"].offers` 에
+  `{"channel":"kmong","label":"크몽 19,000원","url":"<승인 후 URL>"}` 을 추가하고 스크립트를 재실행하면 배너에 크몽 링크가 함께 붙습니다.
+  배너 옆 주석(`<!-- 크몽 … 심사 중 -->`)이 그 자리를 알려 줍니다.
+
+## 정적 파일(`static/`)
+
+`static/` 아래 파일은 `build.py` 가 빌드 끝에 `site/` 로, `deploy_daily.sh` 5-0단계가 `main` 루트로 복사합니다.
+지금은 Google Search Console 소유확인 파일 `google7f6caaadf60c0fe1.html` 하나입니다(미러가 루트를 비울 때 함께 지워지지 않게 하는 장치).
+
 ## 원본을 고칠 때
 
 원본 프로젝트에서 고치고 QA 통과를 확인한 뒤 이 폴더로 다시 복사합니다.
