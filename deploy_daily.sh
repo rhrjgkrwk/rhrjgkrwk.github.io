@@ -142,6 +142,14 @@ case "$site_verif" in
   *) echo "  !! Google 소유확인 파일 본문이 다릅니다(404 또는 내용 불일치) — static/ 배포 상태 확인"; fail=1 ;;
 esac
 
+# 네이버 서치어드바이저 소유확인 — 루트 <head>에 naver-site-verification 메타가 있어야 함
+# (templates/base.html → build.py → main 루트 미러 경로가 끊기면 소유권이 해제되므로 매일 확인한다)
+naver_verif=$(curl -s "$SITE/" || true)
+case "$naver_verif" in
+  *'<meta name="naver-site-verification" content="10a129a83d83d644ad59e5c10fef90434b6fb3fb"'*) echo "  네이버 소유확인 메타 → 정상" ;;
+  *) echo "  !! 루트 <head>에 네이버 소유확인 메타가 없습니다 — templates/base.html 배포 상태 확인"; fail=1 ;;
+esac
+
 # 무료 웹툴의 유료 상품 배너: product-links.json 의 활성 링크가 라이브 페이지에 실제로 노출되는지
 # (상품 링크가 배포 미러·내비 재주입 과정에서 통째로 날아가는 회귀를 매일 판별)
 mapfile -t PROMO_CHECKS < <(python3 -c '
