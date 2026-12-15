@@ -80,7 +80,7 @@ def build_block(entries: list[dict], cfg: dict) -> tuple[str, list[str]]:
         lead = entry.get("lead") or ""
         links = " · ".join(
             f'<a href="{html.escape(o["url"], quote=True)}" target="_blank" '
-            f'rel="noopener sponsored">{html.escape(o["label"])} →</a>'
+            f'rel="noopener">{html.escape(o["label"])} →</a>'
             for o in offers
         )
         head = f'<b>{html.escape(lead)}</b> — ' if lead else ""
