@@ -69,8 +69,11 @@
     qsa('.gear-card .cta .p').forEach(function (note) { note.hidden = true; });
     qsa('[data-coupang]').forEach(function (node) {
       var kw = node.getAttribute('data-coupang');
-      var url = 'https://link.coupang.com/a/' + encodeURIComponent(aff.partnerId) +
-        '?keyword=' + encodeURIComponent(kw || '낚시채비');
+      // 쿠팡파트너스 랜딩 URL 형식. lptag에 추적 ID를 넣으면 도착 페이지에서 24시간 제휴 쿠키(trac_lptag)가 설정된다.
+      // (link.coupang.com/a/… 는 파트너스 대시보드가 발급한 링크별 코드용이라 추적 ID를 넣어 만든 주소는 추적되지 않는다.)
+      var url = 'https://link.coupang.com/re/AFFSDP?lptag=' + encodeURIComponent(aff.partnerId) +
+        '&subid=badahanip-web';
+      node.setAttribute('data-coupang-keyword', kw || '낚시채비');
       node.setAttribute('href', url);
       node.setAttribute('target', '_blank');
       node.setAttribute('rel', 'nofollow sponsored noopener');
