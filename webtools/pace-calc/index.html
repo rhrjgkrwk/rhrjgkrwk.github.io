@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>러닝 페이스 계산기 2026 — 10km·마라톤 기록↔페이스 변환, km 스플릿표</title>
+<meta name="description" content="목표 기록과 페이스(분/km)를 서로 바꾸고 km별 스플릿표·5K·10K·하프·풀 예상 기록을 한 번에 계산합니다. 훈련 존 페이스, 칼로리, 러닝화 교체 주기까지 무료로 확인하세요.">
+<meta name="keywords" content="러닝 페이스 계산기, 마라톤 페이스, 10km 페이스, 스플릿 계산, 서브3, 서브4, 하프 마라톤 기록, 러닝화 교체주기">
+<link rel="canonical" href="https://rhrjgkrwk.github.io/pace-calc/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="계산연구소">
+<meta property="og:title" content="러닝 페이스 계산기 — 10km·마라톤 기록↔페이스, km 스플릿표">
+<meta property="og:description" content="목표 기록을 넣으면 페이스와 km별 스플릿, 5K·10K·하프·풀 예상 기록이 바로 나옵니다. 훈련 존 페이스와 러닝화 교체 주기도 함께.">
+<meta property="og:url" content="https://rhrjgkrwk.github.io/pace-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://rhrjgkrwk.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="러닝 페이스 계산기 — 10km·마라톤 기록↔페이스">
+<meta name="twitter:description" content="목표 기록↔페이스 변환, km 스플릿표, 훈련 존 페이스, 러닝화 교체 주기까지 한 화면에서.">
+<meta name="twitter:image" content="https://rhrjgkrwk.github.io/assets/img/og.png">
+<meta name="google-adsense-account" content="ca-pub-9274941720298569">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9274941720298569" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f33'/%3E%3Cpath d='M6 24l7-9 5 5 8-11' stroke='%237fe0e8' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shared/tool.css">
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"WebApplication","name":"러닝 페이스 계산기","url":"https://rhrjgkrwk.github.io/pace-calc/","applicationCategory":"HealthApplication","operatingSystem":"Any","inLanguage":"ko-KR","isAccessibleForFree":true,"description":"목표 기록과 페이스를 상호 변환하고 km별 스플릿, 거리별 예상 기록, 훈련 존 페이스를 계산하는 무료 웹 계산기.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"계산연구소"}},
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"10km 45분은 몇 분 페이스인가요?","acceptedAnswer":{"@type":"Answer","text":"10km를 45분에 달리면 1km당 4분 30초(4'30\") 페이스입니다. 45분을 10km로 나누면 km당 270초가 나옵니다. 시속으로는 13.3km/h입니다."}},
+{"@type":"Question","name":"하프마라톤 1시간 30분은 풀마라톤에서 몇 시간이 될까요?","acceptedAnswer":{"@type":"Answer","text":"리겔 공식(지수 1.06)으로 환산하면 약 3시간 7분입니다. 실제 기록은 주행 거리 적응, 보급, 코스 고저차에 따라 달라지므로 첫 풀마라톤은 환산 기록보다 5~10분 여유를 두는 편이 안전합니다."}},
+{"@type":"Question","name":"스플릿은 균등하게 나누는 게 좋은가요?","acceptedAnswer":{"@type":"Answer","text":"초보자는 균등 페이스가 가장 안전합니다. 후반에 빨라지는 네거티브 스플릿은 여유가 있을 때 시도하고, 출발 5km를 목표 페이스보다 5~10초 늦게 들어가는 방식이 후반 처짐을 줄입니다."}},
+{"@type":"Question","name":"러닝화는 몇 km마다 교체해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"일반적으로 500~800km입니다. 쿠션이나 아웃솔 마모, 같은 신발에서 반복되는 무릎·정강이 통증이 나타나면 거리와 관계없이 교체 시점으로 보는 것이 좋습니다."}},
+{"@type":"Question","name":"계산 결과가 실제 기록과 다른 이유는?","acceptedAnswer":{"@type":"Answer","text":"균등 페이스와 공식 환산은 코스 고저차, 기온·습도, 바람, 보급, 개인의 지구력 차이를 반영하지 않습니다. 같은 조건에서의 목표 설정용으로 쓰고, 실전 기록은 ±수 분 차이가 날 수 있습니다."}}]}
+]
+</script>
+</head>
+<body data-accent="pace">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">계산연구소 <small>무료 웹 계산기</small></a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="../pace-calc/" class="is-active" aria-current="page">페이스</a>
+      <a href="../jeonse-calc/">전세·월세</a>
+      <a href="../salary-calc/">연봉 실수령</a>
+      <a href="../dev-tools/">개발자 툴</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge-top">🏃 러닝 · 2026 기준 계산식</span>
+      <h1>목표 기록 <strong>↔ 페이스</strong><br>km 스플릿까지 한 번에</h1>
+      <p>10km 45분, 하프 1시간 30분, 서브3. 목표 기록을 넣으면 km당 페이스와 구간 스플릿표, 다른 거리 예상 기록이 즉시 나옵니다.</p>
+      <ul class="hero-facts">
+        <li>기록 ↔ 페이스 양방향</li>
+        <li>km별 스플릿표</li>
+        <li>훈련 존 페이스 6단계</li>
+        <li>칼로리·러닝화 교체 주기</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" data-ad="pace-top" aria-label="광고">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block;width:100%"></ins>
+      <span class="ad-note"><small>광고 영역 · Google AdSense 승인 후 자동 표시됩니다</small></span>
+    </div>
+
+    <section class="section">
+      <div class="grid grid--2">
+        <div class="card">
+          <div class="segmented" role="group" aria-label="계산 방향">
+            <button type="button" id="mode-goal" aria-pressed="true">목표 기록 → 페이스</button>
+            <button type="button" id="mode-pace" aria-pressed="false">페이스 → 기록</button>
+          </div>
+
+          <div class="field" style="margin-top:16px">
+            <label for="dist-select">거리</label>
+            <select id="dist-select" class="input">
+              <option value="10">10km</option>
+              <option value="5">5km</option>
+              <option value="21.0975">하프 마라톤 (21.0975km)</option>
+              <option value="42.195">풀 마라톤 (42.195km)</option>
+              <option value="custom">직접 입력</option>
+            </select>
+          </div>
+
+          <div class="field" id="dist-custom-wrap" hidden>
+            <label for="dist-custom">거리 직접 입력</label>
+            <div class="input-unit">
+              <input id="dist-custom" class="input" type="text" inputmode="decimal" placeholder="예: 15" autocomplete="off">
+              <span class="unit">km</span>
+            </div>
+            <span class="hint">소수점 입력 가능 (예: 21.0975)</span>
+          </div>
+
+          <div class="field" id="goal-field">
+            <label for="goal-input">목표 기록</label>
+            <div class="input-unit">
+              <input id="goal-input" class="input" type="text" inputmode="numeric" value="45:00" placeholder="45:00 또는 3:30:00" autocomplete="off">
+              <span class="unit" id="goal-unit">h:m:s</span>
+            </div>
+            <span class="hint">10km 45분은 <code>45:00</code>, 풀 3시간 30분은 <code>3:30:00</code>처럼 입력합니다.</span>
+          </div>
+
+          <div class="field" id="pace-field" hidden>
+            <label for="pace-input">1km 페이스</label>
+            <div class="input-unit">
+              <input id="pace-input" class="input" type="text" inputmode="numeric" value="4:30" placeholder="4:30" autocomplete="off">
+              <span class="unit">분:초</span>
+            </div>
+            <span class="hint">1km를 몇 분 몇 초에 달릴지 입력합니다.</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="weight">체중 (칼로리 계산)</label>
+              <div class="input-unit">
+                <input id="weight" class="input" type="text" inputmode="decimal" value="68" autocomplete="off">
+                <span class="unit">kg</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="split-gap-select">스플릿 단위</label>
+              <select id="split-gap-select" class="input">
+                <option value="1">1km마다</option>
+                <option value="5">5km마다</option>
+              </select>
+            </div>
+          </div>
+          <p id="input-note" class="hint" role="status" style="margin-top:10px"></p>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <div class="result-head">
+            <h2>계산 결과</h2>
+            <span class="note" id="result-note">균등 페이스 기준</span>
+          </div>
+          <p class="big-number"><span class="v" id="out-pace">4'30"</span><span class="u">/km</span></p>
+          <p class="sub-number" id="out-sub">10km를 45:00에 완주하는 페이스 · 시속 13.3km/h</p>
+
+          <ul class="stat-grid">
+            <li class="stat"><dl><dt>5km</dt><dd id="out-5k">22:30</dd></dl></li>
+            <li class="stat"><dl><dt>10km</dt><dd id="out-10k">45:00</dd></dl></li>
+            <li class="stat"><dl><dt>하프</dt><dd id="out-half">1:34:56</dd></dl></li>
+            <li class="stat"><dl><dt>풀</dt><dd id="out-full">3:09:53</dd></dl></li>
+          </ul>
+          <div class="btn-row" style="margin-top:14px">
+            <button type="button" class="btn btn--ghost" id="copy-btn">결과 복사</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>구간 스플릿표</h2>
+      <p class="section-lead">같은 페이스로 달렸을 때 각 구간을 통과하는 시각입니다. 손목에 적어 두거나 페이스 메이커용으로 쓰세요.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>구간</th><th>구간 기록</th><th>누적 시간</th><th>페이스</th></tr>
+          </thead>
+          <tbody id="split-body"></tbody>
+        </table>
+      </div>
+      <p class="affiliate-note" id="split-note">스플릿은 균등 페이스 기준이며 초 단위 반올림으로 실제 합계와 1초 내 차이가 날 수 있습니다.</p>
+    </section>
+
+    <div class="ad-slot" data-ad="pace-mid" aria-label="광고">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block;width:100%"></ins>
+      <span class="ad-note"><small>광고 영역 · Google AdSense 승인 후 자동 표시됩니다</small></span>
+    </div>
+
+    <section class="section">
+      <h2>훈련 존 페이스</h2>
+      <p class="section-lead">목표 페이스를 기준으로 한 훈련 강도별 페이스 범위입니다. 이지런은 전체 주행 거리의 70~80%를 차지해야 합니다.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>존</th><th>페이스 범위</th><th>용도</th></tr>
+          </thead>
+          <tbody id="zone-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid grid--2">
+        <div class="card">
+          <h2 style="font-size:1rem">🔥 이 거리 소모 칼로리</h2>
+          <p class="big-number" style="margin-top:8px"><span class="v" id="cal-out">700</span><span class="u">kcal</span></p>
+          <p class="sub-number" id="cal-sub">체중 68kg × 10km · 1.036kcal/kg/km 근사</p>
+          <p class="affiliate-note">실제 소모량은 심박, 지형, 기온에 따라 ±20% 차이가 납니다. 보급 계획용 참고값입니다.</p>
+        </div>
+        <div class="card">
+          <h2 style="font-size:1rem">👟 러닝화 교체 주기</h2>
+          <div class="field-row" style="margin-top:10px">
+            <div class="field">
+              <label for="shoe-weekly">주당 주행 거리</label>
+              <div class="input-unit">
+                <input id="shoe-weekly" class="input" type="text" inputmode="numeric" value="35" autocomplete="off">
+                <span class="unit">km</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="shoe-used">지금까지 신은 거리</label>
+              <div class="input-unit">
+                <input id="shoe-used" class="input" type="text" inputmode="numeric" value="300" autocomplete="off">
+                <span class="unit">km</span>
+              </div>
+            </div>
+          </div>
+          <ul class="bars" style="margin-top:6px">
+            <li>
+              <div class="row"><span>수명 600km 기준 사용률</span><b id="shoe-pct">50%</b></div>
+              <div class="track"><div class="fill" id="shoe-bar" style="width:50%"></div></div>
+            </li>
+          </ul>
+          <ul class="kv-list" style="margin-top:12px">
+            <li><span>남은 주행 가능 거리</span><span id="shoe-remain">300km</span></li>
+            <li><span>교체까지</span><span id="shoe-weeks">8.6주 (약 2개월)</span></li>
+            <li><span>교체 시점</span><span id="shoe-date">–</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>🎒 러닝 준비물 최저가</h2>
+      <p class="section-lead">기록 단축에 실제로 영향을 주는 순서대로 골랐습니다. 가격·재고는 쿠팡에서 확인하세요.</p>
+      <div class="pick-grid">
+        <div class="pick">
+          <span class="tag">데일리 트레이닝</span>
+          <h3>쿠션이 살아있는 데일리 러닝화</h3>
+          <p class="meta">주 30km 이상이면 6~9개월마다 교체가 필요합니다. 세일 주기에 맞춰 2켤레를 번갈아 신으면 수명이 더 늘어납니다.</p>
+          <a class="btn" href="https://link.coupang.com/re/AFFSDP?lptag=AF8739977&amp;subid=webtools-pace-calc-shoes" data-coupang data-subid="webtools-pace-calc-shoes" target="_blank" rel="nofollow sponsored noopener">러닝화 최저가 보기 →</a>
+        </div>
+        <div class="pick">
+          <span class="tag">페이스 관리</span>
+          <h3>GPS 러닝 워치 (가민·코로스)</h3>
+          <p class="meta">1km 오토랩과 실시간 페이스 알림이 있으면 트레드밀·한강 모두 목표 페이스 유지가 쉬워집니다.</p>
+          <a class="btn" href="https://link.coupang.com/re/AFFSDP?lptag=AF8739977&amp;subid=webtools-pace-calc-watch" data-coupang data-subid="webtools-pace-calc-watch" target="_blank" rel="nofollow sponsored noopener">GPS 워치 최저가 보기 →</a>
+        </div>
+        <div class="pick">
+          <span class="tag">하프·풀 필수</span>
+          <h3>에너지젤·전해질 보급</h3>
+          <p class="meta">90분 이상 달리면 30~45분마다 1개가 기준입니다. 위장이 예민하면 카페인 없는 제품으로 먼저 테스트하세요.</p>
+          <a class="btn" href="https://link.coupang.com/re/AFFSDP?lptag=AF8739977&amp;subid=webtools-pace-calc-gel" data-coupang data-subid="webtools-pace-calc-gel" target="_blank" rel="nofollow sponsored noopener">에너지젤 최저가 보기 →</a>
+        </div>
+      </div>
+      <p class="affiliate-note">이 페이지는 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격과 구매 조건은 쿠팡 판매 페이지 기준입니다.</p>
+    </section>
+
+    <section class="section">
+      <h2>페이스 계산, 이렇게 쓰세요</h2>
+      <div class="card prose">
+        <h3>1. 기록과 페이스는 같은 말입니다</h3>
+        <p>페이스는 1km를 달리는 데 걸리는 시간(분'초")이고, 기록은 그 페이스로 정해진 거리를 달린 총 시간입니다. 10km 45분은 45분 ÷ 10km = km당 4분 30초, 즉 4'30" 페이스입니다. 시속은 60 ÷ 4.5분 = 13.3km/h가 됩니다.</p>
+        <h3>2. 목표 기록은 최근 기록에서 출발합니다</h3>
+        <p>훈련 없이 세운 목표는 스플릿표만 예쁠 뿐 도움이 되지 않습니다. 최근 3개월 안의 5km·10km 기록을 넣고, 리겔 공식(지수 1.06)으로 환산된 하프·풀 기록을 확인해 목표를 정하세요. 환산값보다 2~3분 여유 있게 잡는 것이 첫 도전에 안전합니다.</p>
+        <h3>3. 전반 5km는 목표보다 늦게</h3>
+        <p>출발 직후의 들뜸은 대부분 후반 처짐으로 돌아옵니다. 전반 5km를 목표 페이스보다 5~10초 늦게 들어가고, 30km 이후 체력이 남아 있으면 자연스럽게 앞당기는 편이 최종 기록이 좋습니다.</p>
+        <h3>4. 이지런은 느리게, 충분히</h3>
+        <p>훈련 존 표의 '이지런'은 목표 페이스보다 km당 30~50초 느린 구간입니다. 이 구간을 빨리 달리면 정작 중요한 템포·인터벌에서 힘이 남지 않습니다. 주 4회 훈련이라면 3회는 이지런과 롱런으로 채우는 것이 기본형입니다.</p>
+        <p class="disclaimer">이 계산기는 균등 페이스와 공개된 환산 공식을 이용한 참고 도구입니다. 코스·날씨·컨디션에 따라 실제 기록은 달라지며, 부상이나 건강 상태에 대한 판단은 전문가와 상담하세요.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>자주 묻는 질문</h2>
+      <details class="faq" open>
+        <summary>10km 45분은 몇 분 페이스인가요?</summary>
+        <div class="a"><p>km당 <strong>4분 30초(4'30")</strong>입니다. 45분을 10km로 나누면 270초가 나오고, 시속으로는 13.3km/h입니다. 이 페이스를 유지하면 하프는 약 1시간 34분 56초, 풀은 약 3시간 17분이 됩니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>하프 1시간 30분이면 풀은 몇 시간인가요?</summary>
+        <div class="a"><p>리겔 공식으로는 약 <strong>3시간 7분</strong>입니다. 다만 하프까지의 지구력과 30km 이후 연료 대비는 별개 문제라, 첫 풀에서는 환산 기록에 5~10분을 더 잡는 것이 현실적입니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>스플릿은 균등하게 나누는 게 좋나요?</summary>
+        <div class="a"><p>초보자일수록 균등 페이스가 안전합니다. 후반에 빨라지는 네거티브 스플릿은 훈련량이 충분할 때 시도하세요. 이 계산기는 균등 페이스 기준 표를 보여주고, 실제 레이스에서는 전반을 5~10초 늦게 들어가는 것을 권합니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>러닝화는 몇 km마다 교체해야 하나요?</summary>
+        <div class="a"><p>일반적으로 <strong>500~800km</strong>입니다. 이 페이지는 600km를 기본값으로 계산합니다. 같은 신발에서 무릎·정강이 통증이 반복되면 거리와 상관없이 교체 시점으로 보세요.</p></div>
+      </details>
+      <details class="faq">
+        <summary>트레드밀에서는 페이스를 어떻게 맞추나요?</summary>
+        <div class="a"><p>트레드밀 속도는 km/h 단위이므로 4'30" 페이스는 13.3km/h입니다. 계산 결과의 시속 값을 그대로 쓰면 되고, 실내는 바람 저항이 없어 같은 속도가 야외보다 쉽게 느껴집니다. 경사를 1% 정도 주면 야외와 비슷해집니다.</p></div>
+      </details>
+    </section>
+
+    <section class="section">
+      <h2>다른 계산기</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="../jeonse-calc/"><b>전세 vs 월세 손익분기 계산기</b><span>대출이자·기회비용·세액공제까지 넣은 실월부담 비교</span></a>
+        <a class="tool-card" href="../salary-calc/"><b>2026 연봉 실수령액 계산기</b><span>4대보험·간이세액표 기준 월 실수령액과 퇴직금</span></a>
+        <a class="tool-card" href="../dev-tools/"><b>개발자 로컬 툴 4종</b><span>JSON↔Java, SQL 바인드, Cron 해석, JWT 디코더</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="links">
+      <a href="../index.html">계산연구소</a>
+      <a href="../jeonse-calc/">전세·월세</a>
+      <a href="../salary-calc/">연봉 실수령</a>
+      <a href="../dev-tools/">개발자 툴</a>
+    </div>
+    <p>계산 결과는 공개된 공식과 일반적인 훈련 이론을 바탕으로 한 참고값입니다. 의학적 조언이 아닙니다.</p>
+    <p>© 2026 계산연구소 · 문의: rhrjgkrwk@gmail.com</p>
+  </div>
+</footer>
+
+<script src="../shared/tool.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

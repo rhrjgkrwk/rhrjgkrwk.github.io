@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기초대사량 계산기 2026 — BMR·TDEE·탄단지·체지방률 한 번에</title>
+<meta name="description" content="키·체중·나이·활동량으로 기초대사량(BMR)과 활동대사량(TDEE)을 계산하고, 감량·유지·증량 목표에 맞는 하루 칼로리와 탄단지(g) 배분, 체지방률·제지방량까지 한 화면에서 확인하세요.">
+<meta name="keywords" content="기초대사량 계산기, TDEE 계산, 활동대사량, 탄단지 계산, 체지방률 계산, 다이어트 칼로리, 단백질 섭취량, BMR">
+<link rel="canonical" href="https://rhrjgkrwk.github.io/health-calc/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="계산연구소">
+<meta property="og:title" content="기초대사량·칼로리 계산기 — BMR·TDEE·탄단지·체지방률">
+<meta property="og:description" content="기초대사량과 활동대사량을 계산하고 감량·유지·증량 목표 칼로리, 탄단지 g, 체지방률과 목표 체중까지 한 번에 확인합니다.">
+<meta property="og:url" content="https://rhrjgkrwk.github.io/health-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://rhrjgkrwk.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="기초대사량·칼로리 계산기">
+<meta name="twitter:description" content="BMR·TDEE·탄단지·체지방률을 한 화면에서. 감량 목표 칼로리까지 계산합니다.">
+<meta name="twitter:image" content="https://rhrjgkrwk.github.io/assets/img/og.png">
+<meta name="google-adsense-account" content="ca-pub-9274941720298569">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9274941720298569" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f33'/%3E%3Ctext x='16' y='23' font-size='16' font-family='sans-serif' font-weight='bold' fill='%238fe3c8' text-anchor='middle'%3E kcal%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"WebApplication","name":"기초대사량·칼로리 계산기 (BMR·TDEE·탄단지)","url":"https://rhrjgkrwk.github.io/health-calc/","applicationCategory":"HealthApplication","operatingSystem":"Any","inLanguage":"ko-KR","isAccessibleForFree":true,"description":"키·체중·나이·활동량으로 기초대사량(BMR)과 활동대사량(TDEE)을 계산해 감량·유지·증량 목표 칼로리와 탄단지 배분, 체지방률·제지방량을 보여줍니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"계산연구소"}},
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"기초대사량(BMR)은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"가장 널리 쓰는 Mifflin-St Jeor 식은 남자 10×체중(kg)+6.25×키(cm)−5×나이+5, 여자 10×체중+6.25×키−5×나이−161입니다. 35세·178cm·78kg 남성이면 1,723kcal이고, 여기에 활동계수를 곱한 활동대사량(TDEE)이 하루 소비 열량입니다."}},
+{"@type":"Question","name":"살을 빼려면 하루에 몇 kcal를 먹어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"유지 칼로리(TDEE)에서 300~550kcal를 빼는 것이 일반적입니다. 체지방 1kg을 줄이는 데 약 7,700kcal가 필요하므로 하루 550kcal를 덜 먹으면 주 0.5kg씩 줄어듭니다. TDEE 2,368kcal인 남성이면 하루 1,818kcal가 목표가 됩니다. 1,200kcal(여성)·1,500kcal(남성) 아래로 내려가면 근손실과 대사 저하가 생기기 쉽습니다."}},
+{"@type":"Question","name":"단백질은 하루 몇 g을 먹어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"감량기에는 체중 1kg당 1.6~2.2g이 권장됩니다. 78kg이면 125~172g이고, 1,818kcal 기준으로 단백질 125g(499kcal), 지방 51g(455kcal), 탄수화물 216g(865kcal)이 균형점입니다. 다이어트 중 근손실을 막으려면 단백질을 체중당 2.0g까지 올리는 경우가 많습니다."}},
+{"@type":"Question","name":"체지방률은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"목둘레·허리둘레·(여성은 엉덩이둘레)를 넣으면 미 해군 둘레법으로 계산합니다. 178cm 남성 목 38cm·허리 86cm이면 약 17.2%이고, BMI로 추정하는 Deurenberg 식은 21.4%로 둘레법보다 높게 나옵니다. 정확한 값은 인바디 같은 체성분 측정이 낫고, 둘레법은 변화 추적용으로 쓰세요."}},
+{"@type":"Question","name":"활동계수는 어떤 걸 골라야 하나요?","acceptedAnswer":{"@type":"Answer","text":"거의 움직이지 않으면 1.2, 주 1~3회 운동은 1.375, 주 3~5회는 1.55, 주 6~7회는 1.725, 하루 두 번 훈련하거나 육체노동이면 1.9입니다. 운동을 주 3회 해도 나머지 시간을 대부분 앉아서 보낸다면 1.375가 현실적입니다. 2주간 체중 변화로 실제 TDEE를 역산해 보정하는 것이 가장 정확합니다."}}]}
+]
+</script>
+</head>
+<body data-accent="health">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./">계산연구소 <small>무료 웹 계산기</small></a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="../loan-calc/">대출 이자</a>
+      <a href="../health-calc/" class="is-active" aria-current="page">건강·칼로리</a>
+      <a href="../qr-gen/">QR 생성기</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge-top">🔥 건강 · 다이어트</span>
+      <h1>기초대사량 계산기<br><strong>BMR·TDEE·탄단지</strong>를 한 번에</h1>
+      <p>키·체중·나이·활동량으로 하루 소비 열량을 계산하고, 감량·유지·증량 목표에 맞는 칼로리와 단백질·지방·탄수화물 배분, 체지방률과 목표 체중까지 확인하세요.</p>
+      <ul class="hero-facts">
+        <li>Mifflin·Harris·Katch 비교</li>
+        <li>활동량 5단계 TDEE</li>
+        <li>탄단지 g 배분</li>
+        <li>체지방률·제지방량</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" data-ad="health-top" aria-label="광고">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block;width:100%"></ins>
+      <span class="ad-note"><small>광고 영역 · Google AdSense 승인 후 자동 표시됩니다</small></span>
+    </div>
+
+    <section class="section">
+      <div class="grid grid--2">
+        <div class="card">
+          <h2 style="font-size:1rem">신체 정보</h2>
+          <div class="field" style="margin-top:12px">
+            <span class="field-label">성별</span>
+            <div class="segmented" id="sex-seg" role="group" aria-label="성별 선택">
+              <button type="button" data-sex="male" aria-pressed="true">남성</button>
+              <button type="button" data-sex="female" aria-pressed="false">여성</button>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="age">나이</label>
+              <div class="input-unit"><input id="age" class="input" type="text" inputmode="numeric" value="35" autocomplete="off"><span class="unit">세</span></div>
+            </div>
+            <div class="field">
+              <label for="height">키</label>
+              <div class="input-unit"><input id="height" class="input" type="text" inputmode="decimal" value="178" autocomplete="off"><span class="unit">cm</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="weight">체중</label>
+            <div class="input-unit"><input id="weight" class="input" type="text" inputmode="decimal" value="78" autocomplete="off"><span class="unit">kg</span></div>
+          </div>
+          <div class="field">
+            <label for="activity">활동량</label>
+            <select id="activity" class="input">
+              <option value="sedentary">거의 움직이지 않음 (×1.2)</option>
+              <option value="light" selected>가벼운 활동 · 주 1~3회 운동 (×1.375)</option>
+              <option value="moderate">보통 활동 · 주 3~5회 운동 (×1.55)</option>
+              <option value="active">활발한 활동 · 주 6~7회 운동 (×1.725)</option>
+              <option value="veryActive">매우 활발 · 하루 2회 훈련 (×1.9)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="formula">BMR 공식</label>
+            <select id="formula" class="input">
+              <option value="mifflin" selected>Mifflin-St Jeor (표준)</option>
+              <option value="harris">Harris-Benedict 개정식</option>
+              <option value="katch">Katch-McArdle (체지방률 기반)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <div class="result-head">
+            <h2>유지 칼로리 (TDEE)</h2>
+            <span class="note" id="tdee-note">활동계수 ×1.375</span>
+          </div>
+          <p class="big-number"><span class="v" id="tdee-value">2,368</span><span class="u">kcal</span></p>
+          <p class="sub-number" id="tdee-sub">목표 1,818 kcal · 하루 550 kcal 적자 · 주 0.5kg 감량</p>
+          <ul class="stat-grid">
+            <li class="stat"><dt>기초대사량</dt><dd><span id="bmr-value">1,723</span><small>kcal</small></dd></li>
+            <li class="stat"><dt>목표 칼로리</dt><dd><span id="target-value">1,818</span><small>kcal</small></dd></li>
+            <li class="stat"><dt>BMI</dt><dd><span id="bmi-value">24.6</span><small id="bmi-cat">과체중</small></dd></li>
+            <li class="stat"><dt>체지방률</dt><dd><span id="bf-value">17.2</span><small>%</small></dd></li>
+          </ul>
+          <p class="affiliate-note" id="goal-note">감량 목표는 TDEE에서 하루 550kcal를 뺀 값입니다. 2주 뒤 체중 변화로 실제 값을 보정하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <h2 style="font-size:1rem">🎯 목표 설정</h2>
+        <div class="grid grid--2" style="margin-top:12px">
+          <div>
+            <div class="field">
+              <span class="field-label">목표</span>
+              <div class="segmented" id="goal-seg" role="group" aria-label="목표 선택">
+                <button type="button" data-goal="lose" aria-pressed="true">감량</button>
+                <button type="button" data-goal="maintain" aria-pressed="false">유지</button>
+                <button type="button" data-goal="gain" aria-pressed="false">증량</button>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="rate">주당 변화량</label>
+                <div class="input-unit"><input id="rate" class="input" type="text" inputmode="decimal" value="0.5" autocomplete="off"><span class="unit">kg</span></div>
+                <span class="hint">주 0.5kg = 하루 550kcal</span>
+              </div>
+              <div class="field">
+                <label for="target-bf">목표 체지방률</label>
+                <div class="input-unit"><input id="target-bf" class="input" type="text" inputmode="decimal" value="15" autocomplete="off"><span class="unit">%</span></div>
+                <span class="hint">남 10~15%, 여 20~25%가 일반적</span>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="protein">단백질</label>
+                <div class="input-unit"><input id="protein" class="input" type="text" inputmode="decimal" value="1.6" autocomplete="off"><span class="unit">g/kg</span></div>
+                <span class="hint">감량기 1.6~2.2g</span>
+              </div>
+              <div class="field">
+                <label for="fat">지방 비율</label>
+                <div class="input-unit"><input id="fat" class="input" type="text" inputmode="decimal" value="25" autocomplete="off"><span class="unit">%</span></div>
+                <span class="hint">나머지는 탄수화물</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="field">
+              <label for="bf-input">체지방률 직접 입력 (선택)</label>
+              <div class="input-unit"><input id="bf-input" class="input" type="text" inputmode="decimal" value="0" autocomplete="off"><span class="unit">%</span></div>
+              <span class="hint">인바디 결과가 있으면 넣으세요. 0이면 둘레법으로 추정합니다.</span>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="neck">목둘레</label>
+                <div class="input-unit"><input id="neck" class="input" type="text" inputmode="decimal" value="38" autocomplete="off"><span class="unit">cm</span></div>
+              </div>
+              <div class="field">
+                <label for="waist">허리둘레</label>
+                <div class="input-unit"><input id="waist" class="input" type="text" inputmode="decimal" value="86" autocomplete="off"><span class="unit">cm</span></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="hip">엉덩이둘레 (여성만)</label>
+              <div class="input-unit"><input id="hip" class="input" type="text" inputmode="decimal" value="0" autocomplete="off"><span class="unit">cm</span></div>
+              <span class="hint">남성은 비워두거나 0으로 두세요.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>하루 탄단지 배분</h2>
+      <p class="section-lead">목표 칼로리 안에서 단백질을 먼저 채우고, 지방 비율을 정한 뒤 나머지를 탄수화물로 배분합니다. (단백질·탄수 4kcal/g, 지방 9kcal/g)</p>
+      <div class="grid grid--2">
+        <div class="card">
+          <ul class="bars">
+            <li>
+              <div class="row"><span>단백질 <b id="macro-protein-g">125g</b></span><span><span id="macro-protein-kcal">499</span> kcal · <span id="macro-protein-pct">27</span>%</span></div>
+              <div class="track"><div class="fill fill--p" id="bar-protein" style="width:27%"></div></div>
+            </li>
+            <li>
+              <div class="row"><span>지방 <b id="macro-fat-g">51g</b></span><span><span id="macro-fat-kcal">455</span> kcal · <span id="macro-fat-pct">25</span>%</span></div>
+              <div class="track"><div class="fill fill--f" id="bar-fat" style="width:25%"></div></div>
+            </li>
+            <li>
+              <div class="row"><span>탄수화물 <b id="macro-carb-g">216g</b></span><span><span id="macro-carb-kcal">865</span> kcal · <span id="macro-carb-pct">48</span>%</span></div>
+              <div class="track"><div class="fill fill--c" id="bar-carb" style="width:48%"></div></div>
+            </li>
+          </ul>
+          <p class="affiliate-note">합계 <b id="macro-sum">1,819</b> kcal · 표시는 g 단위 반올림입니다.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:.95rem;margin-top:0">한 끼로 나누면 (3끼 기준)</h3>
+          <ul class="kv-list">
+            <li><span>단백질</span><span id="meal-protein">42g</span></li>
+            <li><span>지방</span><span id="meal-fat">17g</span></li>
+            <li><span>탄수화물</span><span id="meal-carb">72g</span></li>
+            <li><span>한 끼 칼로리</span><span id="meal-kcal">606 kcal</span></li>
+            <li class="is-total"><span><b>체중당 단백질</b></span><span id="protein-per-kg">1.6 g/kg</span></li>
+          </ul>
+          <p class="affiliate-note" id="macro-note">감량기에는 단백질을 체중당 1.6~2.2g으로 유지하면 근손실을 줄일 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>BMR 공식 3종 비교</h2>
+      <p class="section-lead">공식마다 50~100kcal 차이가 납니다. 표준은 Mifflin-St Jeor이고, 체지방률을 알고 있다면 Katch-McArdle이 더 정확한 경우가 많습니다.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>공식</th><th>기초대사량</th><th>선택 활동 TDEE</th><th>비고</th></tr></thead>
+          <tbody id="bmr-body"></tbody>
+        </table>
+      </div>
+      <h3 style="font-size:.92rem;margin:18px 0 8px">활동량별 하루 소비 열량</h3>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>활동량</th><th>계수</th><th>TDEE</th><th>감량(−550)</th><th>증량(+275)</th></tr></thead>
+          <tbody id="activity-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad="health-mid" aria-label="광고">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block;width:100%"></ins>
+      <span class="ad-note"><small>광고 영역 · Google AdSense 승인 후 자동 표시됩니다</small></span>
+    </div>
+
+    <section class="section">
+      <h2>체지방률·제지방량</h2>
+      <p class="section-lead">둘레법과 BMI 추정값을 함께 보여줍니다. 측정값이 있으면 직접 입력한 값이 우선합니다.</p>
+      <div class="grid grid--2">
+        <div class="card">
+          <ul class="kv-list">
+            <li><span>사용한 체지방률</span><span id="bf-used">17.2%</span></li>
+            <li><span>계산 근거</span><span id="bf-source">US Navy 둘레법</span></li>
+            <li><span>Deurenberg (BMI 추정)</span><span id="bf-deurenberg">21.4%</span></li>
+            <li><span>US Navy (둘레법)</span><span id="bf-navy">17.2%</span></li>
+            <li><span>제지방량</span><span id="lean-mass">64.6kg</span></li>
+            <li><span>체지방량</span><span id="fat-mass">13.4kg</span></li>
+            <li><span>FFMI (제지방지수)</span><span id="ffmi-value">20.5</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="font-size:.95rem;margin-top:0">목표 체지방률 <span id="target-bf-label">15%</span>까지</h3>
+          <ul class="kv-list">
+            <li><span>목표 체중</span><span id="target-weight">75.98kg</span></li>
+            <li><span>현재 체중 대비</span><span id="target-delta">−2.02kg</span></li>
+            <li><span>예상 기간</span><span id="target-weeks">약 4주</span></li>
+            <li><span>정상 BMI 체중 범위</span><span id="normal-range">58.6 ~ 72.6kg</span></li>
+            <li><span>현재 BMI 판정</span><span id="bmi-judge">24.6 · 과체중</span></li>
+          </ul>
+          <p class="affiliate-note">목표 체중은 제지방량을 유지한다고 가정한 값입니다. 감량 중 근손실이 생기면 실제 목표 체중은 조금 높아집니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>계산 방식과 한계</h2>
+      <div class="card prose">
+        <h3>1. 기초대사량(BMR)이란</h3>
+        <p>아무것도 하지 않아도 몸이 쓰는 최소 열량입니다. Mifflin-St Jeor 식(1990)이 오차가 가장 작아 임상에서 표준으로 쓰입니다. 같은 체중이라도 근육량이 많으면 실제 BMR이 더 높기 때문에, 체지방률을 아는 경우 Katch-McArdle(370 + 21.6 × 제지방량)이 더 잘 맞습니다.</p>
+        <h3>2. 활동대사량(TDEE)과 활동계수</h3>
+        <p>BMR에 활동계수를 곱합니다. 대부분의 직장인은 1.375(주 1~3회 운동)에 해당합니다. 계수를 낙관적으로 잡으면 실제보다 200~400kcal 높게 나와 감량이 멈추기 쉬우니, 처음에는 낮게 잡고 2주간 체중 변화로 보정하세요.</p>
+        <h3>3. 탄단지 배분 원칙</h3>
+        <p>단백질을 체중당 1.6~2.2g으로 먼저 확보하고, 지방을 총열량의 20~30%로 두고, 남은 열량을 탄수화물로 채웁니다. 지방을 20% 아래로 떨어뜨리면 호르몬·지용성 비타민 흡수에 영향을 줄 수 있습니다.</p>
+        <h3>4. 체지방률 계산의 한계</h3>
+        <p>Deurenberg 식은 BMI만으로 추정하므로 근육량이 많은 사람은 과대평가되고 노인은 과소평가됩니다. 미 해군 둘레법도 측정 위치가 1cm만 달라져도 1~2%p 차이가 납니다. 절대값보다 같은 방법으로 측정한 변화 추이를 보는 것이 낫습니다.</p>
+        <p class="disclaimer">이 계산기는 일반 성인을 위한 참고 도구이며 의료 자문이 아닙니다. 임신·수유 중이거나 질환이 있다면 전문가와 상담하세요.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>자주 묻는 질문</h2>
+      <details class="faq" open>
+        <summary>기초대사량(BMR)은 어떻게 계산하나요?</summary>
+        <div class="a"><p>가장 널리 쓰는 Mifflin-St Jeor 식은 남자 10×체중(kg) + 6.25×키(cm) − 5×나이 + 5, 여자 10×체중 + 6.25×키 − 5×나이 − 161입니다. 35세·178cm·78kg 남성이면 <strong>1,723kcal</strong>이고, 여기에 활동계수를 곱한 활동대사량(TDEE)이 하루 소비 열량입니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>살을 빼려면 하루에 몇 kcal를 먹어야 하나요?</summary>
+        <div class="a"><p>유지 칼로리(TDEE)에서 300~550kcal를 빼는 것이 일반적입니다. 체지방 1kg을 줄이는 데 약 7,700kcal가 필요하므로 하루 550kcal를 덜 먹으면 주 0.5kg씩 줄어듭니다. TDEE 2,368kcal인 남성이면 하루 <strong>1,818kcal</strong>가 목표가 됩니다. 1,200kcal(여성)·1,500kcal(남성) 아래로 내려가면 근손실과 대사 저하가 생기기 쉽습니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>단백질은 하루 몇 g을 먹어야 하나요?</summary>
+        <div class="a"><p>감량기에는 체중 1kg당 1.6~2.2g이 권장됩니다. 78kg이면 125~172g이고, 1,818kcal 기준으로 단백질 <strong>125g</strong>(499kcal), 지방 51g(455kcal), 탄수화물 216g(865kcal)이 균형점입니다. 다이어트 중 근손실을 막으려면 단백질을 체중당 2.0g까지 올리는 경우가 많습니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>체지방률은 어떻게 계산하나요?</summary>
+        <div class="a"><p>목둘레·허리둘레·(여성은 엉덩이둘레)를 넣으면 미 해군 둘레법으로 계산합니다. 178cm 남성 목 38cm·허리 86cm이면 약 <strong>17.2%</strong>이고, BMI로 추정하는 Deurenberg 식은 21.4%로 둘레법보다 높게 나옵니다. 정확한 값은 인바디 같은 체성분 측정이 낫고, 둘레법은 변화 추적용으로 쓰세요.</p></div>
+      </details>
+      <details class="faq">
+        <summary>활동계수는 어떤 걸 골라야 하나요?</summary>
+        <div class="a"><p>거의 움직이지 않으면 1.2, 주 1~3회 운동은 1.375, 주 3~5회는 1.55, 주 6~7회는 1.725, 하루 두 번 훈련하거나 육체노동이면 1.9입니다. 운동을 주 3회 해도 나머지 시간을 대부분 앉아서 보낸다면 1.375가 현실적입니다. 2주간 체중 변화로 실제 TDEE를 역산해 보정하는 것이 가장 정확합니다.</p></div>
+      </details>
+    </section>
+
+    <section class="section">
+      <h2>🎒 단백질·체중 관리 준비물</h2>
+      <p class="section-lead">탄단지 양을 정했다면 채우는 도구가 필요합니다. 가격·재고는 쿠팡에서 확인하세요.</p>
+      <div class="pick-grid">
+        <div class="pick">
+          <span class="tag">프로틴</span>
+          <h3>단백질 보충제 (WPC/WPI)</h3>
+          <p class="meta">하루 125g을 음식으로만 채우기 어려울 때 한 끼 20~25g을 보충합니다.</p>
+          <a class="btn" href="https://link.coupang.com/re/AFFSDP?lptag=AF8739977&amp;subid=webtools-health-calc" data-coupang data-subid="webtools-health-calc" target="_blank" rel="nofollow sponsored noopener">프로틴 최저가 →</a>
+        </div>
+        <div class="pick">
+          <span class="tag">닭가슴살</span>
+          <h3>닭가슴살 100g 단위</h3>
+          <p class="meta">100g당 단백질 23g 안팎. 지방을 줄이면서 단백질을 채우는 기본 식재료입니다.</p>
+          <a class="btn" href="https://link.coupang.com/re/AFFSDP?lptag=AF8739977&amp;subid=webtools-health-calc" data-coupang data-subid="webtools-health-calc" target="_blank" rel="nofollow sponsored noopener">닭가슴살 보기 →</a>
+        </div>
+        <div class="pick">
+          <span class="tag">체중계</span>
+          <h3>스마트 체중계 (체성분)</h3>
+          <p class="meta">주 1회 같은 시간에 측정하면 계산값을 실제 변화로 보정할 수 있습니다.</p>
+          <a class="btn" href="https://link.coupang.com/re/AFFSDP?lptag=AF8739977&amp;subid=webtools-health-calc" data-coupang data-subid="webtools-health-calc" target="_blank" rel="nofollow sponsored noopener">스마트 체중계 →</a>
+        </div>
+      </div>
+      <p class="affiliate-note">이 페이지는 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </section>
+
+    <section class="section">
+      <h2>다른 계산기</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="../loan-calc/"><b>대출 이자 계산기</b><span>상환방식 3종 비교·중도상환수수료</span></a>
+        <a class="tool-card" href="../qr-gen/"><b>QR 코드 생성기</b><span>URL·와이파이·명함을 PNG/SVG로</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="links">
+      <a href="../loan-calc/">대출 이자 계산기</a>
+      <a href="../health-calc/">건강·칼로리 계산기</a>
+      <a href="../qr-gen/">QR 코드 생성기</a>
+    </div>
+    <p>계산 결과는 일반 성인 기준 참고값이며 의료 자문이 아닙니다.</p>
+    <p>© 2026 계산연구소 · 문의: rhrjgkrwk@gmail.com</p>
+  </div>
+</footer>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
