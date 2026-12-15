@@ -248,7 +248,7 @@ table.data td.num-strong { font-weight: 800; }
 }
 .promo-line { margin: 0; font-size: .86rem; line-height: 1.65; color: var(--ink-2); }
 .promo-line b { color: var(--ink); }
-.promo-line a { font-weight: 800; color: var(--accent); }
+.promo-line a { font-weight: 800; color: var(--accent); white-space: nowrap; }
 .promo-tag {
   display: inline-block; margin-right: 7px; padding: 1px 7px;
   font-size: .68rem; font-weight: 800; letter-spacing: -.01em;
