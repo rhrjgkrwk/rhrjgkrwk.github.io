@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마크다운 → PDF·인쇄 문서 변환기 — 이력서·보고서 서식</title>
+<meta name="description" content="마크다운을 붙여넣으면 A4 인쇄용 문서로 바로 바꿔 줍니다. 이력서·업무보고서·회의록 서식, 목차 자동 생성, 표·체크리스트·코드블록 지원, 글자·단어·예상 페이지 수 표시. 브라우저 인쇄로 PDF 저장까지 서버 전송 없이 처리합니다.">
+<meta name="keywords" content="마크다운 PDF 변환, 마크다운 인쇄, 이력서 양식, 회의록 양식, 업무보고서 양식, markdown to pdf, A4 인쇄 CSS, 마크다운 표">
+<link rel="canonical" href="https://rhrjgkrwk.github.io/markdown-pdf-kit/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="계산연구소">
+<meta property="og:title" content="마크다운 → PDF·인쇄 문서 변환기">
+<meta property="og:description" content="마크다운을 A4 인쇄용 문서로 — 이력서·보고서·회의록 서식과 목차 자동 생성.">
+<meta property="og:url" content="https://rhrjgkrwk.github.io/markdown-pdf-kit/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://rhrjgkrwk.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="마크다운 → PDF·인쇄 문서 변환기">
+<meta name="twitter:description" content="브라우저에서만 동작하는 마크다운 인쇄 도구. PDF 저장은 인쇄 대화상자에서.">
+<meta name="twitter:image" content="https://rhrjgkrwk.github.io/assets/img/og.png">
+<meta name="google-adsense-account" content="ca-pub-9274941720298569">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9274941720298569" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f33'/%3E%3Ctext x='16' y='24' font-size='18' font-family='monospace' font-weight='bold' fill='%23a8c0ff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shared/tool.css">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"WebApplication","name":"마크다운 → PDF·인쇄 문서 변환기","url":"https://rhrjgkrwk.github.io/markdown-pdf-kit/","applicationCategory":"ProductivityApplication","operatingSystem":"Any","inLanguage":"ko-KR","isAccessibleForFree":true,"description":"마크다운을 A4 인쇄용 HTML 문서로 변환하고 브라우저 인쇄로 PDF 저장까지 처리합니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"계산연구소"}},
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"PDF 파일은 어떻게 저장하나요?","acceptedAnswer":{"@type":"Answer","text":"문서를 확인한 뒤 인쇄 버튼을 누르고, 인쇄 대상에서 'PDF로 저장'을 고르면 됩니다. 크롬·엣지·사파리 모두 같은 방식이며, 서버로 내용이 전송되지 않습니다."}},
+{"@type":"Question","name":"어떤 마크다운 문법을 지원하나요?","acceptedAnswer":{"@type":"Answer","text":"제목(#~######), 문단, 굵게·기울임·취소선, 인라인 코드, 코드블록(언어 표시), 순서·비순서 목록, 체크리스트, 인용, 표, 수평선, 링크와 이미지를 지원합니다. 원본 HTML 태그는 안전을 위해 텍스트로 표시됩니다."}},
+{"@type":"Question","name":"이력서 서식은 어떻게 쓰나요?","acceptedAnswer":{"@type":"Answer","text":"서식 선택에서 '이력서'를 고르면 경력 요약·주요 프로젝트·기술 스택·학력 구조의 예시가 채워집니다. 내용만 바꾸고 인쇄하면 A4 1~2장으로 떨어집니다. 표는 기술 스택 정리용으로 미리 넣어 두었습니다."}},
+{"@type":"Question","name":"작성한 내용이 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 변환은 브라우저 안에서만 실행되고 서버에 저장하지 않습니다. 페이지를 닫으면 내용은 사라지므로 필요한 문서는 PDF나 HTML로 내려받아 보관하세요."}}]}
+]
+</script>
+</head>
+<body data-accent="md">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">계산연구소 <small>무료 웹 계산기</small></a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="../capital-gains-calc/">양도세</a>
+      <a href="../severance-calc/">퇴직금·실업급여</a>
+      <a href="../yearend-tax-calc/">연말정산</a>
+      <a href="../cron-regex-lab/">Cron·정규식</a>
+      <a href="../markdown-pdf-kit/" class="is-active" aria-current="page">마크다운 PDF</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge-top">📄 문서 도구 · A4 인쇄 최적화</span>
+      <h1>마크다운을<br><strong>PDF 문서</strong>로 바로</h1>
+      <p>왼쪽에 마크다운을 쓰면 오른쪽에 A4 문서가 바로 만들어집니다. 이력서·업무보고서·회의록 서식으로 시작하고, 인쇄 대화상자에서 PDF로 저장하세요.</p>
+      <ul class="hero-facts">
+        <li>서식 3종</li>
+        <li>목차 자동</li>
+        <li>표·체크리스트</li>
+        <li>서버 전송 없음</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" data-ad="md-top" aria-label="광고">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block;width:100%"></ins>
+      <span class="ad-note"><small>광고 영역 · Google AdSense 승인 후 자동 표시됩니다</small></span>
+    </div>
+
+    <section class="section">
+      <div class="toolbar card">
+        <div class="toolbar-row">
+          <div class="field">
+            <label for="md-template">서식</label>
+            <select id="md-template" class="input">
+              <option value="resume" selected>이력서</option>
+              <option value="report">업무 보고서</option>
+              <option value="minutes">회의록</option>
+              <option value="">빈 문서</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="md-title">문서 제목 (인쇄 머리말)</label>
+            <input id="md-title" class="input" type="text" value="이력서" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="md-font">글꼴 크기</label>
+            <select id="md-font" class="input">
+              <option value="10.5">10.5pt (촘촘)</option>
+              <option value="11" selected>11pt (기본)</option>
+              <option value="12">12pt (큼)</option>
+            </select>
+          </div>
+          <div class="field field--check">
+            <label class="check"><input type="checkbox" id="md-toc" checked> 목차 포함</label>
+            <label class="check"><input type="checkbox" id="md-page-num" checked> 페이지 번호</label>
+          </div>
+        </div>
+        <div class="toolbar-row toolbar-actions">
+          <button class="btn" type="button" id="md-print">인쇄 / PDF 저장</button>
+          <button class="btn btn--ghost" type="button" id="md-download">HTML 내려받기</button>
+          <button class="btn btn--ghost" type="button" id="md-copy">HTML 복사</button>
+          <span class="stats" id="md-stats">-</span>
+        </div>
+      </div>
+
+      <div class="editor-grid">
+        <div class="card editor-pane">
+          <h2 style="font-size:1rem">마크다운 입력</h2>
+          <textarea id="md-input" class="md-input" spellcheck="false" aria-label="마크다운 입력"></textarea>
+          <span class="hint" id="md-error" role="status"></span>
+        </div>
+        <div class="preview-pane">
+          <div class="paper" id="md-paper">
+            <div class="paper-head" id="md-paper-head"></div>
+            <article class="md-body" id="md-preview"></article>
+            <div class="paper-foot" id="md-paper-foot"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad="md-mid" aria-label="광고">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block;width:100%"></ins>
+      <span class="ad-note"><small>광고 영역 · Google AdSense 승인 후 자동 표시됩니다</small></span>
+    </div>
+
+    <section class="section prose">
+      <h2>인쇄가 잘 되도록 만든 부분</h2>
+      <ul>
+        <li><b>A4 여백 18mm</b>와 본문 11pt 기준으로 조판해, 워드에서 옮긴 문서보다 줄바꿈이 덜 깨집니다.</li>
+        <li><b>제목은 다음 장으로 넘기지 않습니다</b>(break-after: avoid). 표와 코드블록은 중간에서 잘리지 않도록 break-inside: avoid를 적용했습니다.</li>
+        <li><b>표는 머리글을 반복</b>해 여러 장에 걸쳐도 어떤 열인지 알 수 있습니다.</li>
+        <li><b>목차는 제목에서 자동 생성</b>되고, 같은 제목이 여러 번 나오면 -2, -3을 붙여 링크가 겹치지 않습니다.</li>
+      </ul>
+      <h3>지원 문법</h3>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>문법</th><th>결과</th></tr></thead>
+          <tbody>
+            <tr><td><code># 제목</code> ~ <code>###### 제목</code></td><td>1~6단계 제목 + 자동 id</td></tr>
+            <tr><td><code>**굵게**</code> · <code>*기울임*</code> · <code>~~취소~~</code></td><td>강조 서식</td></tr>
+            <tr><td><code>- 항목</code> · <code>1. 항목</code> · <code>- [x] 완료</code></td><td>목록·체크리스트</td></tr>
+            <tr><td><code>| a | b |</code> + <code>| --- | --- |</code></td><td>표</td></tr>
+            <tr><td><code>```sql</code> … <code>```</code></td><td>언어 라벨이 붙은 코드블록</td></tr>
+            <tr><td><code>[텍스트](https://…)</code></td><td>링크 (http·https·mailto만 허용)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="promo">
+        <span class="promo-tag">함께 보기</span>
+        <p class="promo-line"><b>인쇄·제본 준비</b> — <a href="https://link.coupang.com/re/AFFSDP?lptag=AF8739977&amp;subid=markdown-pdf-kit" data-coupang data-subid="markdown-pdf-kit" target="_blank" rel="nofollow sponsored noopener">A4 용지·바인더 둘러보기</a></p>
+      </div>
+      <p class="disclaimer">PDF 변환은 브라우저의 인쇄 기능을 사용합니다. 브라우저·프린터 드라이버에 따라 여백과 페이지 나눔이 조금 다를 수 있으니, 중요한 문서는 미리 인쇄 미리보기로 확인하세요.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>계산연구소 · 무료 웹 계산기 · <a href="../index.html">전체 도구</a> · <a href="https://rhrjgkrwk.github.io/privacy/">개인정보처리방침</a></p>
+  </div>
+</footer>
+<script src="../shared/tool.js" defer></script>
+<script src="calc.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

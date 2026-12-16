@@ -1,8 +1,9 @@
-# webtools/ — 루트 사이트에 함께 배포하는 무료 웹툴 17종
+# webtools/ — 루트 사이트에 함께 배포하는 무료 웹툴 22종
 
 `https://rhrjgkrwk.github.io/` 의 루트 바로 아래 `/{slug}/` 로 서빙되는 자체 포함 정적 웹앱입니다.
 소스 원본은 `projects/web-tools/`(4종) · `projects/web-tools-kr/`(3종) · `projects/web-tools-global/`(5종) ·
-`projects/web-tools-batch2/`(5종, 2026-12-15 2차 배치)이고,
+`projects/web-tools-batch2/`(5종, 2026-12-15 2차 배치) ·
+`projects/web-tools-batch3/`(5종, 2026-12-16 3차 배치 — 원본은 이 폴더에서 직접 작성)이고,
 이 폴더는 **배포용 사본**입니다(배포 트리는 `main` = 빌드 산출물만 두는 구조라, 원본은 `source` 브랜치인 이 폴더에 둡니다).
 
 ## 한국어 7종
@@ -47,6 +48,20 @@
 - 5종 모두 **폴더 자기완결**(`styles.css` 사본 + `calc.js` + `app.js`)이며 `/shared/`에 의존하지 않습니다.
 - `merge_webtools.py`의 `TOOLS` 목록에 5종이 `B2_GROUP`(세무·자산·생산성)으로 등록되어 있어, sitemap·전 페이지 내비가 자동으로 갱신됩니다.
 - `dividend-calc`·`json-sql-tools`의 Gumroad 배너와 `pomodoro-lofi`의 유튜브 카드는 `merge_webtools.py`의 `EXTRA_CHECKS`와 `deploy_daily.sh` 6단계가 배포 후 라이브에서 다시 확인합니다.
+
+## 세무·노동·개발 5종 (2026-12-16 3차 배치)
+
+| 폴더 | URL | 내용 | 수익화 |
+|---|---|---|---|
+| `capital-gains-calc/` | `/capital-gains-calc/` | 부동산·해외주식·국내 대주주 양도차익 → 기본세율 6~45%, 장기보유특별공제(1주택 보유4%+거주4%, 최대 80%), 12억 초과분 안분, 다주택 중과 옵션, 취득세 간이 | 애드센스 + 쿠팡 |
+| `severance-calc/` | `/severance-calc/` | 평균임금·퇴직금(1일 평균임금×30×재직일수/365)·퇴직소득세(근속연수공제→환산급여→환산급여공제), 2026년 구직급여 상한 68,100원·하한 66,048원, 소정급여일수 120~270일 | 애드센스 + 쿠팡 |
+| `yearend-tax-calc/` | `/yearend-tax-calc/` | 근로소득공제·인적공제·신용카드·주택임차차입금·노란우산 + 연금계좌·보장성보험·의료비·교육비·월세·기부금·자녀·근로소득세액공제, 간이세액표(`taxTable.js`)로 기납부 추정 → 환급/추납 | 애드센스 + 쿠팡 |
+| `cron-regex-lab/` | `/cron-regex-lab/` | 5필드 Cron 파서(매크로·이름·범위·증가·목록, 일/요일 OR 규칙), KST·UTC 다음 실행 8회, 정규식 매치·그룹·치환·패턴 해설·ReDoS 정적 경고 | 애드센스 + 쿠팡 |
+| `markdown-pdf-kit/` | `/markdown-pdf-kit/` | 마크다운 → A4 인쇄용 HTML(제목·표·코드·체크리스트·인용·목차), 이력서·보고서·회의록 서식, 글자·단어·예상 페이지, 인쇄 대화상자로 PDF 저장·HTML 내려받기 | 애드센스 + 쿠팡 |
+
+- 5종 모두 **폴더 자기완결**(`styles.css` + `calc.js` + `app.js`)이며 `../shared/tool.css`·`tool.js`만 공유합니다.
+- `yearend-tax-calc`는 `salary-calc/taxTable.js`(2026 근로소득 간이세액표)를 사본으로 포함합니다.
+- 검증: `python3 projects/web-tools-batch3/qa/run_tests.py`(371건) · `qa_static.py`(187건, 오류 0) · `dom_check.py`(16건).
 
 ## 매일 05:10 배포에서 살아남는 구조
 

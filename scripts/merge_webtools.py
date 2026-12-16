@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""바다한입 루트 사이트(rhrjgkrwk.github.io)에 '무료 웹툴 17종'을 병합한다.
+"""바다한입 루트 사이트(rhrjgkrwk.github.io)에 '무료 웹툴 22종'을 병합한다.
 
 배경
 ----
@@ -7,12 +7,12 @@
 미러(.git·.github만 보존)하기 때문에, 루트에 직접 올린 웹툴 폴더는 다음 05:10 배포에서
 사라진다. 이 스크립트가 미러 직후에 다음을 다시 해 넣는다.
 
-1) `webtools/{slug}/` 17종 + `webtools/shared/` → 사이트 루트로 복사
-2) `sitemap.xml`에 17개 URL 추가 (이미 있으면 건너뜀 — idempotent)
+1) `webtools/{slug}/` 22종 + `webtools/shared/` → 사이트 루트로 복사
+2) `sitemap.xml`에 22개 URL 추가 (이미 있으면 건너뜀 — idempotent)
 3) 웹툴 폴더를 제외한 모든 HTML에 내비 블록(`WT-NAV-START`)과 CSS 링크(`WT-NAV-CSS`) 주입
    (이미 있으면 건너뜀 — idempotent)
 4) 검증: 각 툴의 애드센스 pub-id(+한국어 툴은 쿠팡 파트너스 ID), 로컬 리소스 존재,
-   sitemap 17개 URL, 루트 index 링크, 2차 배치의 제휴 링크(Gumroad·YouTube).
+   sitemap 22개 URL, 루트 index 링크, 2차·3차 배치의 제휴 링크(Gumroad·YouTube).
    하나라도 빠지면 종료코드 1 → 배포가 푸시 전에 멈춘다.
 
 사용
@@ -38,7 +38,8 @@ COUPANG_ID = "AF8739977"
 KR_GROUP = "한국어 계산기"
 B2_GROUP = "세무·자산·생산성 도구"
 EN_GROUP = "English tools"
-GROUPS = (KR_GROUP, B2_GROUP, EN_GROUP)
+B3_GROUP = "세무·노동·개발 도구"
+GROUPS = (KR_GROUP, B2_GROUP, B3_GROUP, EN_GROUP)
 
 # slug, 내비 라벨, sitemap changefreq, priority, 쿠팡 파트너스 사용, 그룹
 TOOLS: list[tuple[str, str, str, str, bool, str]] = [
@@ -62,6 +63,12 @@ TOOLS: list[tuple[str, str, str, str, bool, str]] = [
     ("dividend-calc", "배당·DRIP 계산기", "monthly", "0.8", False, B2_GROUP),
     ("json-sql-tools", "JSON·YAML·CSV·SQL 변환기", "monthly", "0.7", False, B2_GROUP),
     ("pomodoro-lofi", "뽀모도로 타이머 (로파이)", "monthly", "0.7", False, B2_GROUP),
+    # projects/web-tools-batch3/ (5종, 2026-12-16 3차 배치 — 세무·노동·개발)
+    ("capital-gains-calc", "양도소득세 계산기 (주택·주식)", "monthly", "0.9", True, B3_GROUP),
+    ("severance-calc", "퇴직금·실업급여 계산기", "monthly", "0.9", True, B3_GROUP),
+    ("yearend-tax-calc", "연말정산 환급액 계산기", "yearly", "0.9", True, B3_GROUP),
+    ("cron-regex-lab", "Cron·정규식 테스터", "monthly", "0.7", True, B3_GROUP),
+    ("markdown-pdf-kit", "마크다운 → PDF 문서 변환기", "monthly", "0.7", True, B3_GROUP),
 ]
 
 # 2차 배치에서 툴별로 반드시 살아 있어야 하는 제휴·채널 링크

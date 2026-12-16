@@ -88,7 +88,7 @@ python3 "$REPO_DIR/scripts/publish_ipo_calendar.py" \
   --site "$PAGES_DIR" \
   --ipo-dir "/workspace/projects/monetize-auto/kr-ipo-calendar-ics"
 
-# 5-2) 웹툴 17종(무료 계산기·변환기·타이머) 병합 — 위 미러에서 지워지므로 source 브랜치의 webtools/에서
+# 5-2) 웹툴 22종(무료 계산기·변환기·타이머) 병합 — 위 미러에서 지워지므로 source 브랜치의 webtools/에서
 #      폴더·sitemap·전 페이지 하단 내비를 다시 넣고 검증한다. 실패하면 푸시하지 않고 중단(이전 배포 유지).
 python3 "$REPO_DIR/scripts/merge_webtools.py" --site "$PAGES_DIR" --webtools "$REPO_DIR/webtools"
 
@@ -125,6 +125,7 @@ for path in / /ads.txt /tide/ /fish/ /points/ /rig/ /sitemap.xml /robots.txt /mo
             /pace-calc/ /jeonse-calc/ /salary-calc/ /dev-tools/ /loan-calc/ /health-calc/ /qr-gen/ \
             /compound-interest/ /mortgage-payoff/ /freelance-rate/ /image-tools/ /ai-stack/ \
             /retirement-calc/ /vat-calc/ /dividend-calc/ /json-sql-tools/ /pomodoro-lofi/ \
+            /capital-gains-calc/ /severance-calc/ /yearend-tax-calc/ /cron-regex-lab/ /markdown-pdf-kit/ \
             /ipo-calendar/ /ipo-calendar/ipo_schedule.ics; do
   c=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$path" || true)
   echo "  $path → $c"
@@ -189,14 +190,16 @@ case "$rig_html" in
   *) echo "  !! /rig/ 에 추천 채비 제휴 카드(data-coupang/랜딩 URL)가 없습니다"; fail=1 ;;
 esac
 
-# 웹툴 17종: 라이브 페이지의 애드센스 pub-id·sitemap 노출 (쿠팡 파트너스 사용 툴은 ID까지)·루트 index 링크
+# 웹툴 22종: 라이브 페이지의 애드센스 pub-id·sitemap 노출 (쿠팡 파트너스 사용 툴은 ID까지)·루트 index 링크
 WT_KR="pace-calc jeonse-calc salary-calc dev-tools loan-calc health-calc qr-gen"
 WT_EN="compound-interest mortgage-payoff freelance-rate image-tools ai-stack"
 # 2차 배치(2026-12-15): 퇴직·부가세는 쿠팡 파트너스, 배당·변환기는 Gumroad 배너, 뽀모도로는 유튜브 카드
 WT_B2="retirement-calc vat-calc dividend-calc json-sql-tools pomodoro-lofi"
-WT_COUPANG="$WT_KR retirement-calc vat-calc"
+# 3차 배치(2026-12-16): 양도세·퇴직/실업급여·연말정산·Cron/정규식·마크다운 PDF — 5종 모두 쿠팡 파트너스 사용
+WT_B3="capital-gains-calc severance-calc yearend-tax-calc cron-regex-lab markdown-pdf-kit"
+WT_COUPANG="$WT_KR retirement-calc vat-calc $WT_B3"
 live_sitemap=$(curl -s "$SITE/sitemap.xml" || true)
-for slug in $WT_KR $WT_EN $WT_B2; do
+for slug in $WT_KR $WT_EN $WT_B2 $WT_B3; do
   page=$(curl -s "$SITE/$slug/" || true)
   case "$page" in *"$ADSENSE_CLIENT"*) ;; *) echo "  !! /$slug/ 에 애드센스 pub-id가 없습니다"; fail=1 ;; esac
   case "$live_sitemap" in *"/$slug/</loc>"*) ;; *) echo "  !! sitemap.xml 에 /$slug/ 가 없습니다"; fail=1 ;; esac
@@ -219,14 +222,14 @@ for pair in "dividend-calc|7116480952345.gumroad.com/l/kr-market-bot-kit" \
 done
 # 내비는 3개 묶음(한국어 7 / 세무·자산·생산성 5 / English 5) 순서로 들어가므로 각각 따로 확인한다
 root_html=$(curl -s "$SITE/" || true)
-for nav_link in /pace-calc/ /ai-stack/ /retirement-calc/ /pomodoro-lofi/; do
+for nav_link in /pace-calc/ /ai-stack/ /retirement-calc/ /pomodoro-lofi/ /capital-gains-calc/ /markdown-pdf-kit/ /severance-calc/; do
   case "$root_html" in
     *"href=\"$nav_link\""*) ;;
     *) echo "  !! 루트 index.html 내비에 $nav_link 가 없습니다"; fail=1 ;;
   esac
 done
 case "$root_html" in
-  *'href="/pace-calc/"'*) echo "  루트 index 웹툴 내비(17종) → 정상" ;;
+  *'href="/pace-calc/"'*) echo "  루트 index 웹툴 내비(22종) → 정상" ;;
   *) echo "  !! 루트 index.html 에 웹툴 내비가 없습니다"; fail=1 ;;
 esac
 
