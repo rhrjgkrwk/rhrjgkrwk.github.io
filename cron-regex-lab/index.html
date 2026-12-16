@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cron 표현식·정규식 실시간 테스터 — 다음 실행 시각 계산</title>
+<meta name="description" content="Cron 표현식(분 시 일 월 요일)을 넣으면 한국어 설명과 다음 실행 시각 8회를 KST·UTC로 계산합니다. 정규식은 실시간으로 매치·그룹·치환 결과를 보여주고, 중첩 수량자 같은 ReDoS 위험 패턴을 미리 경고합니다. 브라우저에서만 동작합니다.">
+<meta name="keywords" content="cron 표현식 테스터, cron 계산기, crontab 다음 실행, 정규식 테스터, regex tester, ReDoS, 정규식 치환, cron 문법">
+<link rel="canonical" href="https://rhrjgkrwk.github.io/cron-regex-lab/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="계산연구소">
+<meta property="og:title" content="Cron 표현식·정규식 실시간 테스터">
+<meta property="og:description" content="Cron 다음 실행 시각 8회와 정규식 매치·치환·ReDoS 경고를 브라우저에서 바로 확인합니다.">
+<meta property="og:url" content="https://rhrjgkrwk.github.io/cron-regex-lab/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://rhrjgkrwk.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cron·정규식 실시간 테스터">
+<meta name="twitter:description" content="Cron 다음 실행 시각과 정규식 매치·치환을 한 화면에서.">
+<meta name="twitter:image" content="https://rhrjgkrwk.github.io/assets/img/og.png">
+<meta name="google-adsense-account" content="ca-pub-9274941720298569">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9274941720298569" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f33'/%3E%3Ctext x='16' y='23' font-size='14' font-family='monospace' font-weight='bold' fill='%23f6c177' text-anchor='middle'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shared/tool.css">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"WebApplication","name":"Cron 표현식·정규식 실시간 테스터","url":"https://rhrjgkrwk.github.io/cron-regex-lab/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"ko-KR","isAccessibleForFree":true,"description":"Cron 표현식의 다음 실행 시각을 계산하고 정규식 매치·치환·ReDoS 위험을 실시간으로 검사합니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"계산연구소"}},
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Cron에서 일과 요일을 같이 지정하면 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"표준 cron은 일(day of month)과 요일(day of week)을 모두 지정하면 둘 중 하나만 맞아도 실행합니다(OR). 예를 들어 0 0 13 * 5 는 매월 13일이거나 금요일이면 실행됩니다. 이 계산기도 같은 규칙을 적용합니다."}},
+{"@type":"Question","name":"*/5는 무슨 뜻인가요?","acceptedAnswer":{"@type":"Answer","text":"해당 필드의 최소값부터 5 간격으로 모두 선택한다는 뜻입니다. 분 필드의 */5는 0, 5, 10, …, 55분에 실행됩니다. 범위 뒤에 붙이면 10-20/5처럼 10, 15, 20분만 선택합니다."}},
+{"@type":"Question","name":"ReDoS는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"정규식 엔진이 백트래킹을 반복하다 입력 길이에 따라 처리 시간이 지수적으로 늘어나는 문제입니다. (a+)+$ 처럼 반복 그룹 위에 다시 반복이 붙은 패턴이 대표적입니다. 이 도구는 이런 구조를 정적으로 찾아 경고만 하며, 실제 실행 시간을 측정하지는 않습니다."}},
+{"@type":"Question","name":"정규식 결과는 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. Cron 계산과 정규식 실행은 모두 방문자 브라우저의 JavaScript 엔진에서만 처리되며 입력값은 어디에도 저장되지 않습니다."}}]}
+]
+</script>
+</head>
+<body data-accent="lab">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">계산연구소 <small>무료 웹 계산기</small></a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="../capital-gains-calc/">양도세</a>
+      <a href="../severance-calc/">퇴직금·실업급여</a>
+      <a href="../yearend-tax-calc/">연말정산</a>
+      <a href="../cron-regex-lab/" class="is-active" aria-current="page">Cron·정규식</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge-top">⌨️ 개발자 도구 · 브라우저 실행</span>
+      <h1>Cron·정규식<br><strong>실시간</strong> 테스터</h1>
+      <p>Cron 표현식을 넣으면 사람이 읽는 설명과 다음 실행 시각 8회를 계산합니다. 정규식은 매치·그룹·치환 결과와 위험 패턴 경고까지 한 화면에서 확인하세요.</p>
+      <ul class="hero-facts">
+        <li>5필드 표준 Cron</li>
+        <li>KST · UTC 전환</li>
+        <li>그룹·이름 캡처</li>
+        <li>ReDoS 경고</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" data-ad="lab-top" aria-label="광고">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block;width:100%"></ins>
+      <span class="ad-note"><small>광고 영역 · Google AdSense 승인 후 자동 표시됩니다</small></span>
+    </div>
+
+    <div class="tabs" data-tabs role="tablist" aria-label="도구 선택">
+      <button type="button" role="tab" id="tab-cron" aria-controls="panel-cron" aria-selected="true">Cron 계산기</button>
+      <button type="button" role="tab" id="tab-regex" aria-controls="panel-regex" aria-selected="false">정규식 테스터</button>
+    </div>
+
+    <section class="section" id="panel-cron" role="tabpanel" aria-labelledby="tab-cron">
+      <div class="grid grid--2">
+        <div class="card">
+          <h2 style="font-size:1rem">Cron 표현식</h2>
+          <div class="field">
+            <label for="cron-expr">표현식 (분 시 일 월 요일)</label>
+            <input id="cron-expr" class="input mono" type="text" value="0 9 * * 1-5" autocomplete="off" spellcheck="false">
+            <span class="hint">예: <code>*/15 * * * *</code> · <code>0 0 1 * *</code> · <code>@daily</code> · <code>0 9 * * MON-FRI</code></span>
+          </div>
+          <div class="chips" id="cron-presets">
+            <button type="button" class="chip" data-cron="*/5 * * * *">5분마다</button>
+            <button type="button" class="chip" data-cron="0 9 * * 1-5">평일 09:00</button>
+            <button type="button" class="chip" data-cron="0 0 1 * *">매월 1일</button>
+            <button type="button" class="chip" data-cron="0 */6 * * *">6시간마다</button>
+            <button type="button" class="chip" data-cron="@daily">@daily</button>
+            <button type="button" class="chip" data-cron="30 3 * * 0">일요일 03:30</button>
+          </div>
+          <div class="field-row" style="margin-top:8px">
+            <div class="field">
+              <label for="cron-start">시작 시각</label>
+              <input id="cron-start" class="input" type="datetime-local" value="2026-12-16T00:00">
+            </div>
+            <div class="field">
+              <label for="cron-tz">시간대</label>
+              <select id="cron-tz" class="input">
+                <option value="540" selected>KST (UTC+9)</option>
+                <option value="0">UTC</option>
+                <option value="-300">EST (UTC−5)</option>
+                <option value="60">CET (UTC+1)</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:12px">
+            <button class="btn" type="button" id="cron-copy">결과 복사</button>
+            <span class="status" id="cron-status" role="status"></span>
+          </div>
+        </div>
+
+        <div class="result">
+          <div class="result-head">
+            <h2>해석</h2>
+            <span class="note" id="cron-tz-note">KST 기준</span>
+          </div>
+          <p class="describe" id="cron-describe">표현식을 입력하세요</p>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>필드</th><th>선택값</th></tr></thead>
+              <tbody id="cron-fields"></tbody>
+            </table>
+          </div>
+          <h3 class="sub">다음 실행 8회</h3>
+          <ol class="runs" id="cron-runs"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="panel-regex" role="tabpanel" aria-labelledby="tab-regex" hidden>
+      <div class="grid grid--2">
+        <div class="card">
+          <h2 style="font-size:1rem">정규식</h2>
+          <div class="field">
+            <label for="re-pattern">패턴</label>
+            <input id="re-pattern" class="input mono" type="text" value="(\w+)@(\w+)\.(\w+)" autocomplete="off" spellcheck="false">
+            <span class="hint">자바스크립트 정규식 문법을 그대로 사용합니다.</span>
+          </div>
+          <div class="field">
+            <label>플래그</label>
+            <div class="flags">
+              <label class="check"><input type="checkbox" id="re-g" checked> g (전체)</label>
+              <label class="check"><input type="checkbox" id="re-i"> i (대소문자 무시)</label>
+              <label class="check"><input type="checkbox" id="re-m"> m (줄 단위)</label>
+              <label class="check"><input type="checkbox" id="re-s"> s (줄바꿈 포함)</label>
+              <label class="check"><input type="checkbox" id="re-u"> u (유니코드)</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="re-text">테스트 문자열</label>
+            <textarea id="re-text" class="input mono" rows="6" spellcheck="false">kim@test.com, lee@site.co.kr
+hong@mail.com</textarea>
+          </div>
+          <div class="field">
+            <label for="re-replace">치환 문자열 (선택)</label>
+            <input id="re-replace" class="input mono" type="text" value="$1@$2.$3" autocomplete="off" spellcheck="false">
+            <span class="hint">$1, $2, $&amp; 같은 역참조를 쓸 수 있습니다.</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn" type="button" id="re-copy">결과 복사</button>
+            <span class="status" id="re-status" role="status"></span>
+          </div>
+        </div>
+
+        <div class="result">
+          <div class="result-head">
+            <h2>결과</h2>
+            <span class="note" id="re-count">0건</span>
+          </div>
+          <ul class="kv-list" id="re-summary"></ul>
+          <div class="risk" id="re-risk"></div>
+          <ol class="matches" id="re-matches"></ol>
+          <h3 class="sub">치환 결과</h3>
+          <pre class="preview" id="re-replaced">-</pre>
+          <h3 class="sub">패턴 해설</h3>
+          <ul class="tokens" id="re-tokens"></ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad="lab-mid" aria-label="광고">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block;width:100%"></ins>
+      <span class="ad-note"><small>광고 영역 · Google AdSense 승인 후 자동 표시됩니다</small></span>
+    </div>
+
+    <section class="section prose">
+      <h2>Cron 문법 요약</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>표현</th><th>의미</th><th>예</th></tr></thead>
+          <tbody>
+            <tr><td><code>*</code></td><td>모든 값</td><td><code>* * * * *</code> 매분</td></tr>
+            <tr><td><code>*/n</code></td><td>n 간격</td><td><code>*/10 * * * *</code> 10분마다</td></tr>
+            <tr><td><code>a-b</code></td><td>범위</td><td><code>0 9-18 * * *</code> 9~18시 매시</td></tr>
+            <tr><td><code>a-b/n</code></td><td>범위 안 n 간격</td><td><code>0 0-23/2 * * *</code> 두 시간마다</td></tr>
+            <tr><td><code>a,b,c</code></td><td>목록</td><td><code>0 0,12 * * *</code> 자정·정오</td></tr>
+            <tr><td><code>JAN</code>·<code>MON</code></td><td>이름</td><td><code>0 9 * * MON</code> 월요일 9시</td></tr>
+            <tr><td><code>@daily</code></td><td>매크로</td><td>@daily · @hourly · @weekly · @monthly · @yearly</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Cron 함정 3가지</h3>
+      <ol>
+        <li><b>일·요일 OR</b>: <code>0 0 13 * 5</code>는 "13일이면서 금요일"이 아니라 "13일이거나 금요일"입니다.</li>
+        <li><b>서버 시간대</b>: 서버가 UTC라면 <code>0 9 * * *</code>는 한국 시간 18시에 돕니다. 시간대를 바꿔 확인하세요.</li>
+        <li><b>2월 30일</b>: <code>0 0 30 2 *</code>은 존재하지 않는 날짜라 영원히 실행되지 않습니다.</li>
+      </ol>
+      <div class="promo">
+        <span class="promo-tag">함께 보기</span>
+        <p class="promo-line"><b>개발자 책상 정리</b> — <a href="https://link.coupang.com/re/AFFSDP?lptag=AF8739977&amp;subid=cron-regex-lab" data-coupang data-subid="cron-regex-lab" target="_blank" rel="nofollow sponsored noopener">모니터 받침·케이블 정리함 둘러보기</a></p>
+      </div>
+      <p class="disclaimer">이 도구는 표준 5필드 cron(POSIX/Vixie) 규칙을 따릅니다. Quartz(초 필드, ? 문자, L/W), AWS EventBridge, GitHub Actions의 5필드 UTC 규칙은 일부 다르므로 해당 서비스 문서를 함께 확인하세요.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>계산연구소 · 무료 웹 계산기 · <a href="../index.html">전체 도구</a> · <a href="https://rhrjgkrwk.github.io/privacy/">개인정보처리방침</a></p>
+  </div>
+</footer>
+<script src="../shared/tool.js" defer></script>
+<script src="calc.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

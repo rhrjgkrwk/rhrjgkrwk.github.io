@@ -1,0 +1,22 @@
+/* yearend-tax-calc — 공통 디자인 시스템 위에 얹는 도구 전용 스타일 */
+body[data-accent="yearend"] { --accent: #6d28d9; --accent-soft: #f0e9fd; --hero-strong: #c4b5fd; }
+
+.table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.table th, .table td {
+  padding: 9px 10px; border-bottom: 1px solid var(--line-2);
+  text-align: left; vertical-align: top;
+}
+.table thead th { background: var(--line-2); font-size: .78rem; color: var(--ink-2); white-space: nowrap; }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table td:last-child, .table th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.table tr.is-group td { background: var(--accent-soft); font-weight: 800; font-size: .8rem; }
+.table tr.is-total td { font-weight: 800; background: #f6f2ff; }
+
+.grid--3 { grid-template-columns: 1fr; }
+@media (min-width: 760px) { .grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.bars .fill { background: var(--accent); }
+.bars .fill--alt { background: #a78bfa; }
+.result .big-number .v.is-refund { color: #1f8a53; }
+.result .big-number .v.is-due { color: #c0392b; }
+[hidden] { display: none !important; }

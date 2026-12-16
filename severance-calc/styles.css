@@ -1,0 +1,32 @@
+/* severance-calc — 공통 디자인 시스템 위에 얹는 도구 전용 스타일 */
+body[data-accent="severance"] { --accent: #0f766e; --accent-soft: #e3f3f0; --hero-strong: #8fe3c8; }
+
+.table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.table th, .table td {
+  padding: 9px 10px; border-bottom: 1px solid var(--line-2);
+  text-align: left; vertical-align: top;
+}
+.table thead th { background: var(--line-2); font-size: .78rem; color: var(--ink-2); white-space: nowrap; }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table td:last-child, .table th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.table tr.is-total td { font-weight: 800; background: var(--accent-soft); }
+
+.checklist { list-style: none; margin: 8px 0 0; padding: 0; font-size: .87rem; }
+.checklist li {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 9px 0; border-bottom: 1px solid var(--line-2);
+}
+.checklist li:last-child { border-bottom: 0; }
+.checklist .mark {
+  flex: none; width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center; font-size: .78rem; font-weight: 800;
+  background: var(--line-2); color: var(--ink-3);
+}
+.checklist li.is-ok .mark { background: #d8f0e7; color: #0f766e; }
+.checklist li.is-no .mark { background: #fde8e6; color: #c0392b; }
+.checklist b { display: block; font-size: .88rem; }
+.checklist span.desc { color: var(--ink-3); font-size: .8rem; }
+
+.bars .fill { background: var(--accent); }
+.bars .fill--alt { background: #66b5a9; }
+[hidden] { display: none !important; }
