@@ -270,14 +270,14 @@
       </div>
       <div class="install-grid">
         <div class="code-card">
-          <div class="chead"><span>1 · install</span><button class="copy" data-copy="pipx install https://rhrjgkrwk.github.io/agentguard/downloads/agentguard-0.1.0-py3-none-any.whl">copy</button></div>
+          <div class="chead"><span>1 · install</span><button class="copy" data-copy="pipx install https://rhrjgkrwk.github.io/agentguard/downloads/agentguard-0.1.0-py3-none-any.whl && agentguard init && agentguard demo">copy</button></div>
           <pre><span class="c"># wheel hosted on this page — no account needed</span>
 pipx install <span class="g">https://rhrjgkrwk.github.io/agentguard/downloads/agentguard-0.1.0-py3-none-any.whl</span>
 <span class="c"># or inside a virtualenv</span>
 pip install  <span class="g">https://rhrjgkrwk.github.io/agentguard/downloads/agentguard-0.1.0-py3-none-any.whl</span>
 
-agentguard init
-agentguard demo</pre>
+<span class="c"># then wire it into the agent</span>
+agentguard init && agentguard demo</pre>
         </div>
         <div class="code-card">
           <div class="chead"><span>2 · claude code hook</span><button class="copy" data-copy="agentguard init --claude-settings ~/.claude/settings.json">copy</button></div>
