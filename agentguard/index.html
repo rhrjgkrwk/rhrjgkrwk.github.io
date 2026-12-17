@@ -30,7 +30,7 @@
       <a href="#rules">Rules</a>
       <a href="#install">Install</a>
       <a href="#pricing">Pricing</a>
-      <a href="https://github.com/rhrjgkrwk/agentguard" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="rules.json" target="_blank" rel="noopener">rules.json ↗</a>
     </nav>
     <a class="nav-cta" href="#waitlist">Get early access</a>
   </div>
@@ -51,9 +51,9 @@
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#demo">Test the rule engine <small>↓ no install</small></a>
-          <a class="btn btn-ghost" href="https://github.com/rhrjgkrwk/agentguard" target="_blank" rel="noopener">
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 012 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-            Source
+          <a class="btn btn-ghost" href="rules.json" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 2h6l3 3v9H5z"/><path d="M8 6h3M8 9h3M5 12h6"/></svg>
+            Read rules.json
           </a>
         </div>
         <div class="hero-meta">
@@ -239,7 +239,7 @@
       <div class="section-head">
         <div class="kicker">The rulebook</div>
         <h2>Every rule, with its severity and action</h2>
-        <p>Shipped in <a href="https://github.com/rhrjgkrwk/agentguard/blob/main/src/agentguard/data/rules.json" target="_blank" rel="noopener">rules.json</a>. Override any action, disable a rule, or add your own detectors in <code>policy.json</code>.</p>
+        <p>Shipped in <a href="rules.json" target="_blank" rel="noopener">rules.json</a>. Override any action, disable a rule, or add your own detectors in <code>policy.json</code>.</p>
       </div>
       <div class="rule-tools">
         <input id="rule-search" type="search" placeholder="filter by id, name or message — e.g. aws, where, rrn" aria-label="Filter rules" />
@@ -349,7 +349,7 @@ agentguard audit stats --json</pre>
             <li>Custom rules and policy overrides</li>
             <li>Community support on GitHub</li>
           </ul>
-          <a class="btn btn-ghost" href="https://github.com/rhrjgkrwk/agentguard" target="_blank" rel="noopener">Install now</a>
+          <a class="btn btn-ghost" href="#install">Install now</a>
         </article>
 
         <article class="plan featured">
@@ -413,8 +413,36 @@ agentguard audit stats --json</pre>
         </details>
         <details>
           <summary>What is actually shipping on Day 2?</summary>
-          <p>PyPI and npm distribution, a GitHub Action that fails CI on a blocked diff, Cursor/Windsurf hook adapters, and the hosted Pro layer (audit retention, Slack alerts). Star the repo to follow the changelog.</p>
+          <p>PyPI and npm distribution, a GitHub Action that fails CI on a blocked diff, Cursor/Windsurf hook adapters, and the hosted Pro layer (audit retention, Slack alerts). The <a href="#changelog">shipping log</a> lists exactly what is in 0.1.0 and what is next.</p>
         </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CHANGELOG ============================ -->
+  <section id="changelog">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Shipping log</div>
+        <h2>What is actually in 0.1.0</h2>
+        <p>Written down so the next version is measured against something instead of a feeling.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="count">0.1.0 · 2026-12-17</div>
+          <h3>Shipped</h3>
+          <p>57 rules across secrets, PII, shell and SQL; the CLI; the Claude Code PreToolUse hook; the MCP proxy with result redaction; the spend breaker with session/day budgets; the local audit log; 375 automated tests; this page's browser engine, pinned to the CLI by 64 parity scenarios.</p>
+        </article>
+        <article class="card">
+          <div class="count">next</div>
+          <h3>Distribution</h3>
+          <p>PyPI and npm publication, a GitHub Action that fails CI when an agent diff carries a secret, and Cursor/Windsurf hook adapters. The packaging is already in place (<code>pyproject.toml</code>, console entry point); publishing needs a released account.</p>
+        </article>
+        <article class="card">
+          <div class="count">next</div>
+          <h3>The paid layer</h3>
+          <p>Hosted audit retention, Slack/Telegram anomaly alerts, central policy push and finance/SOC 2 rule packs. That is what the Pro and Team plans pay for, and what the early-access form measures demand for.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -433,7 +461,7 @@ agentguard audit stats --json</pre>
           <ul class="wl-list">
             <li>We ask what your agent broke, because that decides which rule pack ships first.</li>
             <li>Responses go to a private form; no third-party trackers on this page.</li>
-            <li>Prefer code to forms? <a href="https://github.com/rhrjgkrwk/agentguard" target="_blank" rel="noopener">Watch the repo</a> instead.</li>
+            <li>Prefer to skip the form? <a href="#install">Install the CLI</a> — it is the same guard, today, without waiting.</li>
           </ul>
         </div>
 
@@ -493,9 +521,10 @@ agentguard audit stats --json</pre>
 <footer>
   <div class="wrap foot">
     <span>AgentGuard · MIT · built for agents that run unattended</span>
-    <a href="https://github.com/rhrjgkrwk/agentguard" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://github.com/rhrjgkrwk/agentguard/blob/main/src/agentguard/data/rules.json" target="_blank" rel="noopener">rules.json</a>
-    <a href="https://github.com/rhrjgkrwk/agentguard/blob/main/README.md" target="_blank" rel="noopener">Docs</a>
+    <a href="rules.json" target="_blank" rel="noopener">rules.json</a>
+    <a href="parity.json" target="_blank" rel="noopener">parity fixtures</a>
+    <a href="#install">Install</a>
+    <a href="#pricing">Pricing</a>
     <span class="spacer"></span>
     <span class="small">Not affiliated with Anthropic, OpenAI or Cursor. This page is static; the demo runs locally.</span>
   </div>
