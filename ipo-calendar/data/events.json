@@ -1,22 +1,13 @@
 {
-  "generated_at": "2026-12-18T05:14:14+09:00",
+  "generated_at": "2026-12-19T05:15:11+09:00",
   "source": [
     "https://www.38.co.kr/html/fund/index.htm?o=k",
     "https://www.38.co.kr/html/fund/index.htm?o=r",
     "https://www.38.co.kr/html/fund/index.htm?o=nw"
   ],
   "fetched": 70,
-  "events": 19,
+  "events": 18,
   "items": [
-    {
-      "kind": "listing",
-      "name": "다비오",
-      "start": "2026-12-18",
-      "end": "2026-12-18",
-      "fields": {
-        "공모가": "10,000"
-      }
-    },
     {
       "kind": "listing",
       "name": "인터엑스",
