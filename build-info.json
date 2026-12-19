@@ -1,21 +1,21 @@
 {
- "built_at": "2026-12-19T05:15:01",
+ "built_at": "2026-12-20T05:13:45",
  "pages": 132,
  "site_url": "https://rhrjgkrwk.github.io",
  "base_path": "",
  "adsense": true,
  "coupang": true,
- "data_generated_at": "2026-12-19T05:14:40+09:00",
+ "data_generated_at": "2026-12-20T05:13:23+09:00",
  "list": [
   {
    "path": "/",
    "file": "index.html",
-   "title": "바다한입 — 전국 바다낚시 물때·출조지수·포인트·금어기 (오늘 12월 19일 (토) 11물)"
+   "title": "바다한입 — 전국 바다낚시 물때·출조지수·포인트·금어기 (오늘 12월 20일 (일) 12물)"
   },
   {
    "path": "/tide/",
    "file": "tide/index.html",
-   "title": "물때 계산기 — 관측소별 만조·간조 시각 (오늘 12월 19일 (토))"
+   "title": "물때 계산기 — 관측소별 만조·간조 시각 (오늘 12월 20일 (일))"
   },
   {
    "path": "/tide/incheon/",
@@ -435,22 +435,22 @@
   {
    "path": "/region/seo/",
    "file": "region/seo/index.html",
-   "title": "서해안 바다낚시 포인트·물때·대상어 (12월 19일 (토))"
+   "title": "서해안 바다낚시 포인트·물때·대상어 (12월 20일 (일))"
   },
   {
    "path": "/region/nam/",
    "file": "region/nam/index.html",
-   "title": "남해안 바다낚시 포인트·물때·대상어 (12월 19일 (토))"
+   "title": "남해안 바다낚시 포인트·물때·대상어 (12월 20일 (일))"
   },
   {
    "path": "/region/dong/",
    "file": "region/dong/index.html",
-   "title": "동해안 바다낚시 포인트·물때·대상어 (12월 19일 (토))"
+   "title": "동해안 바다낚시 포인트·물때·대상어 (12월 20일 (일))"
   },
   {
    "path": "/region/jeju/",
    "file": "region/jeju/index.html",
-   "title": "제주 바다낚시 포인트·물때·대상어 (12월 19일 (토))"
+   "title": "제주 바다낚시 포인트·물때·대상어 (12월 20일 (일))"
   },
   {
    "path": "/fish/",
