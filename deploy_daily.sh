@@ -97,6 +97,21 @@ python3 "$REPO_DIR/scripts/merge_webtools.py" --site "$PAGES_DIR" --webtools "$R
 python3 "$REPO_DIR/scripts/inject_product_promo.py" \
   --site "$PAGES_DIR" --config "$REPO_DIR/webtools/product-links.json"
 
+# 5-4) AgentGuard 랜딩(/agentguard/) 병합 — 위 미러가 루트를 비우므로 별도 프로젝트 산출물을 다시 넣는다.
+#      소스: /workspace/projects/agentguard/docs (index.html·assets/·rules.json·parity.json).
+#      소스가 없으면 조용히 넘어가고, 복사가 실패해도 배포는 막지 않는다(바다한입 사이트가 우선).
+AGENTGUARD_DOCS="/workspace/projects/agentguard/docs"
+if [ -f "$AGENTGUARD_DOCS/index.html" ]; then
+  mkdir -p "$PAGES_DIR/agentguard"
+  if cp -a "$AGENTGUARD_DOCS/." "$PAGES_DIR/agentguard/"; then
+    echo "AgentGuard 랜딩 복사: $(find "$PAGES_DIR/agentguard" -type f | wc -l)개 파일"
+  else
+    echo "경고: AgentGuard 랜딩 복사 실패 — 배포는 계속 진행"
+  fi
+else
+  echo "AgentGuard 소스 없음 — /agentguard/ 는 이번 배포에서 건드리지 않음"
+fi
+
 git add -A
 if git diff --staged --quiet; then
   echo "배포 산출물 변경 없음 — main 커밋 생략"
