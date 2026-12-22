@@ -1,22 +1,13 @@
 {
-  "generated_at": "2026-12-22T05:16:37+09:00",
+  "generated_at": "2026-12-23T05:14:33+09:00",
   "source": [
     "https://www.38.co.kr/html/fund/index.htm?o=k",
     "https://www.38.co.kr/html/fund/index.htm?o=r",
     "https://www.38.co.kr/html/fund/index.htm?o=nw"
   ],
   "fetched": 70,
-  "events": 17,
+  "events": 18,
   "items": [
-    {
-      "kind": "listing",
-      "name": "데스틴파워",
-      "start": "2026-12-22",
-      "end": "2026-12-22",
-      "fields": {
-        "공모가": "6,000"
-      }
-    },
     {
       "kind": "listing",
       "name": "엠디에스코리아",
@@ -192,6 +183,18 @@
       }
     },
     {
+      "kind": "demand",
+      "name": "바이다",
+      "start": "2027-01-25",
+      "end": "2027-01-29",
+      "fields": {
+        "희망공모가": "7,000~9,000",
+        "확정공모가": null,
+        "공모금액(백만원)": "15,400",
+        "주간사": "NH투자증권"
+      }
+    },
+    {
       "kind": "cheongyak",
       "name": "피지티",
       "start": "2027-01-26",
@@ -201,6 +204,18 @@
         "희망공모가": "15,000~18,000",
         "청약경쟁률": null,
         "주간사": "한국투자증권,유안타증권"
+      }
+    },
+    {
+      "kind": "cheongyak",
+      "name": "바이다",
+      "start": "2027-02-02",
+      "end": "2027-02-03",
+      "fields": {
+        "확정공모가": null,
+        "희망공모가": "7,000~9,000",
+        "청약경쟁률": null,
+        "주간사": "NH투자증권"
       }
     }
   ]
